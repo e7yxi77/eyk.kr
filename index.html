@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.classList.add('js','is-loading');try{var _l=localStorage.getItem('eyk-lang');if(_l){document.documentElement.setAttribute('data-lang',_l);document.documentElement.setAttribute('lang',_l);}}catch(e){}</script>
+<script>try{var _l=localStorage.getItem('eyk-lang');if(_l==='en'||_l==='ko'){document.documentElement.setAttribute('data-lang',_l);document.documentElement.setAttribute('lang',_l);}}catch(e){}</script>
 <title>김은율 (EYK) | AI 비즈니스 창업가 · 이와이렙스 대표</title>
 
-<meta name="description" content="AI를 활용한 비즈니스를 만드는 창업가 김은율 (EYK)의 포트폴리오입니다. 이와이렙스 대표로 해커톤 우승작 눈길, 단타 매매 통합 대시보드 Hanflow, 서울독일학교 DSSI DASHBOARD를 만들었습니다. AI business founder based in Seoul, Korea.">
-<meta name="keywords" content="김은율, EYK, Eunyul Kim, 이와이렙스, AI 창업, AI 비즈니스, 창업가, AI Business Founder, 자동화 알고리즘, 정보보안, 눈길, Hanflow, 한플로우, DSSI DASHBOARD, THE해커톤 DREAMERS, BWKI, Pwnable, Web Hacking, Reversing, Digital Forensics, 포트폴리오">
+<meta name="description" content="AI를 활용한 비즈니스를 만드는 창업가 김은율 (EYK)의 포트폴리오입니다. 서울독일학교에 다니는 18살 학생이자 이와이렙스 대표로, 해커톤 우승작 눈길, 단타 매매 통합 대시보드 Hanflow, 서울독일학교 DSSI DASHBOARD를 만들었습니다. AI business founder based in Seoul, Korea.">
+<meta name="keywords" content="김은율, EYK, Eunyul Kim, 이와이렙스, 서울독일학교, AI 창업, AI 비즈니스, 창업가, AI Business Founder, 자동화 알고리즘, 정보보안, 눈길, Hanflow, 한플로우, DSSI DASHBOARD, THE해커톤 DREAMERS, BWKI, Catchs, Swift Student Challenge, 포트폴리오">
 <meta name="author" content="김은율 (EYK)">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#050506">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://eyk.kr/">
 
 <meta property="og:type" content="website">
@@ -22,7 +22,7 @@
 <meta property="og:image" content="https://eyk.kr/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="김은율 (EYK) — Security Researcher">
+<meta property="og:image:alt" content="김은율 (EYK) — AI 비즈니스 창업가">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="김은율 (EYK) | AI 비즈니스 창업가">
@@ -34,9 +34,11 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="icon" href="favicon.png?v=dcaa605be0">
-<link rel="stylesheet" href="style.css?v=9aa494c2ec">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="ph.css?v=c2cdc74249">
 
 <script type="application/ld+json">
 {
@@ -50,402 +52,124 @@
   "award": "THE해커톤 : DREAMERS 1등",
   "knowsAbout": ["AI 비즈니스 창업", "AI 활용 서비스 개발", "자동화 알고리즘", "정보보안"],
   "worksFor": { "@type": "Organization", "name": "이와이렙스" },
+  "affiliation": { "@type": "EducationalOrganization", "name": "서울독일학교 (Deutsche Schule Seoul International)" },
   "address": { "@type": "PostalAddress", "addressLocality": "Seoul", "addressCountry": "KR" },
   "sameAs": ["https://github.com/e7yxi77"]
 }
 </script>
 </head>
-<body data-theme="dark">
-<a class="skip" href="#about"><span class="i18n-ko">본문으로 건너뛰기</span><span class="i18n-en">Skip to content</span></a>
+<body data-page="work">
+<a class="skip" href="#list"><span class="i18n-ko">이력 목록으로 건너뛰기</span><span class="i18n-en">Skip to the project list</span></a>
 
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="loader__pct">000</div>
-  <div class="loader__bar"><i></i></div>
-</div>
 
-<canvas id="scene" aria-hidden="true"></canvas>
-<div class="cross" id="cross" hidden aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<canvas class="ph-canvas" id="grid" aria-hidden="true"></canvas>
+
+<header class="ph-head">
+  <a class="ph-logo" href="index.html" aria-label="EYK — 처음으로">
+    <img src="icons/ey-mark.png" alt="" width="57" height="30">
+    <svg class="ph-logo__x" viewBox="0 0 18 18" hidden aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.4"/></svg>
+    <span class="ph-logo__org" hidden></span>
+  </a>
+  <button class="ph-sound mono" type="button" aria-pressed="false">
+    <span class="ph-sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="ph-sound__label">소리 [꺼짐]</span>
+  </button>
+  <p class="ph-tagline mono"><span class="i18n-ko">AI로 불편을 찾아 실제로 쓰이는 서비스와 사업을 만드는 창업가 김은율입니다.</span><span class="i18n-en">EYK is an AI business founder turning real problems into services people actually use.</span></p>
+  <div class="ph-zone mono">
+    <span class="ph-zone__k"><span class="i18n-ko">서울, 대한민국</span><span class="i18n-en">Seoul, KR</span></span><span data-clock>00:00 GMT+9</span>
+    <span class="ph-zone__k is-dim"><span class="i18n-ko">언어</span><span class="i18n-en">Language</span></span>
+    <span class="ph-lang" role="group" aria-label="언어 / Language"><button type="button" data-l="ko" aria-pressed="true">KO</button>/<button type="button" data-l="en" aria-pressed="false">EN</button></span>
+  </div>
+</header>
 
 <main>
-
-  <!-- ═══ 처음 ═══ -->
-  <section class="hero" id="hero" data-scene="hero" data-theme="dark">
-    <div class="hud hud--tl front">
-      <div class="mini">
-        <canvas id="miniFig" width="284" height="142" aria-hidden="true"></canvas>
-        <span class="mini__c mini__c--l">X <b id="readX">000</b></span>
-        <span class="mini__c mini__c--r">Y <b id="readY">000</b></span>
-      </div>
-      <div class="hud__pair" aria-hidden="true"><span>// VISITOR DETECTED</span><span>I SEE YOUR CURSOR //</span></div>
-    </div>
-
-    <div class="hud hud--tr front">
-      <div class="hud__tags" aria-hidden="true"><span>// AI</span><span>// BUSINESS</span><span>// AUTOMATION</span></div>
-      <dl class="honors">
-        <div><dt><span class="i18n-ko">THE해커톤 : DREAMERS</span><span class="i18n-en">THE HACKATHON: DREAMERS</span></dt><dd><span class="i18n-ko">1등 우승</span><span class="i18n-en">1ST PLACE</span></dd></div>
-        <div><dt><span class="i18n-ko">눈길</span><span class="i18n-en">NUNGIL</span></dt><dd><span class="i18n-ko">우승 프로젝트</span><span class="i18n-en">WINNING PROJECT</span></dd></div>
-        <div><dt>DSSI DASHBOARD</dt><dd><span class="i18n-ko">정식 출시</span><span class="i18n-en">LAUNCHED</span></dd></div>
-        <div><dt>HANFLOW</dt><dd><span class="i18n-ko">운영 중</span><span class="i18n-en">LIVE</span></dd></div>
-      </dl>
-    </div>
-
-    <div class="hud hud--coordL front" aria-hidden="true"><span>//</span><span>37.5665° N</span></div>
-    <div class="hud hud--coordR front" aria-hidden="true"><span>126.9780° E</span><span>//</span></div>
-
-    <h1 class="hero__name" aria-label="김은율 (Eunyul Kim)">
-      <span data-decode>EUNYUL</span>
-      <span data-decode>KIM</span>
-    </h1>
-
-    <div class="hud hud--bl front">
-      <span class="brk brk--tl"></span><span class="brk brk--tr"></span><span class="brk brk--bl"></span><span class="brk brk--br"></span>
-      <strong class="hero__role"><span class="i18n-ko">김은율 · AI 비즈니스 창업가 · 이와이렙스 대표</span><span class="i18n-en">Eunyul Kim · AI Business Founder · CEO of EY Labs</span></strong>
-      <p class="hero__sub"><span class="i18n-ko">AI를 활용해 불편한 문제를 찾고, 실제로 쓰이는 서비스와 사업으로 만듭니다.</span><span class="i18n-en">I use AI to find real problems and turn them into services and businesses people actually use.</span></p>
-    </div>
-
-    <div class="hud hud--br front" aria-hidden="true">
-      <div class="scrollbar"><span id="scrollPct">000</span><span class="scrollbar__t"><i id="scrollFill"></i></span><span>100</span></div>
-      <span class="hud__scroll">SCROLL</span>
-    </div>
+  <section class="ph-list ph-scroll" id="list" aria-label="이력 목록 / Projects" tabindex="-1">
+    <div id="listIn"><div class="ph-list__head"><h2><span class="i18n-ko">전체 이력</span><span class="i18n-en">All projects</span></h2><p><span class="i18n-ko">22개</span><span class="i18n-en">22 projects</span></p></div><section class="ph-year"><h3>2026</h3><ul><li class="ph-row"><a class="ph-row__a" href="#/work/swift-student-challenge" data-open="0"><span class="ph-row__t"><span class="ph-ico" aria-hidden="true"><img src="logos/org-swift.svg" alt="" loading="lazy" decoding="async"></span><span class="ph-row__name">Swift Student Challenge</span></span><span class="ph-row__f mono"><span><span class="i18n-ko">대회</span><span class="i18n-en">Competition</span></span><span class="pill"><span class="i18n-ko">참가 예정</span><span class="i18n-en">Upcoming</span></span><span class="pill">app</span><span class="pill">swift</span></span><span class="ph-row__c"><span class="ph-org"><img class="ph-org__mark" src="logos/org-apple.svg" alt="" loading="lazy" decoding="async"><span>Apple</span></span></span></a></li><li class="ph-row"><a class="ph-row__a" href="#/work/the-hack-startup-league" data-open="1"><span class="ph-row__t"><span class="ph-ico ph-ico--badge" aria-hidden="true" style="--b:#d7ff3a;--bi:#000">TH</span><span class="ph-row__name">THE HACK STARTUP LEAGUE <small><span class="i18n-ko">전국 고교 창업 리그</span><span class="i18n-en">National high-school league</span></small></span></span><span class="ph-row__f mono"><span><span class="i18n-ko">대회</span><span class="i18n-en">Competition</span></span><span class="pill"><span class="i18n-ko">참가 예정</span><span class="i18n-en">Upcoming</span></span><span class="pill">startup</span><span class="pill">pitch</span></span><span class="ph-row__c"><span class="ph-org"><img class="ph-org__word is-sm" src="logos/org-thehack.png" alt="THE HACK" loading="lazy" decoding="async"></span></span></a></li><li class="ph-row"><a class="ph-row__a" href="#/work/catchs" data-open="2"><span class="ph-row__t"><span class="ph-ico is-round" aria-hidden="true"><img src="icons/catchs-c.png" alt="" loading="lazy" decoding="async"></span><span class="ph-row__name">Catchs <small><span class="i18n-ko">토스 미니앱</span><span class="i18n-en">Toss mini app</span></small></span></span><span class="ph-row__f mono"><span><span class="i18n-ko">서비스</span><span class="i18n-en">Product</span></span><span class="pill pill--dot"><span class="i18n-ko">진행중</span><span class="i18n-en">In progress</span></span><span class="pill">ai</span><span class="pill">app</span></span><span class="ph-row__c"><span class="ph-org"><img class="ph-org__word" src="logos/apps-in-toss.png" alt="Apps in Toss" loading="lazy" decoding="async"></span></span></a></li><li class="ph-row"><a class="ph-row__a" href="#/work/daegu-local-ai-ground" data-open="3"><span class="ph-row__t"><span class="ph-ico ph-ico--badge" aria-hidden="true" style="--b:#19b5a5;--bi:#000"><span class="i18n-ko">대구</span><span class="i18n-en">DG</span></span><span class="ph-row__name"><span class="i18n-ko">지역문제 해결형 AI 활용 경진대회</span><span class="i18n-en">Local Problem-Solving AI Competition</span> <small><span class="i18n-ko">대구 로컬 AI그라운드</span><span class="i18n-en">Daegu Local AI Ground</span></small></span></span><span class="ph-row__f mono"><span><span class="i18n-ko">대회</span><span class="i18n-en">Competition</span></span><span class="pill pill--dot"><span class="i18n-ko">진행중</span><span class="i18n-en">In progress</span></span><span class="pill">ai</span><span class="pill">team</span></span><span class="ph-row__c"><span class="ph-org"><img class="ph-org__word" src="logos/org-daegu.png" alt="대구광역시" loading="lazy" decoding="async"></span></span></a></li><li class="ph-row"><a class="ph-row__a" href="#/work/nungil" data-open="4"><span class="ph-row__t"><span class="ph-ico ph-ico--badge" aria-hidden="true" style="--b:#9b7bff;--bi:#fff"><span class="i18n-ko">눈</span><span class="i18n-en">N</span></span><span class="ph-row__name"><span class="i18n-ko">눈길</span><span class="i18n-en">Nungil</span></span></span><span class="ph-row__f mono"><span><span class="i18n-ko">서비스</span><span class="i18n-en">Product</span></span><span class="pill">ai</span><span class="pill">extension</span></span><span class="ph-row__c"><span class="ph-org"><img class="ph-org__mark" src="logos/lud-dynamics.png" alt="" loading="lazy" decoding="async"><span><span class="i18n-ko">THE해커톤</span><span class="i18n-en">THE Hackathon</span></span></span></span></a></li><li class="ph-row"><a class="ph-row__a" href="#/work/the-hackathon-dreamers" data-open="5"><span class="ph-row__t"><span class="ph-ico" aria-hidden="true"><img src="logos/lud-dynamics.png" alt="" loading="lazy" decoding="async"></span><span class="ph-row__name">THE해커톤 : DREAMERS</span></span><span class="ph-row__f mono"><span><span class="i18n-ko">수상</span><span class="i18n-en">Award</span></span><span class="pill">1st</span><span class="pill">ai</span></span><span class="ph-row__c"><span class="ph-org"><img class="ph-org__word is-sm" src="logos/sup-lud-works.png" alt="Lud Works" loading="lazy" decoding="async"></span></span></a></li><li class="ph-row"><a class="ph-row__a" href="#/work/krswing-summarizer" data-open="6"><span class="ph-row__t"><span class="ph-ico" aria-hidden="true"><img src="icons/krswing-summarizer.png" alt="" loading="lazy" decoding="async"></span><span class="ph-row__name">KRSWING Summarizer</span></span><span class="ph-row__f mono"><span><span class="i18n-ko">서비스</span><span class="i18n-en">Product</span></span><span class="pill">ai</span><span class="pill">extension</span></span><span class="ph-row__c"><span class="ph-org"><img class="ph-org__mark" src="logos/org-chromewebstore.svg" alt="" loading="lazy" decoding="async"><span>Chrome Web Store</span></span></span></a></li><li class="ph-row"><a class="ph-row__a" href="#/work/videocliper" data-open="7"><span class="ph-row__t"><span class="ph-ico" aria-hidden="true"><img src="icons/videocliper.png" alt="" loading="lazy" decoding="async"></span><span class="ph-row__name">VideoCliper <small><span class="i18n-ko">네이버 프리미엄 영상 저장</span><span class="i18n-en">Naver Premium</span></small></span></span><span class="ph-row__f mono"><span><span class="i18n-ko">도구</span><span class="i18n-en">Tool</span></span><span class="pill">extension</span><span class="pill">video</span></span><span class="ph-row__c"><span class="ph-org"><img class="ph-org__mark" src="logos/org-github.svg" alt="" loading="lazy" decoding="async"><span>GitHub</span></span></span></a></li><li class="ph-row"><a class="ph-row__a" href="#/work/bwki" data-open="8"><span class="ph-row__t"><span class="ph-ico" aria-hidden="true"><img src="logos/bwki-mark-white.png" alt="" loading="lazy" decoding="async"></span><span class="ph-row__name"><span class="i18n-ko">BWKI (독일 AI 사업 대회)</span><span class="i18n-en">BWKI (German AI Competition)</span></span></span><span class="ph-row__f mono"><span><span class="i18n-ko">대회</span><span class="i18n-en">Competition</span></span><span class="pill">ai</span><span class="pill">germany</span></span><span class="ph-row__c"><span class="ph-org"><img class="ph-org__mark" src="logos/bwki-mark-white.png" alt="" loading="lazy" decoding="async"><span>BWKI</span></span></span></a></li><li class="ph-row"><a class="ph-row__a" href="#/work/dssi-dashboard" data-open="9"><span class="ph-row__t"><span class="ph-ico" aria-hidden="true"><img src="logos/cover-dssi.png" alt="" loading="lazy" decoding="async"></span><span class="ph-row__name">DSSI DASHBOARD <small><span class="i18n-ko">(구) NOEVA</span><span class="i18n-en">formerly NOEVA</span></small></span></span><span class="ph-row__f mono"><span><span class="i18n-ko">서비스</span><span class="i18n-en">Product</span></span><span class="pill">web</span><span class="pill">school</span></span><span class="ph-row__c"><span class="ph-org"><span><span class="i18n-ko">서울독일학교</span><span class="i18n-en">German School Seoul</span></span></span></span></a></li><li class="ph-row"><a class="ph-row__a" href="#/work/hanflow" data-open="10"><span class="ph-row__t"><span class="ph-ico" aria-hidden="true"><img src="logos/cover-hanflow.png" alt="" loading="lazy" decoding="async"></span><span class="ph-row__name">HANFLOW <small>한플로우</small></span></span><span class="ph-row__f mono"><span><span class="i18n-ko">서비스</span><span class="i18n-en">Product</span></span><span class="pill">fintech</span><span class="pill">ai</span></span><span class="ph-row__c"><span class="ph-org"><img class="ph-org__mark" src="icons/ey-mark.png" alt="" loading="lazy" decoding="async"><span>EY Labs</span></span></span></a></li><li class="ph-row"><a class="ph-row__a" href="#/work/hanflow-derivative" data-open="11"><span class="ph-row__t"><span class="ph-ico" aria-hidden="true"><img src="logos/cover-hanflow.png" alt="" loading="lazy" decoding="async"></span><span class="ph-row__name">HANFLOW <small><span class="i18n-ko">파생</span><span class="i18n-en">Derivative</span></small></span></span><span class="ph-row__f mono"><span><span class="i18n-ko">알고리즘</span><span class="i18n-en">Algorithm</span></span><span class="pill">trading</span><span class="pill">automation</span></span><span class="ph-row__c"><span class="ph-org"><img class="ph-org__mark" src="icons/ey-mark.png" alt="" loading="lazy" decoding="async"><span>EY Labs</span></span></span></a></li></ul></section><section class="ph-year"><h3>2025</h3><ul><li class="ph-row"><a class="ph-row__a" href="#/work/koryo-credit-information" data-open="12"><span class="ph-row__t"><span class="ph-ico" aria-hidden="true"><img src="icons/koreaci.png" alt="" loading="lazy" decoding="async"></span><span class="ph-row__name"><span class="i18n-ko">(주)고려신용정보</span><span class="i18n-en">Koryo Credit Information Co., Ltd.</span></span></span><span class="ph-row__f mono"><span><span class="i18n-ko">인턴</span><span class="i18n-en">Internship</span></span><span class="pill">kosdaq</span><span class="pill">digital</span></span><span class="ph-row__c"><span class="ph-org"><img class="ph-org__mark" src="icons/koreaci.png" alt="" loading="lazy" decoding="async"><span><span class="i18n-ko">고려신용정보</span><span class="i18n-en">Koryo Credit</span></span></span></span></a></li><li class="ph-row"><a class="ph-row__a" href="#/work/hacking-security-specialist" data-open="13"><span class="ph-row__t"><span class="ph-ico ph-ico--badge" aria-hidden="true" style="--b:#00e5a8;--bi:#000"><span class="i18n-ko">해</span><span class="i18n-en">H</span></span><span class="ph-row__name"><span class="i18n-ko">해킹보안전문가 (민간)</span><span class="i18n-en">Hacking Security Specialist</span></span></span><span class="ph-row__f mono"><span><span class="i18n-ko">자격</span><span class="i18n-en">Certification</span></span><span class="pill">security</span></span><span class="ph-row__c"><span class="ph-org"><span><span class="i18n-ko">민간 자격</span><span class="i18n-en">Private cert.</span></span></span></span></a></li><li class="ph-row"><a class="ph-row__a" href="#/work/sisv" data-open="14"><span class="ph-row__t"><span class="ph-ico ph-ico--badge" aria-hidden="true" style="--b:#7cd4ff;--bi:#000">S</span><span class="ph-row__name"><span class="i18n-ko">SISV 체험</span><span class="i18n-en">SISV Program</span></span></span><span class="ph-row__f mono"><span><span class="i18n-ko">프로그램</span><span class="i18n-en">Program</span></span><span class="pill">security</span><span class="pill">hands-on</span></span><span class="ph-row__c"><span class="ph-org"><span>SISV</span></span></span></a></li><li class="ph-row"><a class="ph-row__a" href="#/work/docker-escape-lab" data-open="15"><span class="ph-row__t"><span class="ph-ico ph-ico--badge" aria-hidden="true" style="--b:#2496ed;--bi:#fff">~/</span><span class="ph-row__name"><span class="i18n-ko">Docker 컨테이너 탈출 실습 랩</span><span class="i18n-en">Docker Escape &amp; Container Breakout Lab</span></span></span><span class="ph-row__f mono"><span><span class="i18n-ko">연구</span><span class="i18n-en">Research</span></span><span class="pill">security</span><span class="pill">container</span></span><span class="ph-row__c"><span class="ph-org"><img class="ph-org__mark" src="icons/ey-mark.png" alt="" loading="lazy" decoding="async"><span><span class="i18n-ko">개인 연구</span><span class="i18n-en">Independent</span></span></span></span></a></li><li class="ph-row"><a class="ph-row__a" href="#/work/suid-sgid-research" data-open="16"><span class="ph-row__t"><span class="ph-ico ph-ico--badge" aria-hidden="true" style="--b:#ffb000;--bi:#000">~/</span><span class="ph-row__name"><span class="i18n-ko">SUID/SGID 권한 오설정 연구</span><span class="i18n-en">SUID/SGID Misconfiguration Research</span></span></span><span class="ph-row__f mono"><span><span class="i18n-ko">연구</span><span class="i18n-en">Research</span></span><span class="pill">security</span><span class="pill">linux</span></span><span class="ph-row__c"><span class="ph-org"><img class="ph-org__mark" src="icons/ey-mark.png" alt="" loading="lazy" decoding="async"><span><span class="i18n-ko">개인 연구</span><span class="i18n-en">Independent</span></span></span></span></a></li></ul></section><section class="ph-year"><h3>2024</h3><ul><li class="ph-row"><a class="ph-row__a" href="#/work/linux-privesc-lab" data-open="17"><span class="ph-row__t"><span class="ph-ico ph-ico--badge" aria-hidden="true" style="--b:#ffd84d;--bi:#000">~/</span><span class="ph-row__name"><span class="i18n-ko">리눅스 권한 상승 실습 랩</span><span class="i18n-en">Linux Privilege Escalation Lab</span></span></span><span class="ph-row__f mono"><span><span class="i18n-ko">연구</span><span class="i18n-en">Research</span></span><span class="pill">security</span><span class="pill">linux</span></span><span class="ph-row__c"><span class="ph-org"><img class="ph-org__mark" src="icons/ey-mark.png" alt="" loading="lazy" decoding="async"><span><span class="i18n-ko">개인 연구</span><span class="i18n-en">Independent</span></span></span></span></a></li><li class="ph-row"><a class="ph-row__a" href="#/work/graphql-security-toolkit" data-open="18"><span class="ph-row__t"><span class="ph-ico ph-ico--badge" aria-hidden="true" style="--b:#e10098;--bi:#fff">~/</span><span class="ph-row__name"><span class="i18n-ko">GraphQL 보안 점검 도구</span><span class="i18n-en">GraphQL Security Testing Toolkit</span></span></span><span class="ph-row__f mono"><span><span class="i18n-ko">도구</span><span class="i18n-en">Tool</span></span><span class="pill">security</span><span class="pill">api</span></span><span class="ph-row__c"><span class="ph-org"><img class="ph-org__mark" src="icons/ey-mark.png" alt="" loading="lazy" decoding="async"><span><span class="i18n-ko">개인 연구</span><span class="i18n-en">Independent</span></span></span></span></a></li><li class="ph-row"><a class="ph-row__a" href="#/work/prototype-pollution-research" data-open="19"><span class="ph-row__t"><span class="ph-ico ph-ico--badge" aria-hidden="true" style="--b:#f7df1e;--bi:#000">~/</span><span class="ph-row__name"><span class="i18n-ko">프로토타입 오염 취약점 연구</span><span class="i18n-en">Prototype Pollution Exploitation Research</span></span></span><span class="ph-row__f mono"><span><span class="i18n-ko">연구</span><span class="i18n-en">Research</span></span><span class="pill">security</span><span class="pill">javascript</span></span><span class="ph-row__c"><span class="ph-org"><img class="ph-org__mark" src="icons/ey-mark.png" alt="" loading="lazy" decoding="async"><span><span class="i18n-ko">개인 연구</span><span class="i18n-en">Independent</span></span></span></span></a></li><li class="ph-row"><a class="ph-row__a" href="#/work/web-cache-poisoning" data-open="20"><span class="ph-row__t"><span class="ph-ico ph-ico--badge" aria-hidden="true" style="--b:#a3a3ff;--bi:#000">~/</span><span class="ph-row__name"><span class="i18n-ko">웹 캐시 포이즈닝 연구 및 PoC</span><span class="i18n-en">Web Cache Poisoning Research &amp; PoC</span></span></span><span class="ph-row__f mono"><span><span class="i18n-ko">연구</span><span class="i18n-en">Research</span></span><span class="pill">security</span><span class="pill">web</span></span><span class="ph-row__c"><span class="ph-org"><img class="ph-org__mark" src="icons/ey-mark.png" alt="" loading="lazy" decoding="async"><span><span class="i18n-ko">개인 연구</span><span class="i18n-en">Independent</span></span></span></span></a></li></ul></section><section class="ph-year"><h3>2022</h3><ul><li class="ph-row"><a class="ph-row__a" href="#/work/pentest-toolkit" data-open="21"><span class="ph-row__t"><span class="ph-ico" aria-hidden="true"><img src="icons/ey-mark.png" alt="" loading="lazy" decoding="async"></span><span class="ph-row__name"><span class="i18n-ko">모의해킹 툴킷</span><span class="i18n-en">Pentest Toolkit</span></span></span><span class="ph-row__f mono"><span><span class="i18n-ko">도구</span><span class="i18n-en">Tool</span></span><span class="pill">security</span><span class="pill">education</span></span><span class="ph-row__c"><span class="ph-org"><img class="ph-org__mark" src="icons/ey-mark.png" alt="" loading="lazy" decoding="async"><span>EYK</span></span></span></a></li></ul></section></div>
   </section>
-
-  <!-- ═══ 소개 ═══ -->
-  <section class="about" id="about" data-scene="about" data-theme="light">
-    <div class="blk blk--v back" aria-hidden="true"></div>
-    <div class="blk blk--a back" data-drift="-14" aria-hidden="true"></div>
-    <div class="blk blk--b back" data-drift="16" aria-hidden="true"></div>
-    <div class="about__num front" aria-hidden="true">0018</div>
-    <div class="corner corner--l front" aria-hidden="true"><span>AI BUSINESS FOUNDER</span><span>AI SERVICES<br>AUTOMATION<br>SECURITY</span></div>
-    <div class="corner corner--r front" aria-hidden="true"><span>AI SERVICES<br>AUTOMATION<br>SECURITY</span><span>AI BUSINESS FOUNDER</span></div>
-    <div class="flip front" aria-hidden="true">
-      <span>BUSINESS<br>PRODUCT<br>AI SERVICE<br>LLM TOOLING</span>
-      <span>AUTOMATION<br>DATA PIPELINE<br>WEB HACKING<br>REVERSING</span>
-    </div>
-
-    <div class="sec-top sec-top--about"></div>
-    <div class="sheet sheet--grid front">
-      <article class="dom rv">
-        <b>01</b>
-        <h2><span class="i18n-ko">AI로 문제를 찾아 사업으로 만듭니다</span><span class="i18n-en">Turning problems into businesses with AI</span></h2>
-        <p><span class="i18n-ko">일상과 현장의 불편한 점에서 출발해 AI를 활용한 서비스를 기획하고, 직접 만들어 사업으로 연결합니다. 이와이렙스를 설립해 아이디어를 실제 서비스로 옮기고 있습니다.</span><span class="i18n-en">Starting from everyday frustrations, I plan AI-powered services, build them myself, and connect them to a business. I founded EY Labs to turn ideas into real services.</span></p>
-      </article>
-      <article class="dom rv">
-        <b>02</b>
-        <h2><span class="i18n-ko">AI를 실질적인 도구로 적용합니다</span><span class="i18n-en">Applying AI as a practical tool</span></h2>
-        <p><span class="i18n-ko">새로운 모델과 도구를 검토하고, 필요한 경우 직접 실험과 파인튜닝을 수행합니다. 데이터에서 패턴과 이상 신호를 찾아 실제 의사결정으로 잇습니다.</span><span class="i18n-en">I evaluate new models and tools, and when needed, run experiments and fine-tuning myself. I find patterns and anomalies in data and connect them to real decisions.</span></p>
-      </article>
-      <article class="dom rv">
-        <b>03</b>
-        <h2><span class="i18n-ko">반복 가능한 판단을 알고리즘화합니다</span><span class="i18n-en">Converting repeatable judgment into algorithms</span></h2>
-        <p><span class="i18n-ko">명확한 규칙과 검증 가능한 기준이 있는 과정은 자동화의 대상이 될 수 있습니다. 매매 전략과 운영 워크플로를 구조화하여 더 일관되고 재현 가능한 결과를 만듭니다.</span><span class="i18n-en">Processes with clear rules and verifiable criteria can be automated. I structure trading strategies and operational workflows to produce more consistent, reproducible outcomes.</span></p>
-      </article>
-      <article class="dom rv">
-        <b>04</b>
-        <h2><span class="i18n-ko">보안을 이해하고 서비스를 만듭니다</span><span class="i18n-en">Building with security in mind</span></h2>
-        <p><span class="i18n-ko">바이너리, 웹, 포렌식 영역에서 취약점이 발생하는 구조적 원인을 연구한 경험을 바탕으로, 더 신뢰할 수 있는 서비스를 설계합니다.</span><span class="i18n-en">Having studied the structural causes of vulnerabilities across binaries, web, and forensics, I design services that people can trust.</span></p>
-      </article>
-    </div>
-  </section>
-
-  <!-- ═══ 프로젝트 ═══ -->
-  <section class="sec" id="work" data-scene="work" data-theme="dark">
-    <div class="sec-top">
-      <h2 class="title" style="--t:34vw" data-decode>WORK</h2>
-      <p class="sec-label front"><span class="i18n-ko">프로젝트</span><span class="i18n-en">Projects</span></p>
-    </div>
-
-    <div class="sheet front">
-      <div class="row row--dated rv">
-        <time>2026.12 — 2027.02<span class="tag tag--plan"><span class="i18n-ko">참가 예정</span><span class="i18n-en">Upcoming</span></span></time>
-        <strong><img class="ico" src="logos/org-swift.svg?v=07a08389b4" alt="" width="22" height="22"><a href="https://developer.apple.com/swift-student-challenge/" target="_blank" rel="noopener noreferrer">Swift Student Challenge</a></strong>
-        <div class="row__body"><p><span class="i18n-ko">Apple이 전 세계 학생을 대상으로 여는 앱 개발 대회입니다. Swift로 직접 만든 앱으로 창의성과 개발 역량을 보여 줍니다. 2027년 2월 8일~28일 제출 기간에 맞춰 연말부터 준비해 참가할 예정입니다.</span><span class="i18n-en">Apple's app development challenge for students around the world, showcasing creativity and coding skills with an app built in Swift. Preparing from the end of 2026 for the February 8–28, 2027 submission window.</span></p>
-          <dl class="credits">
-            <div><dt><span class="i18n-ko">주최</span><span class="i18n-en">Hosted by</span></dt><dd><a href="https://developer.apple.com/" target="_blank" rel="noopener noreferrer"><img class="is-mark" src="logos/org-apple.svg?v=737f453aa9" alt="" width="18" height="18">Apple</a></dd></div>
-            <div><dt><span class="i18n-ko">언어</span><span class="i18n-en">Language</span></dt><dd><a href="https://www.swift.org/" target="_blank" rel="noopener noreferrer"><img class="is-mark" src="logos/org-swift.svg?v=07a08389b4" alt="" width="18" height="18">Swift</a></dd></div>
-          </dl>
-        </div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2026.12<span class="tag tag--plan"><span class="i18n-ko">참가 예정</span><span class="i18n-en">Upcoming</span></span></time>
-        <strong><a href="https://thehack.team/events/season/" target="_blank" rel="noopener noreferrer">THE HACK STARTUP LEAGUE <small><span class="i18n-ko">전국 고교 창업 리그</span><span class="i18n-en">National high-school league</span></small></a></strong>
-        <div class="row__body"><p><span class="i18n-ko">학교에서 찾은 문제를 제품으로 만들어 겨루는 고등학생 창업 리그입니다. 예선 · 지역 본선 · 결선 3라운드로 진행되며, 연말 결선에서는 전국 15팀이 투자자 앞에서 직접 발표합니다. 연말에 참가할 예정입니다.</span><span class="i18n-en">A startup league where high-school students turn problems they find at school into products. Three rounds (qualifiers, regional finals, national final); at the year-end final, 15 teams pitch directly to investors. Joining at the end of 2026.</span></p>
-          <dl class="credits">
-            <div><dt><span class="i18n-ko">주최</span><span class="i18n-en">Hosted by</span></dt><dd><a href="https://thehack.team/events/" target="_blank" rel="noopener noreferrer"><img class="is-sm" src="logos/org-thehack.png?v=745889d151" alt="THE HACK" width="133" height="14"></a></dd></div>
-          </dl>
-        </div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2026.11 — <span class="i18n-ko">현재</span><span class="i18n-en">Now</span><span class="tag tag--live"><span class="i18n-ko">진행중</span><span class="i18n-en">In progress</span></span></time>
-        <strong><img class="ico" src="icons/catchs.png?v=c608217238" alt="" width="22" height="22">Catchs <small><span class="i18n-ko">토스 미니앱</span><span class="i18n-en">Toss mini app</span></small></strong>
-        <div class="row__body"><p><span class="i18n-ko">경찰청 LOST112 공공데이터와 AI 매칭 기술을 활용해 대중교통 및 공공장소에서 잃어버린 물건을 실시간으로 찾아주는 토스 미니앱 서비스입니다.</span><span class="i18n-en">A Toss mini-app service that uses the Korean National Police Agency's LOST112 public data and AI matching to find items lost on public transport and in public places in real time.</span></p>
-          <dl class="credits">
-            <div><dt><span class="i18n-ko">플랫폼</span><span class="i18n-en">Platform</span></dt><dd><a href="https://toss.im/apps-in-toss" target="_blank" rel="noopener noreferrer"><img src="logos/apps-in-toss.png?v=81179752fb" alt="Apps in Toss" width="118" height="18"></a></dd></div>
-            <div><dt><span class="i18n-ko">데이터</span><span class="i18n-en">Data</span></dt><dd><span class="i18n-ko">경찰청 LOST112 공공데이터</span><span class="i18n-en">KNPA LOST112 public data</span></dd></div>
-          </dl>
-        </div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2026.11 — <span class="i18n-ko">현재</span><span class="i18n-en">Now</span><span class="tag tag--live"><span class="i18n-ko">진행중</span><span class="i18n-en">In progress</span></span></time>
-        <strong><a href="https://www.dgucenter.or.kr/bbs/board.php?bo_table=notice&amp;wr_id=744" target="_blank" rel="noopener noreferrer"><span class="i18n-ko">지역문제 해결형 AI 활용 경진대회</span><span class="i18n-en">Local Problem-Solving AI Competition</span> <small><span class="i18n-ko">대구 로컬 AI그라운드</span><span class="i18n-en">Daegu Local AI Ground</span></small></a></strong>
-        <div class="row__body"><p><span class="i18n-ko">2026 창업도시 프로젝트 「대구 로컬 AI그라운드」. AI로 도시재생 · 교통 · 안전 · 환경 · 복지 등 지역 문제를 해결하는 아이디어와 서비스를 팀으로 기획 · 개발해 겨루는 대회에 참가하고 있습니다. 예선(2026.12) · 멘토링을 거쳐 2027년 1월 본선이 열립니다.</span><span class="i18n-en">2026 Startup City Project "Daegu Local AI Ground." Competing as a team to plan and build AI ideas and services that solve local problems such as urban regeneration, transport, safety, environment, and welfare. Qualifiers in December 2026 and mentoring lead to the final in January 2027.</span></p>
-          <dl class="credits">
-            <div><dt><span class="i18n-ko">주최</span><span class="i18n-en">Hosted by</span></dt><dd><a href="https://www.daegu.go.kr/" target="_blank" rel="noopener noreferrer"><img class="is-lg" src="logos/org-daegu.png?v=2e6afdc5a1" alt="대구광역시" width="80" height="18"></a><a href="https://ccei.creativekorea.or.kr/daegu/" target="_blank" rel="noopener noreferrer"><img src="logos/org-daegu-cei.png?v=1aae30156b" alt="대구창조경제혁신센터" width="92" height="14"></a></dd></div>
-            <div><dt><span class="i18n-ko">주관</span><span class="i18n-en">Organized by</span></dt><dd><a href="https://dpi.re.kr/" target="_blank" rel="noopener noreferrer"><img class="is-lg" src="logos/org-dpi.png?v=ea86983580" alt="대구정책연구원" width="85" height="18"></a><a href="https://www.dgucenter.or.kr/" target="_blank" rel="noopener noreferrer"><img class="is-xl" src="logos/org-dgucenter.png?v=ae227edef6" alt="대구광역시 창의도시재생지원센터" width="83" height="22"></a></dd></div>
-          </dl>
-        </div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2026.10.31</time>
-        <strong><a href="https://nungil.the-hackathon-dreamers.axhub.page/" target="_blank" rel="noopener noreferrer"><span class="i18n-ko">눈길</span><span class="i18n-en">Nungil</span></a></strong>
-        <div class="row__body"><p><span class="i18n-ko">손을 사용하지 않고, 눈과 목소리만으로 몸이 불편한 사람들을 위한 완전히 새로운 인터넷 브라우징 경험. 시선과 머리 움직임, 목소리, AI로 브라우저를 제어하는 크롬 확장 프로그램입니다.</span><span class="i18n-en">A completely new way to browse the internet for people with physical disabilities, using only the eyes and voice, without hands. A Chrome extension controlled by gaze, head movement, voice, and AI.</span></p>
-          <p class="row__award"><span class="i18n-ko">THE 해커톤: DREAMERS #1등 우승 프로젝트</span><span class="i18n-en">THE Hackathon: DREAMERS #1 winning project</span></p>
-          <p class="row__note"><span class="i18n-ko">이 프로젝트는 OpenAI 및 (주)루드다이나믹스, (주)조코딩에이엑스파트너스의 지원을 받았습니다.</span><span class="i18n-en">This project was supported by OpenAI, Lud Dynamics Inc., and Jocoding AX Partners Inc.</span></p>
-          <ul class="sup">
-            <li><img src="logos/openai.svg?v=2b4a04ddc2" alt="" width="20" height="20"><span>OpenAI</span></li>
-            <li><img src="logos/lud-dynamics.png?v=a99e9376b3" alt="" width="20" height="20"><a href="https://www.lud.works/me" target="_blank" rel="noopener noreferrer"><span class="i18n-ko">(주)루드다이나믹스</span><span class="i18n-en">Lud Dynamics Inc.</span></a></li>
-            <li><img src="logos/jocoding-ax.svg?v=52db5ba6dd" alt="" width="26" height="18"><a href="https://axhub.ai/" target="_blank" rel="noopener noreferrer"><span class="i18n-ko">(주)조코딩에이엑스파트너스</span><span class="i18n-en">Jocoding AX Partners Inc.</span></a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2026.10.31</time>
-        <strong><img class="ico" src="logos/lud-dynamics.png?v=a99e9376b3" alt="" width="22" height="22"><a href="https://www.lud.works/events/the-hackathon-dreamers-2026" target="_blank" rel="noopener noreferrer">THE해커톤 : DREAMERS</a></strong>
-        <div class="row__body"><p><span class="i18n-ko">코딩과 AI 비즈니스 아이디어로 불편한 점을 해소하는 대회에서 눈길로 <b>1등 우승</b>했습니다.</span><span class="i18n-en">Won <b>1st place</b> with Nungil at a competition for solving everyday problems with code and AI business ideas.</span></p>
-          <dl class="credits">
-            <div><dt><span class="i18n-ko">후원</span><span class="i18n-en">Supported by</span></dt><dd><a href="https://geekble.com/" target="_blank" rel="noopener noreferrer"><img src="logos/sup-geekble.png?v=0d6beceb59" alt="Geekble" width="86" height="18"></a><a href="https://lud.kr/" target="_blank" rel="noopener noreferrer"><img src="logos/sup-lud-dynamics.png?v=5b5fea0fe3" alt="Lud Dynamics" width="130" height="18"></a><a href="https://www.lud.works/me" target="_blank" rel="noopener noreferrer"><img class="is-sm" src="logos/sup-lud-works.png?v=c944bc0273" alt="Lud Works" width="132" height="14"></a></dd></div>
-            <div><dt>SPEAKER</dt><dd class="is-list"><div class="credits__item"><a href="https://alephlab.ai/ko" target="_blank" rel="noopener noreferrer"><img src="logos/sup-aleph.png?v=3fd58a60e2" alt="" width="14" height="18">AlephLab</a><span class="i18n-ko">한관엽 대표 (YC 25)</span><span class="i18n-en">한관엽, CEO (YC 25)</span></div><div class="credits__item"><a href="https://www.kaist.ac.kr/kr/" target="_blank" rel="noopener noreferrer"><img src="logos/sup-kaist.png?v=2290692d30" alt="KAIST" width="63" height="18"></a><span class="i18n-ko">전 총학생회장</span><span class="i18n-en">Former Student Body President</span></div><div class="credits__item"><a href="https://toss.im/" target="_blank" rel="noopener noreferrer"><img src="logos/sup-toss.png?v=0ba58b6ee5" alt="Toss" width="59" height="18"></a><span class="i18n-ko">최영빈 님 · 최연소 Toss PO</span><span class="i18n-en">최영빈 · Toss's youngest PO</span></div><div class="credits__item"><a href="https://geekble.com/" target="_blank" rel="noopener noreferrer"><img src="logos/sup-geekble.png?v=0d6beceb59" alt="Geekble" width="86" height="18"></a></div></dd></div>
-          </dl>
-        </div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2026.08</time>
-        <strong><img class="ico" src="icons/krswing-summarizer.png?v=e44b70171a" alt="" width="22" height="22"><a href="https://chromewebstore.google.com/detail/krswing-summarizer/pjfifdklibolhdfmcnpmfjmikimbobok" target="_blank" rel="noopener noreferrer">KRSWING Summarizer</a></strong>
-        <div class="row__body"><p><span class="i18n-ko">유튜브 영상과 웹 글을 본인의 Gemini, OpenAI, ChatGPT 계정으로 요약하고 이어서 질문할 수 있는 크롬 확장 프로그램입니다. 크롬 웹 스토어에 공개되어 있습니다.</span><span class="i18n-en">A Chrome extension that summarizes YouTube videos and articles with your own Gemini, OpenAI, or ChatGPT account and lets you ask follow-up questions. Available on the Chrome Web Store.</span></p>
-          <p class="row__note"><a href="https://github.com/e7yxi77/KrSwingSummarizer_ChromeExtension" target="_blank" rel="noopener noreferrer">GitHub</a></p></div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2026.08</time>
-        <strong><img class="ico" src="icons/videocliper.png?v=53750bf443" alt="" width="22" height="22"><a href="https://github.com/e7yxi77/NaverPremiumContentsVideoCliper_ChromeExtension" target="_blank" rel="noopener noreferrer">VideoCliper <small><span class="i18n-ko">네이버 프리미엄 영상 저장</span><span class="i18n-en">Naver Premium</span></small></a></strong>
-        <div class="row__body"><p><span class="i18n-ko">네이버 프리미엄콘텐츠의 구독 영상을 화질을 골라 MP4로 저장하는 크롬 확장 프로그램입니다. 여러 구간을 병렬로 받아 다운로드 속도를 높였습니다. 본인이 구독 중인 콘텐츠의 개인 소장용입니다.</span><span class="i18n-en">A Chrome extension that saves subscribed Naver Premium Contents videos as MP4 at a chosen quality, using parallel range requests for faster downloads. For personal archiving of content you subscribe to.</span></p></div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2026.06.23 — 2026.10.05</time>
-        <strong><img class="ico" src="icons/bwki.png?v=44dbb5b3be" alt="" width="22" height="22"><a href="https://www.bw-ki.de/" target="_blank" rel="noopener noreferrer"><span class="i18n-ko">BWKI (독일 AI 사업 대회)</span><span class="i18n-en">BWKI (German AI Competition)</span></a></strong>
-        <div class="row__body"><p><span class="i18n-ko">독일 연방 AI 경진대회(Bundeswettbewerb Künstliche Intelligenz)에서 AI 활용 서비스 개발을 진행했습니다.</span><span class="i18n-en">AI-powered service development for the German national AI competition (Bundeswettbewerb Künstliche Intelligenz).</span></p><img class="partners" src="logos/bwki-partners.png?v=66b1ef560a" alt="Empfohlen von: Kultusministerkonferenz. Mitglied bei: Arbeitsgemeinschaft bundesweiter Jugendwettbewerbe." width="500" height="93"></div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2026.03 — 2026.11</time>
-        <strong><img class="ico" src="icons/dssi.png?v=0a9646d002" alt="" width="22" height="22"><a href="https://dssi.kr" target="_blank" rel="noopener noreferrer">DSSI DASHBOARD <small><span class="i18n-ko">(구) NOEVA</span><span class="i18n-en">formerly NOEVA</span></small></a></strong>
-        <div class="row__body"><p><span class="i18n-ko">학교 구성원이 주요 정보를 한곳에서 확인하는 통합 대시보드. 서울독일학교 정식 출시 서비스입니다.</span><span class="i18n-en">A unified dashboard where the school community finds essential information in one place. Officially launched at the German School Seoul.</span></p></div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2026.01 — <span class="i18n-ko">현재</span><span class="i18n-en">Now</span></time>
-        <strong><img class="ico" src="icons/hanflow.png?v=864cee575f" alt="" width="22" height="22"><a href="https://about.hanflow.org/" target="_blank" rel="noopener noreferrer">HANFLOW <small>한플로우</small></a></strong>
-        <div class="row__body"><p><span class="i18n-ko">실시간 지수, 수급 동향, 당일 주도주, AI 시황 요약을 한 화면에 모은 단타 매매를 위한 통합 대시보드입니다.</span><span class="i18n-en">An integrated dashboard for day trading, bringing live indices, market flows, leading stocks, and AI market summaries onto one screen.</span></p>
-          <dl class="credits">
-            <div><dt><span class="i18n-ko">연동 API</span><span class="i18n-en">APIs used</span></dt><dd><a href="https://openapi.kiwoom.com/main/home" target="_blank" rel="noopener noreferrer"><img src="logos/api-kiwoom.png?v=69ff8dd483" alt="키움증권" width="56" height="18">REST API</a><a href="https://apiportal.koreainvestment.com/" target="_blank" rel="noopener noreferrer"><img src="logos/api-kis.png?v=14c6fbc16c" alt="한국투자증권" width="108" height="18">REST API</a></dd></div>
-          </dl>
-        </div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2026.01 — <span class="i18n-ko">현재</span><span class="i18n-en">Now</span></time>
-        <strong><img class="ico" src="icons/hanflow.png?v=864cee575f" alt="" width="22" height="22">HANFLOW <small><span class="i18n-ko">파생</span><span class="i18n-en">Derivative</span></small></strong>
-        <div class="row__body"><p><span class="i18n-ko">프로그램 자동매매로 한달 최대 60% 수익 달성</span><span class="i18n-en">Program-driven automated trading, reaching up to a 60% return in a month</span></p></div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2025.12 — 2026.01</time>
-        <strong><img class="ico" src="icons/koreaci.png?v=d61691abf7" alt="" width="22" height="22"><a href="https://koreaci.co.kr/2026/ko/index.php" target="_blank" rel="noopener noreferrer"><span class="i18n-ko">(주)고려신용정보</span><span class="i18n-en">Koryo Credit Information Co., Ltd.</span></a></strong>
-        <div class="row__body"><p><span class="i18n-ko">코스닥 상장사이자 대한민국 1위 채권추심 기업인 고려신용정보의 디지털혁신단에서 인턴으로 근무하며 실무를 경험했습니다.</span><span class="i18n-en">Interned at the Digital Innovation Team of Koryo Credit Information, a KOSDAQ-listed company and Korea's No. 1 debt collection firm, gaining hands-on industry experience.</span></p></div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2025.09.18</time>
-        <strong><span class="i18n-ko">해킹보안전문가 (민간)</span><span class="i18n-en">Hacking Security Specialist</span></strong>
-        <div class="row__body"><p><span class="i18n-ko">해킹·보안 분야 민간 자격증 취득</span><span class="i18n-en">Private certification in hacking and security</span></p></div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2025.06 — 2025.08</time>
-        <strong><span class="i18n-ko">SISV 체험</span><span class="i18n-en">SISV Program</span></strong>
-        <div class="row__body"><p><span class="i18n-ko">사이버보안의 주요 분야를 실습 중심으로 익힌 보안 체험 프로그램입니다.</span><span class="i18n-en">A hands-on program covering key areas of cybersecurity.</span></p></div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2025.02</time>
-        <strong><span class="i18n-ko">Docker 컨테이너 탈출 실습 랩</span><span class="i18n-en">Docker Escape &amp; Container Breakout Lab</span></strong>
-        <div class="row__body"><p><span class="i18n-ko">컨테이너 격리 구조와 탈출 조건을 직접 재현하며 학습하는 실습 환경을 구축했습니다.</span><span class="i18n-en">Built a lab to study container isolation and reproduce breakout conditions.</span></p></div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2025.01</time>
-        <strong><span class="i18n-ko">SUID/SGID 권한 오설정 연구</span><span class="i18n-en">SUID/SGID Misconfiguration Research</span></strong>
-        <div class="row__body"><p><span class="i18n-ko">권한 오설정이 보안에 미치는 영향을 분석하고 재현했습니다.</span><span class="i18n-en">Analyzed and reproduced the security impact of permission misconfigurations.</span></p></div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2024.12</time>
-        <strong><span class="i18n-ko">리눅스 권한 상승 실습 랩</span><span class="i18n-en">Linux Privilege Escalation Lab</span></strong>
-        <div class="row__body"><p><span class="i18n-ko">권한 상승 기법을 체계적으로 학습하는 실습 환경을 구축하고 분석했습니다.</span><span class="i18n-en">Built and analyzed a structured lab for privilege escalation techniques.</span></p></div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2024.11</time>
-        <strong><span class="i18n-ko">GraphQL 보안 점검 도구</span><span class="i18n-en">GraphQL Security Testing Toolkit</span></strong>
-        <div class="row__body"><p><span class="i18n-ko">GraphQL API의 보안 점검 절차를 효율화하는 테스트 도구를 개발했습니다.</span><span class="i18n-en">Developed a testing tool that streamlines security assessment for GraphQL APIs.</span></p></div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2024.10</time>
-        <strong><span class="i18n-ko">프로토타입 오염 취약점 연구</span><span class="i18n-en">Prototype Pollution Exploitation Research</span></strong>
-        <div class="row__body"><p><span class="i18n-ko">JavaScript 프로토타입 오염의 발생 조건과 악용 가능성을 분석했습니다.</span><span class="i18n-en">Analyzed the conditions and impact of JavaScript prototype pollution.</span></p></div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2024.09</time>
-        <strong><span class="i18n-ko">웹 캐시 포이즈닝 연구 및 PoC</span><span class="i18n-en">Web Cache Poisoning Research &amp; PoC</span></strong>
-        <div class="row__body"><p><span class="i18n-ko">HTTP 캐시 동작을 분석하고 취약 조건을 재현한 개념 증명을 만들었습니다.</span><span class="i18n-en">Built a proof of concept reproducing vulnerable conditions in HTTP cache behavior.</span></p></div>
-      </div>
-      <div class="row row--dated rv">
-        <time>2022.04 — 2022.05</time>
-        <strong><img class="ico" src="icons/ey-mark.png?v=dec0788d8a" alt="" width="22" height="22"><a href="tools.html"><span class="i18n-ko">모의해킹 툴킷</span><span class="i18n-en">Pentest Toolkit</span></a></strong>
-        <div class="row__body"><p><span class="i18n-ko">보안 원리와 모의해킹 절차를 학습하기 위해 파트너와 공동 개발한 교육·연구용 도구입니다. 승인된 환경에서만 사용할 수 있습니다.</span><span class="i18n-en">An educational and research tool co-developed with a partner to learn security principles and penetration testing. For authorized environments only.</span></p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ 기술 ═══ -->
-  <section class="sec" id="stack" data-scene="stack" data-theme="light">
-    <div class="sec-top">
-      <h2 class="title title--blue" style="--t:37vw" aria-label="기술 Stack">BUILD</h2>
-      <p class="sec-label front"><span class="i18n-ko">기술</span><span class="i18n-en">Stack</span></p>
-    </div>
-    <div class="sheet sheet--two front">
-      <div class="stack__col rv">
-        <h3><span class="i18n-ko">언어</span><span class="i18n-en">Languages</span></h3>
-        <ul><li><img src="icons/lang-typescript.svg?v=7f023e8d1e" alt="" width="28" height="28">TypeScript</li><li><img src="icons/lang-javascript.svg?v=c9be35a7a8" alt="" width="28" height="28">JavaScript</li><li><img src="icons/lang-java.svg?v=31c94bd8f8" alt="" width="28" height="28">Java</li><li><img src="icons/lang-c.svg?v=fde4284070" alt="" width="28" height="28">C</li><li><img src="icons/lang-cplusplus.svg?v=adf33f5026" alt="" width="28" height="28">C++</li><li><img src="icons/lang-python.svg?v=ad9468e1c4" alt="" width="28" height="28">Python</li><li><img src="icons/lang-go.svg?v=36a745fe15" alt="" width="28" height="28">Go</li><li><img src="icons/lang-asm.svg?v=dc5363b591" alt="" width="28" height="28">x86 Assembly</li></ul>
-      </div>
-      <div class="stack__col rv">
-        <h3><span class="i18n-ko">웹</span><span class="i18n-en">Web</span></h3>
-        <ul><li><img src="icons/lang-html5.svg?v=dfd65fdd7e" alt="" width="28" height="28">HTML5</li><li><img src="icons/lang-css3.svg?v=f73d87c6b7" alt="" width="28" height="28">CSS3</li><li><img src="icons/lang-react.svg?v=ab9136a1a4" alt="" width="28" height="28">React</li><li><img src="icons/lang-nodejs.svg?v=021851b758" alt="" width="28" height="28">Node.js</li></ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ 목표 ═══ -->
-  <section class="sec" id="goals" data-scene="goals" data-theme="dark">
-    <div class="sec-top">
-      <h2 class="title" style="--t:29vw" data-decode>GOALS</h2>
-      <p class="sec-label front"><span class="i18n-ko">목표</span><span class="i18n-en">Next</span></p>
-    </div>
-    <div class="sheet front">
-      <div class="row row--top rv">
-        <strong><span class="i18n-ko ko">AI 사업으로 100억+ 수익</span><span class="i18n-en">₩10B+ FROM MY AI BUSINESS</span></strong>
-        <p><span class="i18n-ko">내 AI 사업으로 100억 원 이상의 수익을 내는 것</span><span class="i18n-en">Earning over 10 billion won from my own AI business</span></p>
-      </div>
-      <div class="row rv">
-        <strong>BoB / WHS</strong>
-        <p><span class="i18n-ko">차세대 보안리더 양성 프로그램</span><span class="i18n-en">Next-generation security leader programs</span></p>
-      </div>
-      <div class="row rv">
-        <strong><img class="ico" width="22" height="22" src="icons/autoever.png?v=0beb8dd8e5" alt="" width="26" height="26"><a href="https://autoeveritdream.com/" target="_blank" rel="noopener noreferrer"><span class="i18n-ko ko">현대오토에버 화이트햇해킹</span><span class="i18n-en">Hyundai AutoEver White-Hat</span></a></strong>
-        <p><span class="i18n-ko">고교생 대상 화이트햇해킹 양성교육</span><span class="i18n-en">White-hat hacking program for high-school students</span></p>
-      </div>
-      <div class="row rv">
-        <strong><img class="ico" src="icons/cce.svg?v=3f23c6e642" alt="" width="26" height="26"><a href="https://cce.cstec.kr/" target="_blank" rel="noopener noreferrer"><span class="i18n-ko ko">CCE 사이버공격방어대회</span><span class="i18n-en">CCE</span></a></strong>
-        <p><span class="i18n-ko">실전형 사이버보안 경진대회</span><span class="i18n-en">Cyber Conflict Exercise, a practical competition</span></p>
-      </div>
-      <div class="row rv">
-        <strong><img class="ico" src="icons/offsec.png?v=0365e2ced8" alt="" width="26" height="26"><a href="https://www.offsec.com/" target="_blank" rel="noopener noreferrer">OSCP</a> / <img class="ico" src="icons/ceh.png?v=7bf544a9d9" alt="" width="26" height="26"><a href="https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/" target="_blank" rel="noopener noreferrer">CEH</a></strong>
-        <p><span class="i18n-ko">국제 보안 자격 취득</span><span class="i18n-en">International security certifications</span></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ 문의 · 사업장 정보 ═══ -->
-  <section class="contact" id="contact" data-scene="contact" data-theme="blue">
-    <h2 class="contact__big front">
-      <span class="i18n-ko">불편을 찾아<br>사업으로 만듭니다</span>
-      <span class="i18n-en"><span data-decode>FIND THE FLAW</span><br><span data-decode>FIX THE FLOW</span></span>
-    </h2>
-
-    <div class="cta front">
-      <div class="cta__main">
-        <p class="cta__label"><span class="i18n-ko">문의</span><span class="i18n-en">Get in touch</span></p>
-        <a class="cta__mail" href="mailto:contact@eyk.kr">contact@eyk.kr</a>
-        <p class="cta__sub"><span class="i18n-ko">프로젝트 · 협업 · 사업 제안은 이메일로 보내 주세요.</span><span class="i18n-en">For projects, collaboration, or business proposals, please send an email.</span></p>
-      </div>
-      <div class="cta__actions">
-        <a class="btn btn--solid" href="mailto:contact@eyk.kr"><span class="i18n-ko">메일 보내기</span><span class="i18n-en">Send an email</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-        <button class="btn btn--line" type="button" data-copy="contact@eyk.kr"><span class="copy-idle"><span class="i18n-ko">주소 복사</span><span class="i18n-en">Copy address</span></span><span class="copy-done"><span class="i18n-ko">복사했습니다</span><span class="i18n-en">Copied</span></span></button>
-      </div>
-    </div>
-
-    <footer class="site-foot front">
-      <div class="site-foot__grid">
-        <div class="site-foot__brand">
-          <img class="site-foot__logo" src="logos/ey-labs.png?v=4efb3dba8e" alt="EY LABS" width="120" height="89">
-          <p><span class="i18n-ko">AI 비즈니스 창업 · 이와이렙스</span><span class="i18n-en">AI business founder · EY Labs</span></p>
-          <ul class="site-foot__links">
-            <li><a href="mailto:contact@eyk.kr">contact@eyk.kr</a></li>
-            <li><span class="site-foot__k"><span class="i18n-ko">디스코드</span><span class="i18n-en">Discord</span></span>@dogpoobug</li>
-            <li><a href="https://github.com/e7yxi77" target="_blank" rel="noopener noreferrer">github.com/e7yxi77</a></li>
-          </ul>
-        </div>
-        <div class="site-foot__biz" id="business">
-          <h3 class="site-foot__h"><span class="i18n-ko">사업자 정보</span><span class="i18n-en">Business information</span></h3>
-          <dl class="site-foot__dl">
-            <div><dt><span class="i18n-ko">상호명</span><span class="i18n-en">Name</span></dt><dd><span class="i18n-ko">이와이렙스</span><span class="i18n-en">이와이렙스 (EY Labs)</span></dd></div>
-            <div><dt><span class="i18n-ko">대표</span><span class="i18n-en">CEO</span></dt><dd>김은율</dd></div>
-            <div><dt><span class="i18n-ko">사업자등록번호</span><span class="i18n-en">Business reg. no.</span></dt><dd>262-24-02223</dd></div>
-            <div><dt><span class="i18n-ko">대표번호</span><span class="i18n-en">Phone</span></dt><dd><a href="tel:050268209422">050-2682-09422</a> <span class="i18n-ko">(0번을 누르면 통화 가능)</span><span class="i18n-en">(press 0 to connect)</span></dd></div>
-            <div><dt><span class="i18n-ko">대표자 이메일</span><span class="i18n-en">Email</span></dt><dd><a href="mailto:contact@eyk.kr">contact@eyk.kr</a></dd></div>
-            <div class="is-wide"><dt><span class="i18n-ko">사업장 주소</span><span class="i18n-en">Address</span></dt><dd>서울특별시 서초구 강남대로97길 19, 3층 3008호(잠원동, 선주빌딩)</dd></div>
-          </dl>
-        </div>
-      </div>
-
-      <div class="site-foot__support">
-        <h3 class="site-foot__h"><span class="i18n-ko">후원</span><span class="i18n-en">Support</span> <small>XMR (Monero)</small></h3>
-        <div class="site-foot__addr">
-          <code class="addr">45XEVDj4ZrkEnyM364QuVwFnYL2MrXABZV7wchQEE3ZYEpnrDmpAp2iavBxWLgQtjnaXjNXox9FGTdYhprHpCV6FMVqSoNM</code>
-          <button class="btn btn--line btn--sm" type="button" data-copy="45XEVDj4ZrkEnyM364QuVwFnYL2MrXABZV7wchQEE3ZYEpnrDmpAp2iavBxWLgQtjnaXjNXox9FGTdYhprHpCV6FMVqSoNM"><span class="copy-idle"><span class="i18n-ko">주소 복사</span><span class="i18n-en">Copy</span></span><span class="copy-done"><span class="i18n-ko">복사했습니다</span><span class="i18n-en">Copied</span></span></button>
-        </div>
-      </div>
-
-      <div class="site-foot__bottom">
-        <p><span class="i18n-ko">© 2026 김은율 · All Rights Reserved</span><span class="i18n-en">© 2026 Eunyul Kim · All Rights Reserved</span></p>
-        <p class="site-foot__credit"><span class="i18n-ko">이 디자인은 <a href="https://www.unbelievablycrap.com/" target="_blank" rel="noopener noreferrer">Liubomyr Ulytskyi의 unbelievablycrap.com</a> 디자인을 참고하여 제작되었습니다.</span><span class="i18n-en">This design was made with reference to <a href="https://www.unbelievablycrap.com/" target="_blank" rel="noopener noreferrer">unbelievablycrap.com by Liubomyr Ulytskyi</a>.</span></p>
-        <a class="site-foot__top" href="#hero" data-nav="hero"><span class="i18n-ko">맨 위로</span><span class="i18n-en">Back to top</span> ↑</a>
-      </div>
-    </footer>
-  </section>
-
 </main>
 
-<!-- 아래 고정 바 -->
-<div class="bar">
-  <a class="bar__brand" href="#hero" data-nav="hero" aria-label="EY LABS"><img src="icons/ey-mark.png?v=dec0788d8a" alt="" height="20"></a>
-  <nav class="bar__nav" aria-label="Primary">
-    <a href="#about" data-nav="about"><span class="i18n-ko">소개</span><span class="i18n-en">ABOUT</span></a>
-    <a href="#work" data-nav="work"><span class="i18n-ko">프로젝트</span><span class="i18n-en">WORK</span></a>
-    <a href="#stack" data-nav="stack"><span class="i18n-ko">기술</span><span class="i18n-en">STACK</span></a>
-    <a href="#goals" data-nav="goals"><span class="i18n-ko">목표</span><span class="i18n-en">GOALS</span></a>
-    <a href="tools.html"><span class="i18n-ko">도구</span><span class="i18n-en">TOOLS</span></a>
-  </nav>
-  <button class="bar__menu" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileMenu"><span class="i18n-ko">메뉴</span><span class="i18n-en">MENU</span></button>
-  <div class="bar__right">
-    <div class="lang-switch" role="group" aria-label="Language / 언어 전환">
-      <button class="lang-opt" data-l="ko" type="button">KO</button>
-      <button class="lang-opt" data-l="en" type="button">EN</button>
+<div class="ph-detail ph-scroll" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle" tabindex="-1">
+  <div class="ph-detail__in" id="detailIn"></div>
+  <button class="ph-close" type="button" id="detailClose"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.5"/></svg><span class="i18n-ko">닫기</span><span class="i18n-en">Close</span></button>
+</div>
+
+<div class="ph-preview" aria-hidden="true"><canvas></canvas></div>
+
+<nav class="ph-nav" aria-label="주 메뉴 / Primary">
+  <ul>
+    <li class="ph-nav__hl" aria-hidden="true" role="presentation"></li>
+    <li><a href="index.html" aria-current="page"><span class="i18n-ko">이력</span><span class="i18n-en">Work</span></a></li>
+    <li><a href="about.html"><span class="i18n-ko">소개</span><span class="i18n-en">About</span></a></li>
+    <li><a href="#contact" data-contact><span class="i18n-ko">문의</span><span class="i18n-en">Contact</span></a></li>
+  </ul>
+</nav>
+
+<div class="ph-view" role="group" aria-label="보기 방식 / View">
+  <button type="button" data-view="grid" aria-pressed="true" aria-label="격자로 보기 / Grid"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  <button type="button" data-view="list" aria-pressed="false" aria-label="목록으로 보기 / List"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="3.6" cy="5" r="1" fill="currentColor"/><circle cx="3.6" cy="10" r="1" fill="currentColor"/><circle cx="3.6" cy="15" r="1" fill="currentColor"/></svg></button>
+</div>
+<button class="ph-filter" type="button" aria-expanded="false" aria-controls="filters">분류</button>
+<div class="ph-filters" id="filters" role="menu" aria-label="분류 / Filter"></div>
+
+<div class="ph-modal" id="contact" role="dialog" aria-modal="true" aria-labelledby="cTitle" tabindex="-1">
+  <button class="ph-modal__x" type="button" data-close aria-label="닫기 / Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  <div class="ph-modal__in">
+    <div class="ph-mhead">
+      <p class="mono ph-dotlab"><span class="i18n-ko">문의</span><span class="i18n-en">Let's talk</span></p>
+      <h2 id="cTitle"><span class="i18n-ko">반가워요!<br>만나서 기뻐요.</span><span class="i18n-en">Welcome!<br>It's great to meet you.</span></h2>
+      <p class="ph-modal__sub"><span class="i18n-ko">프로젝트 · 협업 · 사업 제안은 이메일로 보내 주세요.</span><span class="i18n-en">For projects, collaboration, or business proposals, please send an email.</span></p>
+      <a class="ph-mail" href="mailto:contact@eyk.kr">contact@eyk.kr<i aria-hidden="true">↗</i></a>
+      <div class="ph-mbtns">
+        <a class="ph-mbtn" href="mailto:contact@eyk.kr"><span class="i18n-ko">메일 보내기</span><span class="i18n-en">Send an email</span><span aria-hidden="true">→</span></a>
+        <button class="ph-mbtn ph-mbtn--line" type="button" data-copy="contact@eyk.kr"><span class="idle"><span class="i18n-ko">주소 복사</span><span class="i18n-en">Copy address</span></span><span class="done"><span class="i18n-ko">복사했습니다</span><span class="i18n-en">Copied</span></span></button>
+      </div>
     </div>
-    <span class="bar__clock"><i></i><span data-clock>00:00:00</span></span>
-    <a class="bar__cta" href="#contact"><span class="i18n-ko">문의</span><span class="i18n-en">CONTACT</span></a>
+    <div class="ph-ccards">
+      <a class="ph-ccard" href="mailto:contact@eyk.kr">
+        <span class="ph-ccard__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+        <span class="ph-ccard__txt">
+          <span class="mono ph-dotlab"><span class="i18n-ko">협업 · 사업 제안</span><span class="i18n-en">Collaboration</span></span>
+          <span class="ph-ccard__t"><span class="i18n-ko">함께 일하고 싶어요.</span><span class="i18n-en">I'm interested in working together.</span></span>
+        </span>
+        <span class="ph-ccard__go" aria-hidden="true">→</span>
+      </a>
+      <div class="ph-ccard">
+        <span class="ph-ccard__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        <span class="ph-ccard__txt">
+          <span class="mono ph-dotlab"><span class="i18n-ko">후원</span><span class="i18n-en">Support</span> · XMR (Monero)</span>
+          <span class="ph-ccard__t"><span class="i18n-ko">프로젝트를 응원하고 싶어요.</span><span class="i18n-en">I'd like to support the work.</span></span>
+          <code class="ph-xmr">45XEVDj4ZrkEnyM364QuVwFnYL2MrXABZV7wchQEE3ZYEpnrDmpAp2iavBxWLgQtjnaXjNXox9FGTdYhprHpCV6FMVqSoNM</code>
+        </span>
+        <button class="ph-ccard__go ph-copyb" type="button" data-copy="45XEVDj4ZrkEnyM364QuVwFnYL2MrXABZV7wchQEE3ZYEpnrDmpAp2iavBxWLgQtjnaXjNXox9FGTdYhprHpCV6FMVqSoNM" aria-label="XMR 주소 복사 / Copy XMR address"><span class="idle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><span class="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+      </div>
+      <div class="ph-ccard">
+        <span class="ph-ccard__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+        <span class="ph-ccard__txt">
+          <span class="mono ph-dotlab"><span class="i18n-ko">그 밖에</span><span class="i18n-en">Anything else</span></span>
+          <span class="ph-ccard__t"><span class="i18n-ko">그냥 인사하러 왔어요.</span><span class="i18n-en">Just saying hi.</span></span>
+          <span class="ph-chips">
+            <a class="ph-chip" href="https://github.com/e7yxi77" target="_blank" rel="noopener noreferrer"><img src="logos/org-github.svg" alt="" width="14" height="14">GitHub<span>e7yxi77</span></a>
+            <span class="ph-chip"><span class="k"><span class="i18n-ko">디스코드</span><span class="i18n-en">Discord</span></span><span>@dogpoobug</span></span>
+          </span>
+        </span>
+      </div>
+    </div>
+    <div class="ph-mfoot">
+      <p class="mono ph-mfoot__k"><span class="i18n-ko">사업자 정보</span><span class="i18n-en">Business information</span></p>
+      <dl>
+        <div><dt class="mono"><span class="i18n-ko">상호명</span><span class="i18n-en">Name</span></dt><dd><span class="i18n-ko">이와이렙스</span><span class="i18n-en">이와이렙스 (EY Labs)</span></dd></div>
+        <div><dt class="mono"><span class="i18n-ko">대표</span><span class="i18n-en">CEO</span></dt><dd>김은율</dd></div>
+        <div><dt class="mono"><span class="i18n-ko">사업자등록번호</span><span class="i18n-en">Business reg. no.</span></dt><dd>262-24-02223</dd></div>
+        <div><dt class="mono"><span class="i18n-ko">대표번호</span><span class="i18n-en">Phone</span></dt><dd><a href="tel:050268209422">050-2682-09422</a> <small><span class="i18n-ko">(0번을 누르면 통화 가능)</span><span class="i18n-en">(press 0 to connect)</span></small></dd></div>
+        <div class="is-wide"><dt class="mono"><span class="i18n-ko">사업장 주소</span><span class="i18n-en">Address</span></dt><dd>서울특별시 서초구 강남대로97길 19, 3층 3008호(잠원동, 선주빌딩)</dd></div>
+      </dl>
+    </div>
   </div>
 </div>
 
-<div class="menu" id="mobileMenu">
-  <a href="#hero"><span class="i18n-ko">처음</span><span class="i18n-en">INDEX</span></a>
-  <a href="#about"><span class="i18n-ko">소개</span><span class="i18n-en">ABOUT</span></a>
-  <a href="#work"><span class="i18n-ko">프로젝트</span><span class="i18n-en">WORK</span></a>
-  <a href="#stack"><span class="i18n-ko">기술</span><span class="i18n-en">STACK</span></a>
-  <a href="#goals"><span class="i18n-ko">목표</span><span class="i18n-en">GOALS</span></a>
-  <a href="tools.html"><span class="i18n-ko">도구</span><span class="i18n-en">TOOLS</span></a>
-  <a href="#contact"><span class="i18n-ko">문의</span><span class="i18n-en">CONTACT</span></a>
-</div>
-
-<script src="script.js?v=baeeac3c05"></script>
-<script src="scene.js?v=f31fa010f2"></script>
+<script src="ph-data.js?v=d88ddeb74c"></script>
+<script src="ph-sound.js?v=b9059e0b4b"></script>
+<script src="ph-grid.js?v=8a532a5d61"></script>
+<script src="ph-ui.js?v=950755e8cd"></script>
 </body>
 </html>
