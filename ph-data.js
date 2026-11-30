@@ -85,7 +85,8 @@ window.EYK_DATA = (function () {
       id: 'the-hackathon-dreamers', date: '2026.10.31', year: 2026,
       title: { ko: 'THE해커톤 : DREAMERS', en: 'THE해커톤 : DREAMERS' }, href: 'https://www.lud.works/events/the-hackathon-dreamers-2026',
       logo: 'logos/lud-dynamics.png', org: { img: 'logos/sup-lud-works.png', w: 132, h: 14, text: 'Lud Works' }, cat: C.award, tags: ['1st', 'ai'], star: true,
-      accent: '#ffc83d', cover: { kind: 'type', bg: ['#231a02', '#ffc83d'], word: { ko: '눈길', en: 'NUNGIL' }, big: true },   // 11-30 사용자 '1ST 말고 눈길로'
+      // 12-01 사용자 "눈길이 왜 두 개야? 하나는 해커톤이잖아" → 눈길 표지와 겹치지 않게 대회 표지로(로고 + 아래 이름 규칙)
+      accent: '#ffc83d', cover: { kind: 'brand', logo: 'logos/lud-dynamics.png', caption: { ko: 'THE해커톤 : DREAMERS', en: 'THE Hackathon: DREAMERS' }, bg: ['#231a02', '#ffc83d'] },
       desc: { ko: '코딩과 AI 비즈니스 아이디어로 일상의 불편을 해결하는 대회에서 눈길로 <b>1등 우승</b>했습니다.',
               en: 'Won <b>1st place</b> with Nungil at a competition for solving everyday problems with code and AI business ideas.' },
       credits: [
