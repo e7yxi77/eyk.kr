@@ -502,18 +502,39 @@
     });
     tr.innerHTML = h;
   }
-  function subToggle() {
-    // 프로필 · 목표는 아래 메뉴 옆 칸에 있다(11-30) — 지금 보고 있는 구역만 칠한다
-    var t = $('.ph-sub'); if (!t) return;
-    if (!('IntersectionObserver' in window)) return;
-    var links = $$('a', t), secs = links.map(function (a) { return $(a.getAttribute('href')); }).filter(Boolean);
-    var io = new IntersectionObserver(function () {
-      var best = null, y = window.innerHeight * 0.35;
-      secs.forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top < y) best = s; });
-      links.forEach(function (a) { a.setAttribute('aria-current', best && a.getAttribute('href') === '#' + best.id ? 'page' : 'false'); });
-      if (!best) links[0].setAttribute('aria-current', 'page');
-    }, { threshold: [0, .25, .5, .75, 1] });
-    secs.forEach(function (s) { io.observe(s); });
+  /* 소개의 두 판(프로필 · 목표) — 아래 막대 옆 칸에서 고른다(11-30 사용자 "프로필이랑 목표 페이지 다시 깔끔하게").
+     바꿀 때는 화면 전환과 같은 페이드(같은 문서 View Transitions · 못 하면 바로). 주소 #goals 로 바로 열 수 있고,
+     옛 주소 #stack · #business · #zones 등은 그 구역이 든 판을 열고 그리로 내려간다. */
+  function panes() {
+    var t = $('.ph-sub'), list = $$('[data-pane]'); if (!t || !list.length) return;
+    var links = $$('a', t);
+    function paneOf(hash) {
+      var el = hash && hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+      var p = el && (el.matches('[data-pane]') ? el : el.closest('[data-pane]'));
+      return p ? p.getAttribute('data-pane') : 'profile';
+    }
+    function current() { var on = list.filter(function (p) { return p.classList.contains('is-on'); })[0]; return on ? on.getAttribute('data-pane') : ''; }
+    function apply(name) {
+      list.forEach(function (p) { p.classList.toggle('is-on', p.getAttribute('data-pane') === name); });
+      links.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + name ? 'page' : 'false'); });
+      $$('canvas[data-cover]').forEach(fillCover);
+    }
+    function show(name) {
+      if (name === current()) { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
+      var swap = function () { apply(name); window.scrollTo(0, 0); };
+      if (document.startViewTransition && !reduce) { var vt = document.startViewTransition(swap); if (vt && vt.ready) vt.ready.catch(function () {}); } else swap();
+      snd('swipe');
+      try { history.replaceState(history.state, '', location.pathname + location.search + (name === 'profile' ? '' : '#' + name)); } catch (e) { /* 무시 */ }
+    }
+    links.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); show(a.getAttribute('href').slice(1)); }); });
+    apply(paneOf(location.hash));
+    var target = location.hash && location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target && !target.matches('[data-pane]')) setTimeout(function () { target.scrollIntoView(); }, 60);
+    window.addEventListener('hashchange', function () {
+      var n = paneOf(location.hash); if (n !== current()) apply(n);
+      var el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (el && el.matches('[data-pane]')) window.scrollTo(0, 0);
+    });
   }
 
   /* ---------- 시작 ---------- */
@@ -567,7 +588,7 @@
       }, toList);
     } else toList();
   } else {
-    strip(); subToggle();
+    strip(); panes();
     if (window.PhGrid) window.PhGrid.prepare().then(function () { refreshCovers(); heavyDone(); }); else heavyDone();
   }
 })();
