@@ -129,9 +129,6 @@ html.pg-out body { opacity: 0; transition: opacity .22s var(--ease); }
 html.js .ph-ext { width: 0; transition: width .85s var(--spring); }   /* 천천히 시작 · 천천히 멈춤(앞에서 한꺼번에 튀지 않게 — 11-30 사용자 "더 부드럽게") */
 html.js .ph-ext__in { opacity: 0; transform: translateX(-10px); transition: opacity .45s var(--ease), transform .75s var(--ease); }
 html.js .ph-dock.is-ext .ph-ext__in { opacity: 1; transform: none; transition-delay: .1s; }
-/* 사이트 안에서 넘어오면 처음부터 펴 둔다(폭은 글자대로 auto) — ph-ui.js 의 fromSite */
-html.js .ph-dock.ext-now .ph-ext { width: auto; transition: none; }
-html.js .ph-dock.ext-now .ph-ext__in { transition: none; }
 .ph-ext__sep { flex: none; width: 1px; height: 22px; margin: 0 6px 0 7px; background: rgba(0, 0, 0, .16); }
 /* 옆 칸 묶음(이력: 격자 · 목록 · 분류 ↔ 상세: 닫기) — 바뀔 때 새 묶음이 살짝 밀려 들어온다 */
 .ph-ext__set { display: flex; align-items: center; gap: 2px; }

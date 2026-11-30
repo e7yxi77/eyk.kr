@@ -105,34 +105,26 @@
   }
 
   /* ---------- 메뉴 옆이 늘어나기(11-30 사용자 — 이력: 격자 · 목록 · 분류 / 소개: 프로필 · 목표) ----------
-     옆 칸 폭이 0 → 내용 폭으로 늘어나고(용수철 곡선 + 한 번 출렁임), 막대 전체는 CSS 가 늘 가운데에 둔다. 이력 상세를 열면 접힌다. */
+     옆 칸 폭이 0 → 내용 폭으로 늘어나고(한 번 출렁임), 막대 전체는 CSS 가 늘 가운데에 둔다.
+     화면을 옮길 때마다 옆 칸이 들어갔다 다시 나온다(사용자 "아까 들어갔다 다시 나오는 게 더 좋았다"): 들어가는 쪽은 브라우저
+     화면 전환(새 페이지는 옆 칸 0 에서 시작 → 막대가 메뉴 폭으로 줄어든다), 나오는 쪽은 전환이 끝난 뒤 여기서 편다. */
   var dock = $('.ph-dock'), ext = dock && $('.ph-ext', dock), extIn = ext && $('.ph-ext__in', ext), extReady = false, booted = false;
-  /* 사이트 안에서 넘어왔으면(이력 ↔ 소개 · 뒤로) 옆 칸을 처음부터 펴 둔다(.ext-now = 폭 auto) — 페이지를 새로 읽을 때마다
-     접혔다 다시 늘어나며 끊겨 보이던 것(11-30 사용자). 바뀌는 모양은 브라우저 화면 전환(View Transitions)이 이어 준다. */
-  var fromSite = (function () {
-    try {
-      var nv = performance.getEntriesByType && performance.getEntriesByType('navigation')[0], ty = nv ? nv.type : '';
-      if (ty === 'reload') return false;
-      if (ty === 'back_forward') return true;
-      var st = +sessionStorage.getItem('eyk-leave') || 0;
-      return (!!document.referrer && new URL(document.referrer).origin === location.origin) || (Date.now() - st < 8000);
-    } catch (e) { return false; }
-  })();
-  window.addEventListener('pagehide', function () { try { sessionStorage.setItem('eyk-leave', String(Date.now())); } catch (e) { /* 무시 */ } });
-  // 브라우저가 화면 전환을 건너뛰면(탭이 가려짐 등) 그냥 바로 보이면 된다 — 콘솔에 오류를 남기지 않는다
-  window.addEventListener('pagereveal', function (e) { if (e.viewTransition && e.viewTransition.ready) e.viewTransition.ready.catch(function () {}); });
+  var vtResolve, vtP = new Promise(function (r) { vtResolve = r; });
+  if ('PageRevealEvent' in window) {
+    window.addEventListener('pagereveal', function (e) {
+      var v = e.viewTransition;
+      if (!v) { vtResolve(); return; }
+      if (v.ready) v.ready.catch(function () {});                   // 브라우저가 전환을 건너뛰어도(탭이 가려짐 등) 콘솔에 오류를 남기지 않는다
+      v.finished.then(vtResolve, vtResolve);
+    }, { once: true });
+    setTimeout(vtResolve, 1500);
+  } else vtResolve();
   /* 옆 칸 묶음: 'main'(이력: 격자 · 목록 · 분류 / 소개: 프로필 · 목표) · 'detail'(이력 상세: 닫기 — 11-30 사용자 "닫기도 묶어줘") */
   var extMode = '', swapT = 0;
   function extTarget() { return page === 'work' && body.classList.contains('is-detail') ? 'detail' : 'main'; }
   function setExt(mode, quiet) {
     if (!ext) return;
     var changed = mode !== extMode, sets = $$('.ph-ext__set', ext);
-    if (dock.classList.contains('ext-now')) {
-      if (!changed) { dock.classList.add('is-ext'); setInert(ext, false); return; }
-      // 펴 둔(auto) 상태에서 묶음이 바뀔 때: 지금 폭을 px 로 박은 뒤 새 폭으로 옮긴다(그래야 움직임이 보인다)
-      ext.style.transition = 'none'; ext.style.width = ext.getBoundingClientRect().width + 'px';
-      dock.classList.remove('ext-now'); void ext.offsetWidth; ext.style.transition = '';
-    }
     var instant = !booted;                                          // 첫 그림 전(상세 주소로 바로 들어옴 등)은 움직이지 않고 바로
     sets.forEach(function (s) { s.hidden = s.getAttribute('data-set') !== mode; });
     if (changed && !quiet && !reduce && !instant) {
@@ -531,17 +523,16 @@
   setLang(lang(), true);
   paintSound();
   if (hl) { hl.style.transition = 'none'; moveHl(currentNav()); void hl.offsetWidth; hl.style.transition = ''; }   // 첫 자리는 미끄러지지 않고 바로
-  if (dock && fromSite) { dock.classList.add('ext-now', 'is-ext'); extMode = 'main'; extReady = true; }
   applyInert();
   requestAnimationFrame(function () { booted = true; });
-  /* 처음 들어왔을 때만 옆 칸이 늘어난다 — 글꼴과 무거운 준비(격자 · 표지 그림)가 끝난 뒤 두 틀 쉬고 펴야 끊기지 않는다 */
+  /* 옆 칸은 글꼴 · 무거운 준비(격자 · 표지 그림) · 화면 전환이 끝난 뒤 두 틀 쉬고 편다 — 그래야 끊기지 않는다 */
   var heavyDone = function () {};
   if (dock) {
     var openExt = function () { if (extReady) return; extReady = true; syncExt(); };
     var fontsP = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     var heavyP = new Promise(function (res) { heavyDone = res; setTimeout(res, 1600); });
     fontsP.then(function () { syncExt(true); });                     // 펴 둔 칸은 글꼴이 들어온 뒤 폭을 다시 맞춘다
-    Promise.all([fontsP, heavyP]).then(function () { requestAnimationFrame(function () { requestAnimationFrame(openExt); }); });
+    Promise.all([fontsP, heavyP, vtP]).then(function () { requestAnimationFrame(function () { requestAnimationFrame(openExt); }); });
     setTimeout(openExt, 3000);
     window.addEventListener('resize', function () { syncExt(true); var fx = $('#filters'); if (fx && fx.classList.contains('is-open')) placeFilters(); });
   }
