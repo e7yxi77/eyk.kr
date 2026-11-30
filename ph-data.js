@@ -18,7 +18,7 @@ window.EYK_DATA = (function () {
       title: { ko: 'Swift Student Challenge', en: 'Swift Student Challenge' }, href: 'https://developer.apple.com/swift-student-challenge/',
       logo: 'logos/org-swift.svg', org: { text: 'Apple', mark: 'logos/org-apple.svg' }, cat: C.comp, tags: ['app', 'swift'],
       accent: '#f05138', cover: { kind: 'brand', logo: 'logos/org-swift.svg', caption: 'Swift Student Challenge', bg: ['#2a0d08', '#f05138'] },
-      desc: { ko: 'Apple이 전 세계 학생을 대상으로 여는 앱 개발 대회입니다. Swift로 직접 만든 앱으로 창의성과 개발 역량을 보여 줍니다. 2027년 2월 8일~28일 제출 기간에 맞춰 연말부터 준비해 참가할 예정입니다.',
+      desc: { ko: 'Apple이 전 세계 학생을 대상으로 여는 앱 개발 대회입니다. Swift로 앱을 만들어 창의성과 개발 역량을 보여 줍니다. 2027년 2월 8일~28일 제출 기간에 맞춰 연말부터 준비해 참가할 예정입니다.',
               en: "Apple's app development challenge for students around the world, showcasing creativity and coding skills with an app built in Swift. Preparing from the end of 2026 for the February 8–28, 2027 submission window." },
       credits: [
         { k: { ko: '주최', en: 'Hosted by' }, v: [{ href: 'https://developer.apple.com/', img: 'logos/org-apple.svg', w: 18, h: 18, cls: 'is-mark', text: 'Apple' }] },
@@ -31,7 +31,7 @@ window.EYK_DATA = (function () {
       href: 'https://thehack.team/events/season/',
       badge: 'TH', org: { img: 'logos/org-thehack.png', w: 133, h: 14, text: 'THE HACK' }, cat: C.comp, tags: ['startup', 'pitch'],
       accent: '#d7ff3a', cover: { kind: 'brand', logo: 'logos/org-thehack.png', caption: { ko: '전국 고교 창업 리그', en: 'Startup League' }, bg: ['#0c0f02', '#d7ff3a'] },
-      desc: { ko: '학교에서 찾은 문제를 제품으로 만들어 겨루는 고등학생 창업 리그입니다. 예선 · 지역 본선 · 결선 3라운드로 진행되며, 연말 결선에서는 전국 15팀이 투자자 앞에서 직접 발표합니다. 연말에 참가할 예정입니다.',
+      desc: { ko: '학교에서 찾은 문제를 제품으로 만들어 겨루는 고등학생 창업 리그입니다. 예선 · 지역 본선 · 결선 3라운드로 구성되며, 연말 결선에서는 전국 15팀이 투자자 앞에서 직접 발표합니다. 연말에 참가할 예정입니다.',
               en: 'A startup league where high-school students turn problems they find at school into products. Three rounds (qualifiers, regional finals, national final); at the year-end final, 15 teams pitch directly to investors. Joining at the end of 2026.' },
       credits: [
         { k: { ko: '주최', en: 'Hosted by' }, v: [{ href: 'https://thehack.team/events/', img: 'logos/org-thehack.png', w: 133, h: 14, cls: 'is-sm', alt: 'THE HACK' }] }
@@ -42,7 +42,7 @@ window.EYK_DATA = (function () {
       title: { ko: 'Catchs', en: 'Catchs' }, sub: { ko: '토스 미니앱', en: 'Toss mini app' },
       logo: 'icons/catchs-c.png', logoRound: true, org: { img: 'logos/apps-in-toss.png', w: 118, h: 18, text: 'Apps in Toss' }, cat: C.prod, tags: ['ai', 'app'],
       accent: '#3182f6', cover: { kind: 'brand', logo: 'icons/catchs-c.png', round: true, caption: 'Catchs', bg: ['#04122b', '#3182f6'] },
-      desc: { ko: '경찰청 LOST112 공공데이터와 AI 매칭 기술을 활용해 대중교통 및 공공장소에서 잃어버린 물건을 실시간으로 찾아주는 토스 미니앱 서비스입니다.',
+      desc: { ko: '경찰청 LOST112 공공데이터와 AI 매칭 기술을 활용해 대중교통과 공공장소에서 잃어버린 물건을 실시간으로 찾아주는 토스 미니앱 서비스입니다.',
               en: "A Toss mini-app service that uses the Korean National Police Agency's LOST112 public data and AI matching to find items lost on public transport and in public places in real time." },
       credits: [
         { k: { ko: '플랫폼', en: 'Platform' }, v: [{ href: 'https://toss.im/apps-in-toss', img: 'logos/apps-in-toss.png', w: 118, h: 18, alt: 'Apps in Toss' }] },
@@ -71,10 +71,10 @@ window.EYK_DATA = (function () {
       title: { ko: '눈길', en: 'Nungil' }, href: 'https://nungil.the-hackathon-dreamers.axhub.page/',
       badge: { ko: '눈', en: 'N' }, org: { text: { ko: 'THE해커톤', en: 'THE Hackathon' }, mark: 'logos/lud-dynamics.png' }, cat: C.prod, tags: ['ai', 'extension'], star: true,
       accent: '#9b7bff', cover: { kind: 'type', bg: ['#120a2e', '#9b7bff'], word: { ko: '눈길', en: 'NUNGIL' }, big: true },
-      desc: { ko: '손을 사용하지 않고, 눈과 목소리만으로 몸이 불편한 사람들을 위한 완전히 새로운 인터넷 브라우징 경험. 시선과 머리 움직임, 목소리, AI로 브라우저를 제어하는 크롬 확장 프로그램입니다.',
+      desc: { ko: '손을 쓰지 않고 눈과 목소리만으로 이용하는, 몸이 불편한 사람을 위한 완전히 새로운 인터넷 브라우징 경험입니다. 시선과 머리 움직임, 목소리, AI로 브라우저를 제어하는 크롬 확장 프로그램입니다.',
               en: 'A completely new way to browse the internet for people with physical disabilities, using only the eyes and voice, without hands. A Chrome extension controlled by gaze, head movement, voice, and AI.' },
-      award: { ko: 'THE 해커톤: DREAMERS #1등 우승 프로젝트', en: 'THE Hackathon: DREAMERS #1 winning project' },
-      note: { ko: '이 프로젝트는 OpenAI 및 (주)루드다이나믹스, (주)조코딩에이엑스파트너스의 지원을 받았습니다.', en: 'This project was supported by OpenAI, Lud Dynamics Inc., and Jocoding AX Partners Inc.' },
+      award: { ko: 'THE 해커톤: DREAMERS #1등 우승작', en: 'THE Hackathon: DREAMERS #1 winning project' },
+      note: { ko: '이 프로젝트는 OpenAI, (주)루드다이나믹스, (주)조코딩에이엑스파트너스의 지원을 받았습니다.', en: 'This project was supported by OpenAI, Lud Dynamics Inc., and Jocoding AX Partners Inc.' },
       sup: [
         { img: 'logos/openai.svg', w: 20, h: 20, text: 'OpenAI' },
         { img: 'logos/lud-dynamics.png', w: 20, h: 20, href: 'https://www.lud.works/me', text: { ko: '(주)루드다이나믹스', en: 'Lud Dynamics Inc.' } },
@@ -86,7 +86,7 @@ window.EYK_DATA = (function () {
       title: { ko: 'THE해커톤 : DREAMERS', en: 'THE해커톤 : DREAMERS' }, href: 'https://www.lud.works/events/the-hackathon-dreamers-2026',
       logo: 'logos/lud-dynamics.png', org: { img: 'logos/sup-lud-works.png', w: 132, h: 14, text: 'Lud Works' }, cat: C.award, tags: ['1st', 'ai'], star: true,
       accent: '#ffc83d', cover: { kind: 'type', bg: ['#231a02', '#ffc83d'], word: { ko: '눈길', en: 'NUNGIL' }, big: true },   // 11-30 사용자 '1ST 말고 눈길로'
-      desc: { ko: '코딩과 AI 비즈니스 아이디어로 불편한 점을 해소하는 대회에서 눈길로 <b>1등 우승</b>했습니다.',
+      desc: { ko: '코딩과 AI 비즈니스 아이디어로 일상의 불편을 해결하는 대회에서 눈길로 <b>1등 우승</b>했습니다.',
               en: 'Won <b>1st place</b> with Nungil at a competition for solving everyday problems with code and AI business ideas.' },
       credits: [
         { k: { ko: '후원', en: 'Supported by' }, v: [
@@ -105,7 +105,7 @@ window.EYK_DATA = (function () {
       title: { ko: 'KRSWING Summarizer', en: 'KRSWING Summarizer' }, href: 'https://chromewebstore.google.com/detail/krswing-summarizer/pjfifdklibolhdfmcnpmfjmikimbobok',
       logo: 'icons/krswing-summarizer.png', org: { text: 'Chrome Web Store', mark: 'logos/org-chromewebstore.svg' }, cat: C.prod, tags: ['ai', 'extension'],
       accent: '#ff5a4e', cover: { kind: 'brand', logo: 'icons/krswing-summarizer.png', caption: 'KRSWING Summarizer', bg: ['#260806', '#ff5a4e'] },
-      desc: { ko: '유튜브 영상과 웹 글을 본인의 Gemini, OpenAI, ChatGPT 계정으로 요약하고 이어서 질문할 수 있는 크롬 확장 프로그램입니다. 크롬 웹 스토어에 공개되어 있습니다.',
+      desc: { ko: '유튜브 영상과 웹 글을 본인의 Gemini, OpenAI, ChatGPT 계정으로 요약하고 이어서 질문할 수 있는 크롬 확장 프로그램입니다. 크롬 웹 스토어에서 이용할 수 있습니다.',
               en: 'A Chrome extension that summarizes YouTube videos and articles with your own Gemini, OpenAI, or ChatGPT account and lets you ask follow-up questions. Available on the Chrome Web Store.' },
       links: [{ text: 'GitHub', href: 'https://github.com/e7yxi77/KrSwingSummarizer_ChromeExtension' }]
     },
@@ -115,7 +115,7 @@ window.EYK_DATA = (function () {
       href: 'https://github.com/e7yxi77/NaverPremiumContentsVideoCliper_ChromeExtension',
       logo: 'icons/videocliper.png', org: { text: 'GitHub', mark: 'logos/org-github.svg' }, cat: C.tool, tags: ['extension', 'video'],
       accent: '#03c75a', cover: { kind: 'brand', logo: 'icons/videocliper.png', caption: 'VideoCliper', bg: ['#012614', '#03c75a'] },
-      desc: { ko: '네이버 프리미엄콘텐츠의 구독 영상을 화질을 골라 MP4로 저장하는 크롬 확장 프로그램입니다. 여러 구간을 병렬로 받아 다운로드 속도를 높였습니다. 본인이 구독 중인 콘텐츠의 개인 소장용입니다.',
+      desc: { ko: '네이버 프리미엄콘텐츠 구독 영상을 원하는 화질의 MP4 파일로 저장하는 크롬 확장 프로그램입니다. 여러 구간을 병렬로 받아 다운로드 속도를 높였습니다. 본인이 구독 중인 콘텐츠의 개인 소장용입니다.',
               en: 'A Chrome extension that saves subscribed Naver Premium Contents videos as MP4 at a chosen quality, using parallel range requests for faster downloads. For personal archiving of content you subscribe to.' }
     },
     {
@@ -123,8 +123,8 @@ window.EYK_DATA = (function () {
       title: { ko: 'BWKI (독일 AI 사업 대회)', en: 'BWKI (German AI Competition)' }, href: 'https://www.bw-ki.de/',
       logo: 'logos/bwki-mark-white.png', org: { text: 'BWKI', mark: 'logos/bwki-mark-white.png' }, cat: C.comp, tags: ['ai', 'germany'],
       accent: '#2f6bff', cover: { kind: 'brand', logo: 'logos/cover-bwki-white.png', caption: { ko: '독일 AI 사업 대회', en: 'German AI Competition' }, bg: ['#050d2b', '#2f6bff'] },
-      desc: { ko: '독일 연방 AI 경진대회(Bundeswettbewerb Künstliche Intelligenz)에서 AI 활용 서비스 개발을 진행했습니다.',
-              en: 'AI-powered service development for the German national AI competition (Bundeswettbewerb Künstliche Intelligenz).' },
+      desc: { ko: '독일 연방 AI 경진대회(Bundeswettbewerb Künstliche Intelligenz)에 참가해 AI 활용 서비스를 개발했습니다.',
+              en: 'Developed an AI-powered service for the German national AI competition (Bundeswettbewerb Künstliche Intelligenz).' },
       partners: { img: 'logos/bwki-partners.png', w: 500, h: 93, alt: 'Empfohlen von: Kultusministerkonferenz. Mitglied bei: Arbeitsgemeinschaft bundesweiter Jugendwettbewerbe.' }
     },
     {
@@ -140,8 +140,8 @@ window.EYK_DATA = (function () {
       title: { ko: 'HANFLOW', en: 'HANFLOW' }, sub: { ko: '한플로우', en: '한플로우' }, href: 'https://about.hanflow.org/',
       logo: 'logos/cover-hanflow.png', org: { text: 'EY Labs', mark: 'icons/ey-mark.png' }, cat: C.prod, tags: ['fintech', 'ai'],
       accent: '#ff7a45', cover: { kind: 'brand', logo: 'logos/cover-hanflow.png', caption: 'HANFLOW', bg: ['#2a0e03', '#ff7a45'] },
-      desc: { ko: '실시간 지수, 수급 동향, 당일 주도주, AI 시황 요약을 한 화면에 모은 단타 매매를 위한 통합 대시보드입니다.',
-              en: 'An integrated dashboard for day trading, bringing live indices, market flows, leading stocks, and AI market summaries onto one screen.' },
+      desc: { ko: '실시간 지수, 수급 동향, 당일 주도주, AI 시황 요약을 한 화면에 모은 단타 매매 통합 대시보드입니다.',
+              en: 'An integrated day trading dashboard that brings live indices, market flows, leading stocks, and AI market summaries onto one screen.' },
       credits: [
         { k: { ko: '연동 API', en: 'APIs used' }, v: [
           { href: 'https://openapi.kiwoom.com/main/home', img: 'logos/api-kiwoom.png', w: 56, h: 18, alt: '키움증권', text: 'REST API' },
@@ -168,7 +168,7 @@ window.EYK_DATA = (function () {
       title: { ko: '해킹보안전문가 (민간)', en: 'Hacking Security Specialist' },
       badge: { ko: '해', en: 'H' }, org: { text: { ko: '민간 자격', en: 'Private cert.' } }, cat: C.cert, tags: ['security'],
       accent: '#00e5a8', cover: { kind: 'type', bg: ['#002419', '#00e5a8'], word: 'CERT' },
-      desc: { ko: '해킹·보안 분야 민간 자격증 취득', en: 'Private certification in hacking and security' }
+      desc: { ko: '해킹·보안 분야 민간 자격증을 취득했습니다.', en: 'Earned a private certification in hacking and security.' }
     },
     {
       id: 'sisv', date: '2025.06 — 2025.08', year: 2025,
@@ -182,7 +182,7 @@ window.EYK_DATA = (function () {
       title: { ko: 'Docker 컨테이너 탈출 실습 랩', en: 'Docker Escape & Container Breakout Lab' },
       badge: '~/', org: { text: SELF, mark: 'icons/ey-mark.png' }, cat: C.res, tags: ['security', 'container'],
       accent: '#2496ed', cover: { kind: 'mono', bg: ['#031a2b', '#2496ed'], word: 'ESCAPE' },
-      desc: { ko: '컨테이너 격리 구조와 탈출 조건을 직접 재현하며 학습하는 실습 환경을 구축했습니다.', en: 'Built a lab to study container isolation and reproduce breakout conditions.' }
+      desc: { ko: '컨테이너 격리 구조와 탈출 조건을 재현하고 학습할 수 있는 실습 환경을 구축했습니다.', en: 'Built a lab to study container isolation and reproduce breakout conditions.' }
     },
     {
       id: 'suid-sgid-research', date: '2025.01', year: 2025,
@@ -217,15 +217,15 @@ window.EYK_DATA = (function () {
       title: { ko: '웹 캐시 포이즈닝 연구 및 PoC', en: 'Web Cache Poisoning Research & PoC' },
       badge: '~/', org: { text: SELF, mark: 'icons/ey-mark.png' }, cat: C.res, tags: ['security', 'web'],
       accent: '#a3a3ff', cover: { kind: 'mono', bg: ['#0f0f2e', '#a3a3ff'], word: 'CACHE' },
-      desc: { ko: 'HTTP 캐시 동작을 분석하고 취약 조건을 재현한 개념 증명을 만들었습니다.', en: 'Built a proof of concept reproducing vulnerable conditions in HTTP cache behavior.' }
+      desc: { ko: 'HTTP 캐시 동작을 분석하고 취약 조건을 재현하는 개념 증명을 만들었습니다.', en: 'Built a proof of concept reproducing vulnerable conditions in HTTP cache behavior.' }
     },
     {
       id: 'pentest-toolkit', date: '2022.04 — 2022.05', year: 2022,
       title: { ko: '모의해킹 툴킷', en: 'Pentest Toolkit' }, href: 'tools.html', internal: true,
       logo: 'icons/ey-mark.png', org: { text: 'EYK', mark: 'icons/ey-mark.png' }, cat: C.tool, tags: ['security', 'education'],
       accent: '#ffffff', cover: { kind: 'brand', logo: 'icons/ey-mark.png', caption: { ko: '모의해킹 툴킷', en: 'Pentest Toolkit' }, bg: ['#111111', '#ffffff'] },
-      desc: { ko: '보안 원리와 모의해킹 절차를 학습하기 위해 파트너와 공동 개발한 교육·연구용 도구입니다. 승인된 환경에서만 사용할 수 있습니다.',
-              en: 'An educational and research tool co-developed with a partner to learn security principles and penetration testing. For authorized environments only.' }
+      desc: { ko: '보안 원리와 모의해킹 절차 학습을 위해 파트너와 공동 개발한 교육·연구용 도구입니다. 승인된 환경에서만 사용할 수 있습니다.',
+              en: 'An educational and research tool co-developed with a partner to study security principles and penetration testing. For authorized environments only.' }
     }
   ];
 
