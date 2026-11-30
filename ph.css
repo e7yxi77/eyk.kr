@@ -326,8 +326,8 @@ html[lang="ko"] .ph-part__t { font-family: var(--ko); line-height: 1.32; letter-
 .ph-me__name { margin: 0; font: 800 clamp(44px, 5vw, 76px)/1 var(--ko); letter-spacing: -.05em; }
 .ph-me__alt { margin: 0; color: var(--ink-2); }
 .ph-me__role { margin: 6px 0 0; font: 600 17px/1.45 var(--ko); color: rgba(255, 255, 255, .88); }
-.ph-me__lead { margin: 0; font: 800 clamp(28px, 3.1vw, 48px)/1.12 var(--sans); letter-spacing: -.045em; }   /* 슬로건 세 줄(12-01) */
-html[lang="ko"] .ph-me__lead { font-family: var(--ko); line-height: 1.22; letter-spacing: -.045em; }
+.ph-me__lead { margin: 0; font: 600 clamp(19px, 1.6vw, 24px)/1.5 var(--sans); letter-spacing: -.02em; }
+html[lang="ko"] .ph-me__lead { font-family: var(--ko); line-height: 1.6; letter-spacing: -.03em; }
 .ph-kv { display: grid; gap: 22px var(--gap); margin: 56px 0 0; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .12); }
 .ph-kv--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .ph-kv--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
