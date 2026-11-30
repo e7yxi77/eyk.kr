@@ -67,6 +67,15 @@ window.EYK_DATA = (function () {
       ]
     },
     {
+      id: 'yt-downloader', date: '2026.11', year: 2026,
+      title: { ko: 'YT Downloader', en: 'YT Downloader' }, sub: { ko: '유튜브 영상 저장', en: 'YouTube' },
+      href: 'https://github.com/e7yxi77/YTDownloader',
+      logo: 'logos/org-youtube.svg', org: { text: 'GitHub', mark: 'logos/org-github.svg' }, cat: C.tool, tags: ['extension', 'video'],
+      accent: '#ff0000', cover: { kind: 'brand', logo: 'logos/org-youtube.svg', caption: 'YT Downloader', bg: ['#2a0404', '#ff1a1a'] },
+      desc: { ko: '지금 보고 있는 YouTube 영상을 원하는 화질의 파일로 저장하는 크롬 확장 프로그램입니다. 크롬 확장과 PC의 yt-dlp 도우미를 Native Messaging으로 연결해 4K 영상, MP3 · M4A 음원, 계정 권한이 필요한 멤버십 · Premium 콘텐츠를 지원합니다. 개인 소장용입니다.',
+              en: 'A Chrome extension that saves the YouTube video you are watching at a chosen quality. It connects the extension to a local yt-dlp helper via Native Messaging, supporting 4K video, MP3 and M4A audio, and membership or Premium content available to your own account. For personal archiving only.' }
+    },
+    {
       id: 'nungil', date: '2026.10.31', year: 2026,
       title: { ko: '눈길', en: 'Nungil' }, href: 'https://nungil.the-hackathon-dreamers.axhub.page/',
       badge: { ko: '눈', en: 'N' }, org: { text: { ko: 'THE해커톤', en: 'THE Hackathon' }, mark: 'logos/lud-dynamics.png' }, cat: C.prod, tags: ['ai', 'extension'], star: true,
