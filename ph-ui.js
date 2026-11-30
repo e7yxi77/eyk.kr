@@ -106,16 +106,48 @@
 
   /* ---------- 메뉴 옆이 늘어나기(11-30 사용자 — 이력: 격자 · 목록 · 분류 / 소개: 프로필 · 목표) ----------
      옆 칸 폭이 0 → 내용 폭으로 늘어나고(용수철 곡선 + 한 번 출렁임), 막대 전체는 CSS 가 늘 가운데에 둔다. 이력 상세를 열면 접힌다. */
-  var dock = $('.ph-dock'), ext = dock && $('.ph-ext', dock), extIn = ext && $('.ph-ext__in', ext), extOpen = false, extReady = false;
-  function setExt(open, quiet) {
+  var dock = $('.ph-dock'), ext = dock && $('.ph-ext', dock), extIn = ext && $('.ph-ext__in', ext), extReady = false, booted = false;
+  /* 사이트 안에서 넘어왔으면(이력 ↔ 소개 · 뒤로) 옆 칸을 처음부터 펴 둔다(.ext-now = 폭 auto) — 페이지를 새로 읽을 때마다
+     접혔다 다시 늘어나며 끊겨 보이던 것(11-30 사용자). 바뀌는 모양은 브라우저 화면 전환(View Transitions)이 이어 준다. */
+  var fromSite = (function () {
+    try {
+      var nv = performance.getEntriesByType && performance.getEntriesByType('navigation')[0], ty = nv ? nv.type : '';
+      if (ty === 'reload') return false;
+      if (ty === 'back_forward') return true;
+      var st = +sessionStorage.getItem('eyk-leave') || 0;
+      return (!!document.referrer && new URL(document.referrer).origin === location.origin) || (Date.now() - st < 8000);
+    } catch (e) { return false; }
+  })();
+  window.addEventListener('pagehide', function () { try { sessionStorage.setItem('eyk-leave', String(Date.now())); } catch (e) { /* 무시 */ } });
+  /* 옆 칸 묶음: 'main'(이력: 격자 · 목록 · 분류 / 소개: 프로필 · 목표) · 'detail'(이력 상세: 닫기 — 11-30 사용자 "닫기도 묶어줘") */
+  var extMode = '', swapT = 0;
+  function extTarget() { return page === 'work' && body.classList.contains('is-detail') ? 'detail' : 'main'; }
+  function setExt(mode, quiet) {
     if (!ext) return;
-    if (open !== extOpen && !quiet && !reduce) { dock.classList.remove('is-goo'); void dock.offsetWidth; dock.classList.add('is-goo'); }
-    extOpen = open;
-    ext.style.width = (open ? Math.ceil(extIn.getBoundingClientRect().width) : 0) + 'px';
-    dock.classList.toggle('is-ext', open);
-    setInert(ext, !open);
+    var changed = mode !== extMode, sets = $$('.ph-ext__set', ext);
+    if (dock.classList.contains('ext-now')) {
+      if (!changed) { dock.classList.add('is-ext'); setInert(ext, false); return; }
+      // 펴 둔(auto) 상태에서 묶음이 바뀔 때: 지금 폭을 px 로 박은 뒤 새 폭으로 옮긴다(그래야 움직임이 보인다)
+      ext.style.transition = 'none'; ext.style.width = ext.getBoundingClientRect().width + 'px';
+      dock.classList.remove('ext-now'); void ext.offsetWidth; ext.style.transition = '';
+    }
+    var instant = !booted;                                          // 첫 그림 전(상세 주소로 바로 들어옴 등)은 움직이지 않고 바로
+    sets.forEach(function (s) { s.hidden = s.getAttribute('data-set') !== mode; });
+    if (changed && !quiet && !reduce && !instant) {
+      dock.classList.remove('is-goo'); void dock.offsetWidth; dock.classList.add('is-goo');
+      if (extMode) { ext.classList.add('is-swap'); clearTimeout(swapT); swapT = setTimeout(function () { ext.classList.remove('is-swap'); }, 600); }
+    }
+    extMode = mode;
+    if (instant) ext.style.transition = 'none';
+    ext.style.width = Math.ceil(extIn.getBoundingClientRect().width) + 'px';
+    dock.classList.add('is-ext');
+    if (instant) { void ext.offsetWidth; ext.style.transition = ''; }
+    setInert(ext, false);
   }
-  function syncExt(quiet) { if (extReady) setExt(!(page === 'work' && body.classList.contains('is-detail')), quiet); }
+  function syncExt(quiet) {
+    if (!extReady && extTarget() === 'detail') extReady = true;     // 상세로 바로 들어오면 [닫기]는 기다리지 않고 바로
+    if (extReady) setExt(extTarget(), quiet);
+  }
   if (dock) {
     html.classList.add('dock-ok');
     dock.addEventListener('animationend', function () { dock.classList.remove('is-goo'); });
@@ -496,14 +528,32 @@
   if (page === 'work' && oldHash[location.hash]) { location.replace(oldHash[location.hash]); return; }
   setLang(lang(), true);
   paintSound();
-  moveHl(currentNav());
+  if (hl) { hl.style.transition = 'none'; moveHl(currentNav()); void hl.offsetWidth; hl.style.transition = ''; }   // 첫 자리는 미끄러지지 않고 바로
+  if (dock && fromSite) { dock.classList.add('ext-now', 'is-ext'); extMode = 'main'; extReady = true; }
   applyInert();
+  requestAnimationFrame(function () { booted = true; });
+  /* 처음 들어왔을 때만 옆 칸이 늘어난다 — 글꼴과 무거운 준비(격자 · 표지 그림)가 끝난 뒤 두 틀 쉬고 펴야 끊기지 않는다 */
+  var heavyDone = function () {};
   if (dock) {
-    // 글꼴이 들어온 뒤(폭이 맞게) 잠깐 있다가 옆 칸을 편다 — 글꼴이 늦으면 2.5초에 그냥 편다
     var openExt = function () { if (extReady) return; extReady = true; syncExt(); };
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(openExt, reduce ? 0 : 420); });
-    setTimeout(openExt, 2500);
+    var fontsP = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    var heavyP = new Promise(function (res) { heavyDone = res; setTimeout(res, 1600); });
+    fontsP.then(function () { syncExt(true); });                     // 펴 둔 칸은 글꼴이 들어온 뒤 폭을 다시 맞춘다
+    Promise.all([fontsP, heavyP]).then(function () { requestAnimationFrame(function () { requestAnimationFrame(openExt); }); });
+    setTimeout(openExt, 3000);
     window.addEventListener('resize', function () { syncExt(true); var fx = $('#filters'); if (fx && fx.classList.contains('is-open')) placeFilters(); });
+  }
+  /* 화면 전환 페이드 — 브라우저가 화면 전환(View Transitions)을 하면 CSS 가 맡고, 못 하는 브라우저만 여기서 흐리게 나갔다 들어온다 */
+  if (!('PageRevealEvent' in window)) {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0 || a.target === '_blank' || a.hasAttribute('download')) return;
+      var u; try { u = new URL(a.href, location.href); } catch (er) { return; }
+      if (u.origin !== location.origin || !/\.html$|\/$/.test(u.pathname) || (u.pathname === location.pathname && u.search === location.search)) return;
+      e.preventDefault(); html.classList.add('pg-out');
+      setTimeout(function () { location.href = u.href; }, reduce ? 0 : 230);
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) html.classList.remove('pg-out'); });
   }
   if (location.hash === '#contact') setTimeout(function () { openContact(); }, 250);
   var refreshCovers = function () { coverCache = {}; if (openIdx >= 0) paintHero(); $$('canvas[data-cover]').forEach(fillCover); };
@@ -516,15 +566,15 @@
     document.addEventListener('click', function (e) { var box = $('#filters'); if (box && box.classList.contains('is-open') && !e.target.closest('#filters') && !e.target.closest('.ph-filter')) toggleFilters(false); });
     syncHash();                                                     // 상세 주소로 바로 들어오면 곧장 연다(격자를 기다리지 않음)
     var canvas = $('#grid');
-    var toList = function () { setView('list', true); var v = $('.ph-view'); if (v) v.hidden = true; syncExt(true); };
+    var toList = function () { setView('list', true); var v = $('.ph-view'); if (v) v.hidden = true; syncExt(true); heavyDone(); };
     if (canvas && window.PhGrid) {
       window.PhGrid.prepare().then(refreshCovers);
       window.PhGrid.init(canvas, { onOpen: function (i) { openDetail(i); }, onLost: toList }).then(function (ok) {
-        if (ok) window.PhGrid.start(); else toList();
+        if (ok) { window.PhGrid.start(); heavyDone(); } else toList();
       }, toList);
     } else toList();
   } else {
     strip(); subToggle();
-    if (window.PhGrid) window.PhGrid.prepare().then(refreshCovers);
+    if (window.PhGrid) window.PhGrid.prepare().then(function () { refreshCovers(); heavyDone(); }); else heavyDone();
   }
 })();

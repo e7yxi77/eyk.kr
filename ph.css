@@ -87,28 +87,56 @@ body[data-page="about"] .ph-head::before { background: linear-gradient(180deg, r
 /* ---------- 아래 메뉴(독) — 어느 화면에서나 가운데 아래 같은 자리(11-30 사용자 "navbar 위치가 계속 바뀐다" ·
    "한쪽으로 쏠리게 하지 말고 확장돼도 가운데"). 화면마다 필요한 버튼(이력: 격자 · 목록 · 분류 / 소개: 프로필 · 목표)은
    메뉴 오른쪽으로 유리가 늘어나며 붙고(ph-ui.js 가 폭을 잰다), 늘어난 막대 전체가 늘 가운데에 선다. ---------- */
-:root { --nav-item: 104px; --dock-h: 48px; --dock-pad: 4px; --spring: cubic-bezier(.34, 1.36, .5, 1); --hover-glass: rgba(255, 255, 255, .38); }
+:root { --nav-item: 104px; --dock-h: 48px; --dock-pad: 4px; --spring: cubic-bezier(.5, 0, .2, 1.08); --hover-glass: rgba(255, 255, 255, .38); }
 .ph-dock {
   position: fixed; z-index: 45; bottom: 32px; left: 0; right: 0; margin: 0 auto; width: max-content; max-width: calc(100vw - 24px);
   display: flex; align-items: center; padding: var(--dock-pad); border-radius: 999px;
   background: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(1.8); backdrop-filter: blur(22px) saturate(1.8);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), inset 0 -1px 0 rgba(255, 255, 255, .2), inset 0 0 0 1px rgba(255, 255, 255, .22), 0 12px 32px rgba(0, 0, 0, .32);
-  transform-origin: 50% 50%;
+  transform-origin: 50% 50%; contain: layout; view-transition-name: ph-dock;
 }
 .ph-dock::before { content: ""; position: absolute; inset: 1px; border-radius: inherit; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0) 55%); }
 /* 늘어날 때 물방울처럼 한 번 출렁인다 */
-.ph-dock.is-goo { animation: phGoo .8s var(--ease); }
-@keyframes phGoo { 0% { transform: none; } 30% { transform: scale(1.02, .93); } 62% { transform: scale(.997, 1.02); } 100% { transform: none; } }
+.ph-dock.is-goo { animation: phGoo .95s var(--ease); }
+@keyframes phGoo { 0% { transform: none; } 35% { transform: scale(1.01, .97); } 70% { transform: scale(.998, 1.006); } 100% { transform: none; } }
 .ph-nav { position: relative; }
 .ph-nav ul { position: relative; display: flex; margin: 0; padding: 0; list-style: none; }
 .ph-nav__hl { position: absolute; top: 0; bottom: 0; left: 0; width: var(--nav-item); border-radius: 999px; background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .12); transition: transform .55s var(--ease), width .55s var(--ease); }
+body[data-page="about"] .ph-nav__hl { transform: translateX(var(--nav-item)); }   /* 스크립트 전 첫 그림부터 '소개' 자리(스크립트가 정확히 맞춘다) */
+
+/* ---------- 화면 전환(11-30 사용자 "페이드 인아웃으로 부드럽게") ----------
+   이력 ↔ 소개를 오갈 때 브라우저 화면 전환(View Transitions)으로: 화면은 흐리게 나갔다 들어오고, 아래 막대는 사라지지 않고
+   모양만 이어서 바뀐다(흰 알약은 이력 → 소개로 미끄러짐). 메뉴 글자는 알약 위에 오게 따로 이름을 준다.
+   지원하지 않는 브라우저는 ph-ui.js 가 흐리게 나가고(pg-out) 여기서 흐리게 들어온다(pg-fb). */
+@view-transition { navigation: auto; }
+.ph-nav__hl { view-transition-name: ph-navhl; }
+.ph-nav li:nth-child(2) a { view-transition-name: ph-nav-1; }
+.ph-nav li:nth-child(3) a { view-transition-name: ph-nav-2; }
+.ph-nav li:nth-child(4) a { view-transition-name: ph-nav-3; }
+::view-transition-old(root) { animation: phFadeOut .26s var(--ease) both; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: phFadeIn .46s var(--ease) .1s both; mix-blend-mode: normal; }
+::view-transition-group(*) { animation-duration: .56s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+::view-transition-old(ph-dock), ::view-transition-new(ph-dock) { width: 100%; height: 100%; object-fit: none; object-position: left center; }
+/* 전환 중 막대는 사진으로 움직여 유리 흐림이 빠질 수 있다 — 그 자리에도 같은 흐림 · 그림자를 건다 */
+::view-transition-group(ph-dock) { border-radius: 999px; overflow: hidden; -webkit-backdrop-filter: blur(22px) saturate(1.8); backdrop-filter: blur(22px) saturate(1.8); box-shadow: 0 12px 32px rgba(0, 0, 0, .32); }
+@keyframes phFadeOut { to { opacity: 0; } }
+@keyframes phFadeIn { from { opacity: 0; } }
+html.pg-fb body { animation: phFadeIn .45s var(--ease) backwards; }
+html.pg-out body { opacity: 0; transition: opacity .22s var(--ease); }
 .ph-nav a { position: relative; display: flex; align-items: center; justify-content: center; width: var(--nav-item); height: var(--dock-h); border-radius: 999px; color: #000; text-decoration: none; font: 500 16px/1 var(--sans); white-space: nowrap; }
 .ph-ext { position: relative; display: flex; overflow: hidden; border-radius: 999px; }
 .ph-ext__in { display: flex; align-items: center; gap: 2px; flex: none; width: max-content; white-space: nowrap; }
-html.js .ph-ext { width: 0; transition: width .72s var(--spring); }
-html.js .ph-ext__in { opacity: 0; transform: translateX(-12px); filter: blur(5px); transition: opacity .3s var(--ease), transform .55s var(--ease), filter .4s var(--ease); }
-html.js .ph-dock.is-ext .ph-ext__in { opacity: 1; transform: none; filter: none; transition-delay: .12s; }
+html.js .ph-ext { width: 0; transition: width .85s var(--spring); }   /* 천천히 시작 · 천천히 멈춤(앞에서 한꺼번에 튀지 않게 — 11-30 사용자 "더 부드럽게") */
+html.js .ph-ext__in { opacity: 0; transform: translateX(-10px); transition: opacity .45s var(--ease), transform .75s var(--ease); }
+html.js .ph-dock.is-ext .ph-ext__in { opacity: 1; transform: none; transition-delay: .1s; }
+/* 사이트 안에서 넘어오면 처음부터 펴 둔다(폭은 글자대로 auto) — ph-ui.js 의 fromSite */
+html.js .ph-dock.ext-now .ph-ext { width: auto; transition: none; }
+html.js .ph-dock.ext-now .ph-ext__in { transition: none; }
 .ph-ext__sep { flex: none; width: 1px; height: 22px; margin: 0 6px 0 7px; background: rgba(0, 0, 0, .16); }
+/* 옆 칸 묶음(이력: 격자 · 목록 · 분류 ↔ 상세: 닫기) — 바뀔 때 새 묶음이 살짝 밀려 들어온다 */
+.ph-ext__set { display: flex; align-items: center; gap: 2px; }
+.ph-ext.is-swap .ph-ext__set:not([hidden]) { animation: phSetIn .5s var(--ease) both; }
+@keyframes phSetIn { from { opacity: 0; transform: translateX(-8px); } }
 /* 이력: 격자 · 목록 · 분류 */
 .ph-view { display: flex; gap: 2px; }
 .ph-view button { width: var(--dock-h); height: var(--dock-h); border-radius: 999px; display: grid; place-items: center; color: #000; transition: background .35s var(--ease), box-shadow .35s; }
@@ -245,13 +273,10 @@ html[lang="ko"] .ph-related h2 { font-family: var(--ko); }
 .ph-card__t { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
 .ph-card__t strong { font: 700 18px/1.2 var(--sans); letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 html[lang="ko"] .ph-card__t strong { font-family: var(--ko); }
-.ph-close {
-  position: fixed; z-index: 2; right: 34px; bottom: 32px; display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 22px 0 18px;
-  border-radius: 999px; background: rgba(255, 255, 255, .14); color: #fff; font: 500 17.92px/1 var(--sans);
-  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); transition: background .3s, color .3s;
-}
-.ph-close svg { width: 15px; height: 15px; }
-.ph-close:hover { background: #fff; color: #000; }
+/* [닫기]는 아래 막대 옆 칸에 있다(11-30 사용자 "닫기 버튼도 같이 묶어줘") — 상세를 열면 격자 · 목록 · 분류 자리가 닫기로 바뀐다 */
+.ph-close { display: inline-flex; align-items: center; gap: 8px; height: var(--dock-h); padding: 0 20px 0 16px; border-radius: 999px; color: #000; font: 500 16px/1 var(--sans); white-space: nowrap; transition: background .3s var(--ease); }
+.ph-close svg { width: 13px; height: 13px; }
+.ph-close:hover { background: var(--hover-glass); }
 
 /* ---------- 소개 페이지 ---------- */
 body[data-page="about"] { background: var(--bg-about); }
@@ -460,9 +485,7 @@ html[lang="ko"] .ph-mfoot dd { font-family: var(--ko); }
   .ph-detail__cols > .val { margin-bottom: 26px; }
   .ph-credits > div { grid-template-columns: 1fr; gap: 8px; }
   .ph-related__grid { grid-template-columns: 1fr; }
-  /* 폰 상세의 [닫기]는 가운데 메뉴와 겹치지 않게 오른쪽 동그라미 ✕ 하나(글자는 화면 읽기용으로만) */
-  .ph-close { right: 12px; bottom: max(16px, env(safe-area-inset-bottom)); width: 52px; height: 52px; padding: 0; justify-content: center; }
-  .ph-close > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .ph-close { padding: 0 15px 0 13px; font-size: 15px; }
   .ph-intro { padding-top: 150px; }
   .ph-intro__grid { grid-template-columns: 1fr; }
   .ph-h1 { grid-column: 1; }
@@ -506,4 +529,5 @@ html[lang="ko"] .ph-mfoot dd { font-family: var(--ko); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

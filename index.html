@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.className+=' js';setTimeout(function(){var h=document.documentElement;if(!/\bdock-ok\b/.test(h.className))h.className=h.className.replace(/\bjs\b/,'');},4000);try{var _l=localStorage.getItem('eyk-lang');if(_l==='en'||_l==='ko'){document.documentElement.setAttribute('data-lang',_l);document.documentElement.setAttribute('lang',_l);}}catch(e){}</script>
+<script>document.documentElement.className+=('PageRevealEvent' in window)?' js':' js pg-fb';setTimeout(function(){var h=document.documentElement;if(!/\bdock-ok\b/.test(h.className))h.className=h.className.replace(/\bjs\b/,'');},4000);try{var _l=localStorage.getItem('eyk-lang');if(_l==='en'||_l==='ko'){document.documentElement.setAttribute('data-lang',_l);document.documentElement.setAttribute('lang',_l);}}catch(e){}</script>
 <title>김은율 (EYK) | AI 비즈니스 창업가 · 이와이렙스 대표</title>
 
 <meta name="description" content="AI 비즈니스를 만드는 창업가 김은율 (EYK)의 포트폴리오입니다. 서울독일학교에 다니는 18살 학생이자 이와이렙스 대표로, 해커톤 우승작 눈길, 단타 매매 통합 대시보드 Hanflow, 서울독일학교 DSSI DASHBOARD를 만들었습니다. AI business founder based in Seoul, Korea.">
@@ -38,7 +38,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="ph.css?v=87777f230d">
+<link rel="stylesheet" href="ph.css?v=d0b4e8e012">
 
 <script type="application/ld+json">
 {
@@ -90,7 +90,6 @@
 
 <div class="ph-detail ph-scroll" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle" tabindex="-1">
   <div class="ph-detail__in" id="detailIn"></div>
-  <button class="ph-close" type="button" id="detailClose"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.5"/></svg><span class="i18n-ko">닫기</span><span class="i18n-en">Close</span></button>
 </div>
 
 <div class="ph-preview" aria-hidden="true"><canvas></canvas></div>
@@ -108,11 +107,17 @@
   <div class="ph-ext">
     <div class="ph-ext__in">
       <span class="ph-ext__sep" aria-hidden="true"></span>
+      <!-- 이력 화면: 격자 · 목록 · 분류 / 이력 상세: 닫기 — 막대 옆 칸이 둘 사이를 오간다 -->
+      <div class="ph-ext__set" data-set="main">
       <div class="ph-view" role="group" aria-label="보기 방식 / View">
         <button type="button" data-view="grid" aria-pressed="true" aria-label="격자로 보기 / Grid"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/></svg></button>
         <button type="button" data-view="list" aria-pressed="false" aria-label="목록으로 보기 / List"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="3.6" cy="5" r="1" fill="currentColor"/><circle cx="3.6" cy="10" r="1" fill="currentColor"/><circle cx="3.6" cy="15" r="1" fill="currentColor"/></svg></button>
       </div>
       <button class="ph-filter" type="button" aria-expanded="false" aria-controls="filters">분류</button>
+      </div>
+      <div class="ph-ext__set" data-set="detail" hidden>
+        <button class="ph-close" type="button" id="detailClose"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.5"/></svg><span class="i18n-ko">닫기</span><span class="i18n-en">Close</span></button>
+      </div>
     </div>
   </div>
 </div>
@@ -164,6 +169,6 @@
 <script src="ph-data.js?v=ef8e724d3e"></script>
 <script src="ph-sound.js?v=b9059e0b4b"></script>
 <script src="ph-grid.js?v=8a532a5d61"></script>
-<script src="ph-ui.js?v=7874f4824d"></script>
+<script src="ph-ui.js?v=dcdf0e82d6"></script>
 </body>
 </html>
