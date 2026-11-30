@@ -119,6 +119,8 @@
     } catch (e) { return false; }
   })();
   window.addEventListener('pagehide', function () { try { sessionStorage.setItem('eyk-leave', String(Date.now())); } catch (e) { /* 무시 */ } });
+  // 브라우저가 화면 전환을 건너뛰면(탭이 가려짐 등) 그냥 바로 보이면 된다 — 콘솔에 오류를 남기지 않는다
+  window.addEventListener('pagereveal', function (e) { if (e.viewTransition && e.viewTransition.ready) e.viewTransition.ready.catch(function () {}); });
   /* 옆 칸 묶음: 'main'(이력: 격자 · 목록 · 분류 / 소개: 프로필 · 목표) · 'detail'(이력 상세: 닫기 — 11-30 사용자 "닫기도 묶어줘") */
   var extMode = '', swapT = 0;
   function extTarget() { return page === 'work' && body.classList.contains('is-detail') ? 'detail' : 'main'; }
