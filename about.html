@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>try{var _l=localStorage.getItem('eyk-lang');if(_l==='en'||_l==='ko'){document.documentElement.setAttribute('data-lang',_l);document.documentElement.setAttribute('lang',_l);}}catch(e){}</script>
+<script>document.documentElement.className+=' js';setTimeout(function(){var h=document.documentElement;if(!/\bdock-ok\b/.test(h.className))h.className=h.className.replace(/\bjs\b/,'');},4000);try{var _l=localStorage.getItem('eyk-lang');if(_l==='en'||_l==='ko'){document.documentElement.setAttribute('data-lang',_l);document.documentElement.setAttribute('lang',_l);}}catch(e){}</script>
 <title>소개 — 김은율 (EYK) | 18살 학생 · AI 비즈니스 창업가</title>
 <meta name="description" content="김은율 (EYK) — 서울독일학교에 다니는 18살 대한민국 학생이자 AI로 불편을 찾아 사업화하는 창업가, 이와이렙스 대표. 분야 · 수상 · 기술 · 목표.">
 <meta name="author" content="김은율 (EYK)">
@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="ph.css?v=c2cdc74249">
+<link rel="stylesheet" href="ph.css?v=d735964a4b">
 </head>
 <body data-page="about">
 <a class="skip" href="#about-me"><span class="i18n-ko">본문으로 건너뛰기</span><span class="i18n-en">Skip to content</span></a>
@@ -45,11 +45,6 @@
     <span class="ph-lang" role="group" aria-label="언어 / Language"><button type="button" data-l="ko" aria-pressed="true">KO</button>/<button type="button" data-l="en" aria-pressed="false">EN</button></span>
   </div>
 </header>
-
-<nav class="ph-sub" aria-label="소개 안에서 이동 / On this page">
-  <a href="#profile" aria-current="page"><span class="i18n-ko">프로필</span><span class="i18n-en">Profile</span></a>
-  <a href="#goals"><span class="i18n-ko">목표</span><span class="i18n-en">Goals</span></a>
-</nav>
 
 <main class="ph-scrollpage">
 
@@ -213,58 +208,57 @@
   </footer>
 </main>
 
-<nav class="ph-nav" aria-label="주 메뉴 / Primary">
-  <ul>
-    <li class="ph-nav__hl" aria-hidden="true" role="presentation"></li>
-    <li><a href="index.html"><span class="i18n-ko">이력</span><span class="i18n-en">Work</span></a></li>
-    <li><a href="about.html" aria-current="page"><span class="i18n-ko">소개</span><span class="i18n-en">About</span></a></li>
-    <li><a href="#contact" data-contact><span class="i18n-ko">문의</span><span class="i18n-en">Contact</span></a></li>
-  </ul>
-</nav>
+<!-- 아래 메뉴: 어느 화면에서나 같은 자리. 소개 안 이동(프로필 · 목표)은 메뉴 옆으로 늘어나 붙는다(11-30 사용자) -->
+<div class="ph-dock">
+  <nav class="ph-nav" aria-label="주 메뉴 / Primary">
+    <ul>
+      <li class="ph-nav__hl" aria-hidden="true" role="presentation"></li>
+      <li><a href="index.html"><span class="i18n-ko">이력</span><span class="i18n-en">Work</span></a></li>
+      <li><a href="about.html" aria-current="page"><span class="i18n-ko">소개</span><span class="i18n-en">About</span></a></li>
+      <li><a href="#contact" data-contact><span class="i18n-ko">문의</span><span class="i18n-en">Contact</span></a></li>
+    </ul>
+  </nav>
+  <div class="ph-ext">
+    <div class="ph-ext__in">
+      <span class="ph-ext__sep" aria-hidden="true"></span>
+      <nav class="ph-sub" aria-label="소개 안에서 이동 / On this page">
+        <a href="#profile" aria-current="page"><span class="i18n-ko">프로필</span><span class="i18n-en">Profile</span></a>
+        <a href="#goals"><span class="i18n-ko">목표</span><span class="i18n-en">Goals</span></a>
+      </nav>
+    </div>
+  </div>
+</div>
 
 <div class="ph-modal" id="contact" role="dialog" aria-modal="true" aria-labelledby="cTitle" tabindex="-1">
   <button class="ph-modal__x" type="button" data-close aria-label="닫기 / Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.5"/></svg></button>
   <div class="ph-modal__in">
     <div class="ph-mhead">
-      <p class="mono ph-dotlab"><span class="i18n-ko">문의</span><span class="i18n-en">Let's talk</span></p>
-      <h2 id="cTitle"><span class="i18n-ko">반가워요!<br>만나서 기뻐요.</span><span class="i18n-en">Welcome!<br>It's great to meet you.</span></h2>
-      <p class="ph-modal__sub"><span class="i18n-ko">프로젝트 · 협업 · 사업 제안은 이메일로 보내 주세요.</span><span class="i18n-en">For projects, collaboration, or business proposals, please send an email.</span></p>
-      <a class="ph-mail" href="mailto:contact@eyk.kr">contact@eyk.kr<i aria-hidden="true">↗</i></a>
-      <div class="ph-mbtns">
-        <a class="ph-mbtn" href="mailto:contact@eyk.kr"><span class="i18n-ko">메일 보내기</span><span class="i18n-en">Send an email</span><span aria-hidden="true">→</span></a>
-        <button class="ph-mbtn ph-mbtn--line" type="button" data-copy="contact@eyk.kr"><span class="idle"><span class="i18n-ko">주소 복사</span><span class="i18n-en">Copy address</span></span><span class="done"><span class="i18n-ko">복사했습니다</span><span class="i18n-en">Copied</span></span></button>
-      </div>
+      <p class="mono ph-dotlab"><span class="i18n-ko">문의</span><span class="i18n-en">Contact</span></p>
+      <h2 id="cTitle"><span class="i18n-ko">만나서 반가워요.<br>문의사항을 알려주세요.</span><span class="i18n-en">Nice to meet you.<br>How can I help?</span></h2>
+      <a class="ph-mbtn" href="mailto:contact@eyk.kr"><span class="i18n-ko">메일 보내기</span><span class="i18n-en">Send an email</span><span aria-hidden="true">→</span></a>
     </div>
-    <div class="ph-ccards">
-      <a class="ph-ccard" href="mailto:contact@eyk.kr">
-        <span class="ph-ccard__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
-        <span class="ph-ccard__txt">
-          <span class="mono ph-dotlab"><span class="i18n-ko">협업 · 사업 제안</span><span class="i18n-en">Collaboration</span></span>
-          <span class="ph-ccard__t"><span class="i18n-ko">함께 일하고 싶어요.</span><span class="i18n-en">I'm interested in working together.</span></span>
-        </span>
-        <span class="ph-ccard__go" aria-hidden="true">→</span>
-      </a>
-      <div class="ph-ccard">
-        <span class="ph-ccard__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
-        <span class="ph-ccard__txt">
-          <span class="mono ph-dotlab"><span class="i18n-ko">후원</span><span class="i18n-en">Support</span> · XMR (Monero)</span>
-          <span class="ph-ccard__t"><span class="i18n-ko">프로젝트를 응원하고 싶어요.</span><span class="i18n-en">I'd like to support the work.</span></span>
-          <code class="ph-xmr">45XEVDj4ZrkEnyM364QuVwFnYL2MrXABZV7wchQEE3ZYEpnrDmpAp2iavBxWLgQtjnaXjNXox9FGTdYhprHpCV6FMVqSoNM</code>
-        </span>
-        <button class="ph-ccard__go ph-copyb" type="button" data-copy="45XEVDj4ZrkEnyM364QuVwFnYL2MrXABZV7wchQEE3ZYEpnrDmpAp2iavBxWLgQtjnaXjNXox9FGTdYhprHpCV6FMVqSoNM" aria-label="XMR 주소 복사 / Copy XMR address"><span class="idle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><span class="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
-      </div>
-      <div class="ph-ccard">
-        <span class="ph-ccard__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
-        <span class="ph-ccard__txt">
-          <span class="mono ph-dotlab"><span class="i18n-ko">그 밖에</span><span class="i18n-en">Anything else</span></span>
-          <span class="ph-ccard__t"><span class="i18n-ko">그냥 인사하러 왔어요.</span><span class="i18n-en">Just saying hi.</span></span>
-          <span class="ph-chips">
-            <a class="ph-chip" href="https://github.com/e7yxi77" target="_blank" rel="noopener noreferrer"><img src="logos/org-github.svg" alt="" width="14" height="14">GitHub<span>e7yxi77</span></a>
-            <span class="ph-chip"><span class="k"><span class="i18n-ko">디스코드</span><span class="i18n-en">Discord</span></span><span>@dogpoobug</span></span>
-          </span>
-        </span>
-      </div>
-    </div>
+    <ul class="ph-clist">
+      <li>
+        <span class="ph-clist__k mono"><span class="i18n-ko">이메일</span><span class="i18n-en">Email</span></span>
+        <a class="ph-clist__v" href="mailto:contact@eyk.kr">contact@eyk.kr</a>
+        <button class="ph-cbtn" type="button" data-copy="contact@eyk.kr" aria-label="이메일 주소 복사 / Copy email address"><span class="idle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><span class="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+      </li>
+      <li>
+        <span class="ph-clist__k mono"><span class="i18n-ko">디스코드</span><span class="i18n-en">Discord</span></span>
+        <span class="ph-clist__v">@dogpoobug</span>
+        <button class="ph-cbtn" type="button" data-copy="dogpoobug" aria-label="디스코드 아이디 복사 / Copy Discord ID"><span class="idle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><span class="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+      </li>
+      <li>
+        <span class="ph-clist__k mono">GitHub</span>
+        <a class="ph-clist__v" href="https://github.com/e7yxi77" target="_blank" rel="noopener noreferrer">github.com/e7yxi77</a>
+        <a class="ph-cbtn" href="https://github.com/e7yxi77" target="_blank" rel="noopener noreferrer" aria-label="GitHub 열기 / Open GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </li>
+      <li>
+        <span class="ph-clist__k mono"><span class="i18n-ko">후원</span><span class="i18n-en">Support</span> · XMR</span>
+        <span class="ph-clist__v ph-clist__v--mono" title="45XEVDj4ZrkEnyM364QuVwFnYL2MrXABZV7wchQEE3ZYEpnrDmpAp2iavBxWLgQtjnaXjNXox9FGTdYhprHpCV6FMVqSoNM">45XEVDj4…FMVqSoNM</span>
+        <button class="ph-cbtn" type="button" data-copy="45XEVDj4ZrkEnyM364QuVwFnYL2MrXABZV7wchQEE3ZYEpnrDmpAp2iavBxWLgQtjnaXjNXox9FGTdYhprHpCV6FMVqSoNM" aria-label="XMR 주소 복사 / Copy XMR address"><span class="idle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><span class="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+      </li>
+    </ul>
     <div class="ph-mfoot">
       <p class="mono ph-mfoot__k"><span class="i18n-ko">사업자 정보</span><span class="i18n-en">Business information</span></p>
       <dl>
@@ -281,6 +275,6 @@
 <script src="ph-data.js?v=ef8e724d3e"></script>
 <script src="ph-sound.js?v=b9059e0b4b"></script>
 <script src="ph-grid.js?v=8a532a5d61"></script>
-<script src="ph-ui.js?v=950755e8cd"></script>
+<script src="ph-ui.js?v=69f9118a54"></script>
 </body>
 </html>

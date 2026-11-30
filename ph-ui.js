@@ -49,6 +49,7 @@
     $$('canvas[data-cover]').forEach(fillCover);
     filterLabel();
     moveHl(currentNav());
+    syncExt(true);                                                  // 글자 폭이 바뀌니 옆 칸을 다시 잰다
   }
   $$('[data-l]').forEach(function (b) { b.addEventListener('click', function () { snd('click'); setLang(b.getAttribute('data-l')); }); });
 
@@ -90,7 +91,7 @@
   function moveHl(a) {
     if (!hl || !a) return;
     var ul = a.closest('ul'), r = a.getBoundingClientRect(), u = ul.getBoundingClientRect();
-    hl.style.width = r.width + 'px'; hl.style.transform = 'translateX(' + (r.left - u.left - 4) + 'px)';
+    hl.style.width = r.width + 'px'; hl.style.transform = 'translateX(' + (r.left - u.left) + 'px)';
   }
   function currentNav() { return nav && ($('a[aria-current="page"]', nav) || $('a', nav)); }
   if (nav) {
@@ -101,6 +102,23 @@
     nav.addEventListener('mouseleave', function () { moveHl(currentNav()); });
     window.addEventListener('resize', function () { moveHl(currentNav()); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveHl(currentNav()); });
+  }
+
+  /* ---------- 메뉴 옆이 늘어나기(11-30 사용자 — 이력: 격자 · 목록 · 분류 / 소개: 프로필 · 목표) ----------
+     메뉴는 자리를 지키고, 옆 칸만 폭이 0 → 내용 폭으로 늘어난다(용수철 곡선 + 한 번 출렁임). 이력 상세를 열면 접힌다. */
+  var dock = $('.ph-dock'), ext = dock && $('.ph-ext', dock), extIn = ext && $('.ph-ext__in', ext), extOpen = false, extReady = false;
+  function setExt(open, quiet) {
+    if (!ext) return;
+    if (open !== extOpen && !quiet && !reduce) { dock.classList.remove('is-goo'); void dock.offsetWidth; dock.classList.add('is-goo'); }
+    extOpen = open;
+    ext.style.width = (open ? Math.ceil(extIn.getBoundingClientRect().width) : 0) + 'px';
+    dock.classList.toggle('is-ext', open);
+    setInert(ext, !open);
+  }
+  function syncExt(quiet) { if (extReady) setExt(!(page === 'work' && body.classList.contains('is-detail')), quiet); }
+  if (dock) {
+    html.classList.add('dock-ok');
+    dock.addEventListener('animationend', function () { dock.classList.remove('is-goo'); });
   }
 
   /* ---------- 복사 버튼 ---------- */
@@ -129,6 +147,7 @@
     setInert(modal, !c);
     if (det) det.setAttribute('aria-hidden', String(!d));
     if (modal) modal.setAttribute('aria-hidden', String(!c));
+    syncExt();
   }
 
   /* ---------- 문의 창 ---------- */
@@ -204,6 +223,8 @@
     if (filt && filt.cat) name = T((cats.filter(function (c) { return c.key.toLowerCase() === String(filt.cat).toLowerCase(); })[0] || {}).label);
     else if (filt && filt.tag) name = '#' + filt.tag;
     b.innerHTML = (lang() === 'en' ? 'Filter' : '분류') + (name ? '<b>' + esc(name) + '</b>' : '');
+    b.classList.toggle('has-f', !!name);
+    syncExt(true);
   }
   function applyFilter(f, quiet) {
     if (f && !predFor(f)) f = null;
@@ -238,10 +259,18 @@
       });
     });
   }
+  /* 분류 목록은 [분류] 버튼 바로 위로 — 화면 밖으로 나가지 않게 좌우를 맞춘다 */
+  function placeFilters() {
+    var box = $('#filters'), b = $('.ph-filter'); if (!box || !b) return;
+    var r = b.getBoundingClientRect(), w = box.offsetWidth, vw = html.clientWidth;
+    box.style.left = Math.round(Math.max(12, Math.min(r.right - w, vw - 12 - w))) + 'px';
+    box.style.bottom = Math.round(window.innerHeight - r.top + 10) + 'px';
+  }
   function toggleFilters(open) {
     var box = $('#filters'), b = $('.ph-filter'); if (!box || !b) return;
     if (open == null) open = !box.classList.contains('is-open');
     if (open === box.classList.contains('is-open')) return;
+    if (open) placeFilters();
     box.classList.toggle('is-open', open); b.setAttribute('aria-expanded', String(open));
     if (open) { snd('click'); var f = $('button[aria-checked="true"]', box) || $('button', box); if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 30); }
   }
@@ -448,13 +477,8 @@
     tr.innerHTML = h;
   }
   function subToggle() {
+    // 프로필 · 목표는 아래 메뉴 옆 칸에 있다(11-30) — 지금 보고 있는 구역만 칠한다
     var t = $('.ph-sub'); if (!t) return;
-    // 처음엔 큰 문장 옆에 있다가, 스크롤하면 올라가서 로고 아래에 멈춘다
-    var follow = function () {
-      var top = parseFloat(getComputedStyle(t).top) || 0, stop = window.innerWidth < 760 ? 72 : 122;
-      t.style.transform = 'translateY(' + (-Math.min(window.scrollY || 0, Math.max(0, top - stop))) + 'px)';
-    };
-    window.addEventListener('scroll', follow, { passive: true }); window.addEventListener('resize', follow); follow();
     if (!('IntersectionObserver' in window)) return;
     var links = $$('a', t), secs = links.map(function (a) { return $(a.getAttribute('href')); }).filter(Boolean);
     var io = new IntersectionObserver(function () {
@@ -474,6 +498,13 @@
   paintSound();
   moveHl(currentNav());
   applyInert();
+  if (dock) {
+    // 글꼴이 들어온 뒤(폭이 맞게) 잠깐 있다가 옆 칸을 편다 — 글꼴이 늦으면 2.5초에 그냥 편다
+    var openExt = function () { if (extReady) return; extReady = true; syncExt(); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(openExt, reduce ? 0 : 420); });
+    setTimeout(openExt, 2500);
+    window.addEventListener('resize', function () { syncExt(true); var fx = $('#filters'); if (fx && fx.classList.contains('is-open')) placeFilters(); });
+  }
   if (location.hash === '#contact') setTimeout(function () { openContact(); }, 250);
   var refreshCovers = function () { coverCache = {}; if (openIdx >= 0) paintHero(); $$('canvas[data-cover]').forEach(fillCover); };
   if (page === 'work') {
@@ -485,7 +516,7 @@
     document.addEventListener('click', function (e) { var box = $('#filters'); if (box && box.classList.contains('is-open') && !e.target.closest('#filters') && !e.target.closest('.ph-filter')) toggleFilters(false); });
     syncHash();                                                     // 상세 주소로 바로 들어오면 곧장 연다(격자를 기다리지 않음)
     var canvas = $('#grid');
-    var toList = function () { setView('list', true); var v = $('.ph-view'); if (v) v.hidden = true; };
+    var toList = function () { setView('list', true); var v = $('.ph-view'); if (v) v.hidden = true; syncExt(true); };
     if (canvas && window.PhGrid) {
       window.PhGrid.prepare().then(refreshCovers);
       window.PhGrid.init(canvas, { onOpen: function (i) { openDetail(i); }, onLost: toList }).then(function (ok) {
