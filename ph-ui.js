@@ -105,7 +105,7 @@
   }
 
   /* ---------- 메뉴 옆이 늘어나기(11-30 사용자 — 이력: 격자 · 목록 · 분류 / 소개: 프로필 · 목표) ----------
-     메뉴는 자리를 지키고, 옆 칸만 폭이 0 → 내용 폭으로 늘어난다(용수철 곡선 + 한 번 출렁임). 이력 상세를 열면 접힌다. */
+     옆 칸 폭이 0 → 내용 폭으로 늘어나고(용수철 곡선 + 한 번 출렁임), 막대 전체는 CSS 가 늘 가운데에 둔다. 이력 상세를 열면 접힌다. */
   var dock = $('.ph-dock'), ext = dock && $('.ph-ext', dock), extIn = ext && $('.ph-ext__in', ext), extOpen = false, extReady = false;
   function setExt(open, quiet) {
     if (!ext) return;

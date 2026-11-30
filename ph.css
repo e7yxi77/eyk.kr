@@ -84,16 +84,16 @@ body[data-page="about"] .ph-head::before { background: linear-gradient(180deg, r
 .ph-lang button { font: inherit; text-transform: inherit; color: var(--ink-3); }
 .ph-lang button[aria-pressed="true"] { color: #fff; }
 
-/* ---------- 아래 메뉴(독) — 어느 화면에서나 같은 자리(11-30 사용자 "navbar 위치가 계속 바뀐다")
-   메뉴(이력 · 소개 · 문의)는 칸 폭을 고정해 가운데에 박아 두고, 화면마다 필요한 버튼(이력: 격자 · 목록 · 분류 /
-   소개: 프로필 · 목표)은 그 오른쪽으로 유리가 늘어나며 붙는다(ph-ui.js 가 폭을 잰다). 옆 버튼이 늘거나 줄어도 메뉴는 안 움직인다. ---------- */
+/* ---------- 아래 메뉴(독) — 어느 화면에서나 가운데 아래 같은 자리(11-30 사용자 "navbar 위치가 계속 바뀐다" ·
+   "한쪽으로 쏠리게 하지 말고 확장돼도 가운데"). 화면마다 필요한 버튼(이력: 격자 · 목록 · 분류 / 소개: 프로필 · 목표)은
+   메뉴 오른쪽으로 유리가 늘어나며 붙고(ph-ui.js 가 폭을 잰다), 늘어난 막대 전체가 늘 가운데에 선다. ---------- */
 :root { --nav-item: 104px; --dock-h: 48px; --dock-pad: 4px; --spring: cubic-bezier(.34, 1.36, .5, 1); --hover-glass: rgba(255, 255, 255, .38); }
 .ph-dock {
-  position: fixed; z-index: 45; bottom: 32px; left: 50%; margin-left: calc(-1 * (var(--dock-pad) + 1.5 * var(--nav-item)));
+  position: fixed; z-index: 45; bottom: 32px; left: 0; right: 0; margin: 0 auto; width: max-content; max-width: calc(100vw - 24px);
   display: flex; align-items: center; padding: var(--dock-pad); border-radius: 999px;
   background: var(--glass); -webkit-backdrop-filter: blur(22px) saturate(1.8); backdrop-filter: blur(22px) saturate(1.8);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), inset 0 -1px 0 rgba(255, 255, 255, .2), inset 0 0 0 1px rgba(255, 255, 255, .22), 0 12px 32px rgba(0, 0, 0, .32);
-  transform-origin: calc(var(--dock-pad) + 1.5 * var(--nav-item)) 50%;
+  transform-origin: 50% 50%;
 }
 .ph-dock::before { content: ""; position: absolute; inset: 1px; border-radius: inherit; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0) 55%); }
 /* 늘어날 때 물방울처럼 한 번 출렁인다 */
@@ -428,9 +428,9 @@ html[lang="ko"] .ph-mfoot dd { font-family: var(--ko); }
   .ph-sound { grid-column: 2; justify-self: center; align-self: center; margin: 0; }
   .ph-zone { grid-column: 3; align-self: center; }
   body.is-detail .ph-sound { visibility: hidden; }
-  /* 폰: 메뉴는 늘 왼쪽 아래 같은 자리 — 옆 버튼은 오른쪽으로 늘어난다(가운데에 두면 늘어날 자리가 없다) */
+  /* 폰도 가운데 아래 — 옆 칸이 늘면 막대 전체가 가운데를 지킨다 */
   :root { --nav-item: 60px; --dock-h: 44px; }
-  .ph-dock { left: 12px; margin-left: 0; bottom: max(16px, env(safe-area-inset-bottom)); transform-origin: left center; }
+  .ph-dock { bottom: max(16px, env(safe-area-inset-bottom)); }
   .ph-nav a { width: auto; padding: 0 15px; font-size: 15px; }       /* 폰은 왼쪽에 붙어 있어 칸 폭을 고정할 필요가 없다 — 글자대로 */
   html[lang="en"] .ph-nav a { padding: 0 10px; }
   .ph-ext__sep { margin: 0 4px 0 5px; }
@@ -460,7 +460,9 @@ html[lang="ko"] .ph-mfoot dd { font-family: var(--ko); }
   .ph-detail__cols > .val { margin-bottom: 26px; }
   .ph-credits > div { grid-template-columns: 1fr; gap: 8px; }
   .ph-related__grid { grid-template-columns: 1fr; }
-  .ph-close { right: 12px; bottom: max(16px, env(safe-area-inset-bottom)); height: 52px; padding: 0 18px 0 15px; font-size: 15px; }
+  /* 폰 상세의 [닫기]는 가운데 메뉴와 겹치지 않게 오른쪽 동그라미 ✕ 하나(글자는 화면 읽기용으로만) */
+  .ph-close { right: 12px; bottom: max(16px, env(safe-area-inset-bottom)); width: 52px; height: 52px; padding: 0; justify-content: center; }
+  .ph-close > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .ph-intro { padding-top: 150px; }
   .ph-intro__grid { grid-template-columns: 1fr; }
   .ph-h1 { grid-column: 1; }
