@@ -225,7 +225,9 @@
     if (reduce) { el.setAttribute('data-split', '0'); el.classList.add('is-risen'); return; }
     splitRise(el);
     if (again) { el.classList.remove('is-risen'); void el.offsetWidth; }
-    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-risen'); }); });
+    var go = function () { el.classList.add('is-risen'); };
+    requestAnimationFrame(function () { requestAnimationFrame(go); });
+    setTimeout(go, 160);                                              // 화면 틀이 늦게 와도 제목이 가려진 채 남지 않게
   }
   var riseIO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (en) { if (en.isIntersecting) { riseIO.unobserve(en.target); rise(en.target); } });
