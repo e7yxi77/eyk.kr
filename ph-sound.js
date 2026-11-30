@@ -16,7 +16,7 @@
 
   /* 크기(선형 배율) — 오프라인 렌더로 재어 맞춘 값 */
   var LV = { pad: 0.036, bass: 0.052, pluck: 0.13, spark: 0.085, tick: 0.037, air: 0.077, out: 0.5 };
-  var UIV = { click: 0.26, hover: 0.05, whoosh: 0.7, riser: 0.185, swipe: 0.3, chime: 0.091 };
+  var UIV = { click: 0.26, hover: 0.05, whoosh: 0.7, riser: 0.185, swipe: 0.3, chime: 0.091, tap: 0.3, drop: 0.5 };
   /* level() 눈금(dB) · bands() 기준 스펙트럼(이 음악의 보통 크기 = BD_MID, 그보다 BD_RANGE dB 크면 +1) */
   var LV_LO = -34.5, LV_HI = -17.5;
   var BD_A = -49, BD_K = 420, BD_S = 11, BD_MID = 0.35, BD_RANGE = 18;   // 420Hz 까지 평평, 그 위로 옥타브당 -11dB(오프라인 측정)
@@ -578,6 +578,35 @@
       if (P) { p2.pan.setValueAtTime(0.28, t); p2.pan.linearRampToValueAtTime(-0.28, t + ds); }
       n4.connect(bp3); bp3.connect(g7); g7.connect(p2); o3.connect(g8); g8.connect(p2); p2.connect(G.ui);
       n4.start(t, R() * 1.6, ds + 0.02); o3.start(t); o3.stop(t + ds + 0.02);
+    } else if (name === 'tap') {
+      /* 아래 메뉴 누름(11-30 · 참고 사이트 메뉴 소리의 결을 따라 직접 합성 — 파일 없음):
+         높은 잡음 틱 넷(40ms 간격 · 점점 커짐) 뒤 0.18초에 또렷한 딸깍(밴드패스 잡음 + 내려가는 높은 세모파) */
+      var bus2 = amp(1), sd3 = amp(0.18);
+      bus2.connect(G.ui); bus2.connect(sd3); sd3.connect(G.revIn);
+      for (i = 0; i < 4; i++) {
+        var nt = nz(), hpt = bq('highpass', 5200, 0.8), gt = amp(), tt0 = t + i * 0.04;
+        hit(gt, 0.0006, UIV.tap * (0.16 + 0.08 * i), 0.0035, tt0);
+        nt.connect(hpt); hpt.connect(gt); gt.connect(bus2); nt.start(tt0, R() * 1.5, 0.03);
+      }
+      var tm = t + 0.18, n5 = nz(), bp4 = bq('bandpass', 5200, 1.2), g9 = amp(), o4 = osc('triangle', 4300), g10 = amp();
+      hit(g9, 0.0008, UIV.tap, 0.03, tm);
+      o4.frequency.setValueAtTime(4300, tm); o4.frequency.exponentialRampToValueAtTime(2900, tm + 0.09);
+      hit(g10, 0.001, UIV.tap * 0.35, 0.025, tm);
+      n5.connect(bp4); bp4.connect(g9); g9.connect(bus2); o4.connect(g10); g10.connect(bus2);
+      n5.start(tm, R() * 1.5, 0.25); o4.start(tm); o4.stop(tm + 0.3);           // 마지막 소스(o4)가 가장 늦게 끝난다
+    } else if (name === 'drop') {
+      /* 메뉴로 화면을 옮길 때 낮게 내려가며 퍼지는 휙(약 1.6초 · 참고 사이트 swipe 소리의 결): 내려가는 낮은 사인 + 밴드패스 잡음 */
+      var dd = 1.6, o5 = osc('sine', 190), g12 = amp(), n6 = nz(), bp5 = bq('bandpass', 520, 0.9), lp2 = bq('lowpass', 1400, 0.9), g11 = amp(), sd4 = amp(0.35), p3 = pan(0.25);
+      n6.loop = true;
+      bp5.frequency.setValueAtTime(520, t); bp5.frequency.exponentialRampToValueAtTime(110, t + dd);
+      lp2.frequency.setValueAtTime(1400, t); lp2.frequency.exponentialRampToValueAtTime(220, t + dd);
+      g11.gain.setValueAtTime(0, t); g11.gain.linearRampToValueAtTime(UIV.drop * 0.7, t + 0.35); g11.gain.setTargetAtTime(0, t + 0.45, 0.35);
+      o5.frequency.setValueAtTime(190, t); o5.frequency.exponentialRampToValueAtTime(48, t + 1.1);
+      g12.gain.setValueAtTime(0, t); g12.gain.linearRampToValueAtTime(UIV.drop * 0.55, t + 0.12); g12.gain.setTargetAtTime(0, t + 0.3, 0.3);
+      if (P) { p3.pan.setValueAtTime(0.25, t); p3.pan.linearRampToValueAtTime(-0.25, t + dd); }
+      o5.connect(g12); g12.connect(p3); n6.connect(bp5); bp5.connect(lp2); lp2.connect(g11); g11.connect(p3);
+      p3.connect(G.ui); p3.connect(sd4); sd4.connect(G.revIn);
+      o5.start(t); o5.stop(t + dd + 0.2); n6.start(t, R() * 0.5); n6.stop(t + dd + 0.4);   // 마지막 소스(n6)가 가장 늦게 끝난다
     } else if (name === 'open' || name === 'close') {   // 두 음 차임: 열기 A5→D6, 닫기 D6→A5
       var ns = name === 'open' ? [81, 86] : [86, 81], bus = amp(1), sd2 = amp(0.35);
       bus.connect(G.ui); bus.connect(sd2); sd2.connect(G.revIn);
@@ -686,7 +715,11 @@
     if (!uiReady()) return;
     var gap = name === 'hover' ? 70 : name === 'whoosh' ? 250 : 0, now = msNow();
     if (gap) { if (now - (gapAt[name] || -1e9) < gap) return; gapAt[name] = now; }
-    try { playUI(ctx, G, UR, String(name), o || {}, ctx.currentTime + 0.003); } catch (e) { /* 효과음은 없어도 된다 */ }
+    try {
+      var t0 = ctx.currentTime + 0.003;
+      if (name === 'nav') { playUI(ctx, G, UR, 'tap', {}, t0); playUI(ctx, G, UR, 'drop', {}, t0 + 0.023); }   // 메뉴: 딸깍 + 0.02초 뒤 휙
+      else playUI(ctx, G, UR, String(name), o || {}, t0);
+    } catch (e) { /* 효과음은 없어도 된다 */ }
   }
   function audible() { return on && playing && !!meter && ctx.state === 'running' && !D.hidden; }
   function level() {

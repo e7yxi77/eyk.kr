@@ -607,6 +607,9 @@
       });
     },
     start: function () { G.intro = 1; G.t0 = performance.now(); },
+    // 메뉴로 다른 페이지로 떠나는 동안은 그리기를 멈춘다(아래 막대가 들어가는 움직임이 끊기지 않게 — 11-30 사용자 "들어가는 게 끊겨")
+    pause: function () { if (G.raf) cancelAnimationFrame(G.raf); G.raf = 0; G.paused = true; },
+    resume: function () { if (!G.paused) return; G.paused = false; G.last = 0; if (G.ok && !G.raf) G.raf = requestAnimationFrame(frame); },
     setMode: function (m) { G.mode = m; if (m !== 'grid') { G.drag = null; G.hoverKey = ''; } },
     repaint: function () { if (G.gl && G.painted) { D.items.forEach(function (it) { it._cover = null; }); uploadAll(); } },
     filter: function (pred) {

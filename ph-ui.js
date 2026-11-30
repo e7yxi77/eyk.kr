@@ -94,14 +94,11 @@
     hl.style.width = r.width + 'px'; hl.style.transform = 'translateX(' + (r.left - u.left) + 'px)';
   }
   function currentNav() { return nav && ($('a[aria-current="page"]', nav) || $('a', nav)); }
+  /* 알약은 마우스를 올려도 따라가지 않고 누를 때만 옮긴다(참고 사이트와 같게 — 올려 둔 채 누르면 움직임이 안 보이므로) */
+  var leaving = false;
   if (nav) {
-    $$('a', nav).forEach(function (a) {
-      a.addEventListener('mouseenter', function () { moveHl(a); });
-      a.addEventListener('focus', function () { moveHl(a); });
-    });
-    nav.addEventListener('mouseleave', function () { moveHl(currentNav()); });
-    window.addEventListener('resize', function () { moveHl(currentNav()); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveHl(currentNav()); });
+    window.addEventListener('resize', function () { if (!leaving) moveHl(currentNav()); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!leaving) moveHl(currentNav()); });
   }
 
   /* ---------- 메뉴 옆이 늘어나기(11-30 사용자 — 이력: 격자 · 목록 · 분류 / 소개: 프로필 · 목표) ----------
@@ -109,14 +106,13 @@
      화면을 옮길 때마다 옆 칸이 들어갔다 다시 나온다(사용자 "아까 들어갔다 다시 나오는 게 더 좋았다"): 들어가는 쪽은 브라우저
      화면 전환(새 페이지는 옆 칸 0 에서 시작 → 막대가 메뉴 폭으로 줄어든다), 나오는 쪽은 전환이 끝난 뒤 여기서 편다. */
   var dock = $('.ph-dock'), ext = dock && $('.ph-ext', dock), extIn = ext && $('.ph-ext__in', ext), extReady = false, booted = false;
+  /* 화면 전환으로 왔는지는 머리(head)의 짧은 스크립트가 pagereveal 에서 먼저 받아 둔다(window.__rev) — 이 파일은 맨 아래라
+     첫 그림보다 늦게 돌 수 있어 그 신호를 놓친다. 전환 없이 처음 들어오면 html.rv-enter(막대가 아래에서 올라옴). */
   var vtResolve, vtP = new Promise(function (r) { vtResolve = r; });
+  function onRevealed(v) { if (v && v.finished) v.finished.then(vtResolve, vtResolve); else vtResolve(); }
   if ('PageRevealEvent' in window) {
-    window.addEventListener('pagereveal', function (e) {
-      var v = e.viewTransition;
-      if (!v) { vtResolve(); return; }
-      if (v.ready) v.ready.catch(function () {});                   // 브라우저가 전환을 건너뛰어도(탭이 가려짐 등) 콘솔에 오류를 남기지 않는다
-      v.finished.then(vtResolve, vtResolve);
-    }, { once: true });
+    if (window.__rev) onRevealed(window.__rev.v);
+    else window.addEventListener('pagereveal', function (e) { onRevealed(e.viewTransition); }, { once: true });
     setTimeout(vtResolve, 1500);
   } else vtResolve();
   /* 옆 칸 묶음: 'main'(이력: 격자 · 목록 · 분류 / 소개: 프로필 · 목표) · 'detail'(이력 상세: 닫기 — 11-30 사용자 "닫기도 묶어줘") */
@@ -144,7 +140,103 @@
   }
   if (dock) {
     html.classList.add('dock-ok');
-    dock.addEventListener('animationend', function () { dock.classList.remove('is-goo'); });
+    dock.addEventListener('animationend', function (e) { if (e.target === dock && e.animationName === 'phGoo') dock.classList.remove('is-goo'); });
+  }
+
+  /* ---------- 아래 메뉴 누르기(11-30 사용자 "phantom.land 메뉴 누를 때 애니메이션 그대로 · 소리도") ----------
+     누르면 딸깍 + 낮은 휙(ph-sound.js 'nav'), 흰 알약은 0.7초 cubic-bezier(.93,-.24,.4,1.17) — 살짝 뒤로 물러났다 튀어 나가
+     조금 지나쳤다 돌아온다. 그동안 화면은 어두워지고 옆 칸은 들어간다. 알약이 닿으면 그 페이지로 넘어간다. */
+  var navCur = [];
+  function leave(a) {
+    if (leaving) return;
+    leaving = true;
+    snd('nav');
+    toggleFilters(false);
+    if (hl) { hl.classList.add('is-jump'); moveHl(a); }
+    navCur = $$('a', nav).map(function (x) { return x.getAttribute('aria-current'); });
+    $$('a', nav).forEach(function (x) { x.setAttribute('aria-current', x === a ? 'page' : 'false'); });
+    if (window.PhGrid && window.PhGrid.pause) window.PhGrid.pause();   // 격자 그리기를 멈춰 막대 움직임에 여유를 준다(화면은 어차피 어두워진다)
+    if (ext && !reduce) { ext.style.transition = 'width .6s cubic-bezier(.5, 0, .2, 1)'; ext.style.width = '0px'; dock.classList.remove('is-ext'); extMode = ''; }
+    // 화면을 어둡게 하는 일(큰 덩어리의 스타일 계산)은 두 틀 뒤 — 막대가 움직이기 시작하는 순간 끊기지 않게
+    requestAnimationFrame(function () { requestAnimationFrame(function () { body.classList.add('is-leaving'); }); });
+    setTimeout(function () { location.href = a.href; }, reduce ? 0 : 720);
+  }
+  if (nav) $$('a', nav).forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      if (a.hasAttribute('data-contact')) { snd('tap'); return; }                 // 문의: 딸깍만(창은 openContact 가 연다)
+      e.preventDefault();
+      if (a.getAttribute('aria-current') === 'page') {                           // 지금 페이지: 넘어가지 않고 맨 위로(상세는 닫기)
+        snd('tap');
+        if (body.classList.contains('is-detail')) closeFromUser(); else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        return;
+      }
+      leave(a);
+    });
+  });
+  // 뒤로 가기로 이 페이지가 그대로 돌아오면(bfcache) 떠나던 모습을 되돌린다
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted || !leaving) return;
+    leaving = false; body.classList.remove('is-leaving');
+    if (window.PhGrid && window.PhGrid.resume) window.PhGrid.resume();
+    $$('a', nav).forEach(function (x, k) { if (navCur[k] == null) x.removeAttribute('aria-current'); else x.setAttribute('aria-current', navCur[k]); });
+    if (hl) { hl.classList.remove('is-jump'); hl.style.transition = 'none'; moveHl(currentNav()); void hl.offsetWidth; hl.style.transition = ''; }
+    if (ext) ext.style.transition = '';
+    syncExt(true);
+  });
+
+  /* ---------- 글자가 밑에서 올라오기(11-30 사용자 "페이지 처음 열면 글자가 부드럽게 밑에서" · 참고 사이트처럼) ----------
+     [data-rise] 글을 단어 · 글자로 나누고(글자마다 아래만 가린 칸) 왼쪽 글자부터 차례로 올린다. 화면 읽기에는 원래 글(.sr)만 읽힌다.
+     첫 화면 제목은 글꼴이 들어온 뒤 바로, 나머지는 화면에 들어올 때. 움직임을 줄이는 설정이면 나누지 않는다. */
+  function splitRise(el) {
+    if (!el || el.hasAttribute('data-split')) return;
+    var n = 0;
+    function words(txt) {
+      var frag = document.createDocumentFragment(), sr = document.createElement('span'), vis = document.createElement('span');
+      sr.className = 'sr'; sr.textContent = txt; vis.setAttribute('aria-hidden', 'true');
+      txt.split(/(\s+)/).forEach(function (w) {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { vis.appendChild(document.createTextNode(' ')); return; }
+        var ws = document.createElement('span'); ws.className = 'rw';
+        Array.from(w).forEach(function (ch) {
+          var m = document.createElement('span'), i = document.createElement('span');
+          m.className = 'rc'; i.className = 'rc__i'; i.textContent = ch; i.style.setProperty('--i', n++);
+          m.appendChild(i); ws.appendChild(m);
+        });
+        vis.appendChild(ws);
+      });
+      frag.appendChild(sr); frag.appendChild(vis);
+      return frag;
+    }
+    (function walk(node) {
+      var hi = -1;
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) { if (c.nodeValue.trim()) node.replaceChild(words(c.nodeValue), c); return; }
+        if (c.nodeType !== 1 || c.tagName === 'BR' || c.classList.contains('ph-lab') || c.classList.contains('sr')) return;
+        if (c.classList.contains('i18n-ko') || c.classList.contains('i18n-en')) { var base = n; walk(c); hi = Math.max(hi, n); n = base; return; }   // 두 언어는 같은 번호에서 시작
+        walk(c);
+      });
+      if (hi >= 0) n = Math.max(n, hi);
+    })(el);
+    el.setAttribute('data-split', '1');
+  }
+  function rise(el, again) {
+    if (!el) return;
+    if (reduce) { el.setAttribute('data-split', '0'); el.classList.add('is-risen'); return; }
+    splitRise(el);
+    if (again) { el.classList.remove('is-risen'); void el.offsetWidth; }
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-risen'); }); });
+  }
+  var riseIO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) { riseIO.unobserve(en.target); rise(en.target); } });
+  }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' }) : null;
+  var fontsGate = new Promise(function (r) { if (document.fonts && document.fonts.ready) document.fonts.ready.then(r, r); setTimeout(r, 600); });
+  function riseAll(root) {
+    $$('[data-rise]', root).forEach(function (el) {
+      if (reduce) { el.setAttribute('data-split', '0'); el.classList.add('is-risen'); return; }
+      splitRise(el);                                                  // 먼저 나눠 둔다(나누기 전 모양이 잠깐 보이지 않게)
+      if (el.hasAttribute('data-rise-now') || !riseIO) fontsGate.then(function () { rise(el); }); else riseIO.observe(el);
+    });
   }
 
   /* ---------- 복사 버튼 ---------- */
@@ -521,7 +613,7 @@
     }
     function show(name) {
       if (name === current()) { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
-      var swap = function () { apply(name); window.scrollTo(0, 0); };
+      var swap = function () { apply(name); window.scrollTo(0, 0); rise($('[data-pane="' + name + '"] .ph-h1'), true); };   // 새 판 제목도 밑에서 올라온다
       if (document.startViewTransition && !reduce) { var vt = document.startViewTransition(swap); if (vt && vt.ready) vt.ready.catch(function () {}); } else swap();
       snd('swipe');
       try { history.replaceState(history.state, '', location.pathname + location.search + (name === 'profile' ? '' : '#' + name)); } catch (e) { /* 무시 */ }
@@ -591,4 +683,5 @@
     strip(); panes();
     if (window.PhGrid) window.PhGrid.prepare().then(function () { refreshCovers(); heavyDone(); }); else heavyDone();
   }
+  riseAll(document);                                                // 글자 올라오기(첫 제목은 바로, 나머지는 화면에 들어올 때)
 })();
