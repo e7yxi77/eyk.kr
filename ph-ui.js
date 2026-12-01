@@ -666,11 +666,149 @@
   /* ---------- 첫 진입 인트로(12-01 사용자 "phantom 처음 들어가면 나오는 로딩 · 3D 애니메이션 — 문구가 쫙 펼쳐지면서 — 비슷하게") ----------
      머리(head)의 짧은 스크립트가 '이 창에서 처음 · 사이트 밖에서 들어옴 · 상세 · 문의 주소가 아님'이면 html.intro 를 붙인다.
      ① 글 둘이 펼쳐지며 나타나고 아래 막대는 '실제' 로딩만큼 찬다(로고 그림 · 글꼴 = PhGrid.prepare 진행 + 격자 준비 끝 — 지어낸 진행 없음)
-     ② 다 받으면(글이 읽히도록 최소 1.1초) 로고 마크 애니메이션(2판 · 흑백 + 로고 파랑): 고운 입자가 3D 로 돌며 모여 마크 → 빛줄기 한 번 → 커지며 사라짐, 약 2.75초.
+     ② 다 받으면(글이 읽히도록 최소 1.1초) 글이 먼저 비켜나고, 그 뒤 가운데에 애니메이션(3판: chrome 액체 금속 공 · orbit 점 구 → 고리 → 빛줄 · ey 입자 → EY 마크).
         그 앞에서 글은 흐려졌다가 0.35초 뒤 밀려난다 ③ 끝나면 0.6초에 걷히고, 격자 등장 · 아래 막대 · 글자 올라오기가 그때 시작한다.
      Esc 로 건너뛴다 · 움직임 줄이기 설정이면 글 + 막대만 · 아주 느린 망은 7초에서 그냥 넘어간다. */
   var introProg = function () {}, introGrid = function () {};
+  /* 12-01 3판(사용자 "더 고급스럽게 · EY 말고 다른 것도"): 세 가지 — chrome(기본) · orbit · ey. 주소 ?intro=chrome|orbit|ey 로 골라 볼 수 있다(그때는 늘 뜸). */
+  function introVariant() { var m = /[?&]intro=(chrome|orbit|ey)\b/.exec(location.search); return m ? m[1] : 'chrome'; }
   function introFx(cv, onSplit, onEnd) {
+    var v = introVariant(), stop;
+    if (v === 'chrome') { stop = fxChrome(cv, onEnd); if (stop) return stop; v = 'orbit'; }   // WebGL 이 안 되면 orbit
+    if (v === 'orbit') return fxOrbit(cv, onEnd);
+    return fxEY(cv, onSplit, onEnd);
+  }
+  function eo4(t) { return t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4); }
+  function eio3(t) { return t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function backOut(t) { var k = 1.4; t = Math.max(0, Math.min(1, t)) - 1; return t * t * ((k + 1) * t + k) + 1; }
+  function backIn(t) { var k = 1.6; t = Math.max(0, Math.min(1, t)); return t * t * ((k + 1) * t - k); }
+
+  /* ① chrome: 거울처럼 닦인 액체 금속 공(WebGL 레이마칭) — 스튜디오 조명(위 소프트박스 · 오른쪽 스트립 · 왼쪽 파란 테두리 빛).
+        솟아오르고(0 ~ 1초) · 천천히 돌며 일렁이고(~ 2.25초) · 숨을 한 번 들이쉬듯 커졌다가 점으로 사라진다(~ 2.8초). */
+  function fxChrome(cv, onEnd) {
+    var W = window.innerWidth, H = window.innerHeight, S = Math.round(W < 760 ? Math.min(W * 0.8, 400) : Math.min(W * 0.4, H * 0.72, 600));
+    var dpr = Math.min(1.5, window.devicePixelRatio || 1), el = document.createElement('canvas'), gl = null;
+    el.className = 'ph-boot__gl'; el.width = Math.round(S * dpr); el.height = Math.round(S * dpr); el.style.width = el.style.height = S + 'px';
+    try { gl = el.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' }) || el.getContext('experimental-webgl'); } catch (e) { gl = null; }
+    if (!gl) return null;
+    var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    var FS = [
+      'precision highp float;',
+      'uniform vec2 uR;uniform float uT,uS,uA,uW;',
+      'mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}',
+      'float map(vec3 p){',
+      '  p.xz*=rot(uT*.55);p.xy*=rot(uT*.31);',
+      '  float r=.62*uS,d=length(p)-r;',
+      '  float w=uW*uS*sin(3.1*p.x+uT*1.6)*sin(2.7*p.y+uT*1.25)*sin(3.3*p.z+uT*1.05);',
+      '  w+=uW*.4*uS*sin(6.2*p.y+uT*2.2)*sin(5.1*p.x-uT*1.8);',
+      '  return d+w;',
+      '}',
+      'vec3 nrm(vec3 p){vec2 e=vec2(.0015,0.);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}',
+      'vec3 env(vec3 d){',                                                                     // 크롬 공 스튜디오: 어두운 바닥 · 밝은 수평선 · 밝은 하늘 · 세로 스트립 둘
+      '  float y=d.y;',
+      '  vec3 c=mix(vec3(.012),vec3(.2),smoothstep(-.7,.02,y));',
+      '  c+=vec3(.9)*smoothstep(.035,0.,abs(y-.03))*.75;',
+      '  c=mix(c,vec3(.93),smoothstep(.38,.92,y));',
+      '  c+=vec3(1.)*smoothstep(.06,0.,abs(d.x-.58))*smoothstep(-.25,.7,y)*.9;',
+      '  c+=vec3(.85)*smoothstep(.045,0.,abs(d.x+.52))*smoothstep(-.25,.7,y)*.55;',
+      '  c*=1.-.35*smoothstep(.2,1.,d.z);',
+      '  return c;',
+      '}',
+      'void main(){',
+      '  vec2 uv=(gl_FragCoord.xy-.5*uR)/min(uR.x,uR.y);',
+      '  vec3 ro=vec3(0.,0.,4.),rd=normalize(vec3(uv,-1.6));',
+      '  float t=0.,md=1e3,tm=0.;bool hit=false;',
+      '  for(int i=0;i<80;i++){vec3 p=ro+rd*t;float d=map(p);if(d<md){md=d;tm=t;}if(d<.0015){hit=true;break;}t+=d*.85;if(t>7.)break;}',
+      '  float px=2.5/min(uR.x,uR.y);',
+      '  float a=hit?1.:1.-smoothstep(0.,px*1.6,md);',
+      '  if(a<=0.001){gl_FragColor=vec4(0.);return;}',
+      '  vec3 p=ro+rd*(hit?t:tm),n=nrm(p),r=reflect(rd,n);',
+      '  float fr=pow(1.-max(dot(n,-rd),0.),3.);',
+      '  vec3 col=env(r)*(.8+.2*fr);',
+      '  col+=vec3(1.)*pow(max(dot(r,normalize(vec3(.45,.75,.5))),0.),90.)*1.4;',
+      '  col+=vec3(.1,.35,1.)*pow(fr,2.2)*.55;',                                                  // 파랑은 가장자리 가는 테두리에만
+      '  col=col/(1.+col*.3);',
+      '  gl_FragColor=vec4(col*a*uA,a*uA);',
+      '}'
+    ].join('\n');
+    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+    var pr;
+    try {
+      pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('link');
+    } catch (e) { try { console.warn('[intro] chrome', e); } catch (x) { /* 무시 */ } return null; }
+    gl.useProgram(pr);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+    var la = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
+    var uR = gl.getUniformLocation(pr, 'uR'), uT = gl.getUniformLocation(pr, 'uT'), uS = gl.getUniformLocation(pr, 'uS'), uA = gl.getUniformLocation(pr, 'uA'), uW = gl.getUniformLocation(pr, 'uW');
+    gl.viewport(0, 0, el.width, el.height); gl.uniform2f(uR, el.width, el.height);
+    cv.parentNode.insertBefore(el, cv.nextSibling);
+    var t0 = 0, raf = 0, dead = false, TE = 2.8;
+    function frame(now) {
+      if (dead) return;
+      if (!t0) t0 = now;
+      var t = (now - t0) / 1000;
+      var s = t < 1 ? backOut(t / 1) : t < 2.25 ? 1 : 1 - backIn((t - 2.25) / 0.55);
+      var w = 0.05 + 0.07 * Math.sin(Math.PI * Math.max(0, Math.min(1, (t - 0.5) / 1.7)));
+      var a = Math.min(1, t / 0.25) * (t > 2.6 ? Math.max(0, 1 - (t - 2.6) / 0.2) : 1);
+      gl.uniform1f(uT, t + 0.6); gl.uniform1f(uS, Math.max(0, s)); gl.uniform1f(uW, w); gl.uniform1f(uA, a);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 6);
+      if (t >= TE) { dead = true; onEnd(); return; }
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+    return function () { dead = true; cancelAnimationFrame(raf); };
+  }
+
+  /* ② orbit: 점 1,600개로 된 구(피보나치 배치)가 돌며(앞은 밝고 크게 · 뒤는 흐리게) 고리로 바뀌고,
+        고리가 옆으로 누우며 한 줄의 빛이 된 뒤 그 줄이 좌우로 번지며 사라진다(약 2.9초). */
+  function fxOrbit(cv, onEnd) {
+    var c = cv.getContext && cv.getContext('2d');
+    if (!c) { setTimeout(onEnd, 600); return function () {}; }
+    var dpr = Math.min(2, window.devicePixelRatio || 1), W = window.innerWidth, H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    var Rr = W < 760 ? W * 0.3 : Math.min(W * 0.14, H * 0.25), N = W < 760 ? 1000 : 1600, P = [], GA = Math.PI * (3 - Math.sqrt(5)), i;
+    function Rn(k) { var x = Math.sin(k * 91.3 + 17.1) * 43758.5453; return x - Math.floor(x); }
+    for (i = 0; i < N; i++) {
+      var y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), th = GA * i, v = (i * 0.618034 % 1) * Math.PI * 2, R0 = 1.05, r0 = 0.3;
+      P.push({ sx: Math.cos(th) * r, sy: y, sz: Math.sin(th) * r,
+               tx: (R0 + r0 * Math.cos(v)) * Math.cos(th), ty: r0 * Math.sin(v), tz: (R0 + r0 * Math.cos(v)) * Math.sin(th),
+               b: Rn(i) < 0.07 });
+    }
+    var t0 = 0, raf = 0, dead = false, TE = 2.9, F = 3.2;
+    function frame(now) {
+      if (dead) return;
+      if (!t0) t0 = now;
+      var t = (now - t0) / 1000;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); c.translate(W / 2, H / 2);
+      var e = eo4(t / 0.9), m = eio3((t - 0.85) / 0.85), fl = eio3((t - 1.8) / 0.5), xs = eio3((t - 2.3) / 0.6);
+      var spin = t * 0.85, tilt = 0.5 * (1 - fl), cs = Math.cos(spin), sn = Math.sin(spin), ct = Math.cos(tilt), st = Math.sin(tilt);
+      var ga = Math.min(1, t / 0.2) * (1 - xs);
+      c.globalCompositeOperation = 'lighter';
+      for (i = 0; i < P.length; i++) {
+        var p = P[i], x = p.sx + (p.tx - p.sx) * m, y = p.sy + (p.ty - p.sy) * m, z = p.sz + (p.tz - p.sz) * m;
+        var X = x * cs + z * sn, Z = -x * sn + z * cs, Y = y * ct - Z * st; Z = y * st + Z * ct;
+        Y *= 1 - 0.985 * fl; X *= 1 + 2.4 * xs;
+        var k = F / (F - Z * 0.9), dep = (Z + 1.4) / 2.8, sz = (0.7 + 1.5 * dep) * k * (W < 760 ? 1 : 1.15);
+        var al = ga * (0.18 + 0.82 * dep) * (0.55 + 0.45 * e);
+        c.fillStyle = p.b ? 'rgba(80,140,255,' + al.toFixed(3) + ')' : 'rgba(255,255,255,' + (al * 0.9).toFixed(3) + ')';
+        c.fillRect(X * Rr * e * k - sz / 2, Y * Rr * e * k - sz / 2, sz, sz);
+      }
+      if (fl > 0) {                                                    // 누운 고리 → 한 줄의 빛
+        var lw = Rr * (2.6 + 4.5 * xs), g = c.createLinearGradient(-lw, 0, lw, 0), la = fl * (1 - xs) * 0.55;
+        g.addColorStop(0, 'rgba(26,90,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,' + la.toFixed(3) + ')'); g.addColorStop(1, 'rgba(26,90,255,0)');
+        c.fillStyle = g; c.fillRect(-lw, -1, lw * 2, 2);
+      }
+      c.globalCompositeOperation = 'source-over';
+      if (t >= TE) { dead = true; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); onEnd(); return; }
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+    return function () { dead = true; cancelAnimationFrame(raf); };
+  }
+
+  function fxEY(cv, onSplit, onEnd) {
     /* 12-01 2판(사용자 "좀 더 고급스럽게 · 무지개 빼고"): 흑백 + 로고 파랑만.
        ① 고운 입자 수천 개가 깊이(3D)에서 천천히 돌며 모여 EY 마크가 된다(0 ~ 1.25초)
        ② 마크가 또렷해지고 가는 빛줄기가 비스듬히 한 번 지나간다(1.25 ~ 1.95초)

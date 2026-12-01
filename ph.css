@@ -472,6 +472,7 @@ body.is-contact .ph-cstep { animation: phCIn .35s ease-out 1.5s both; }
 html.intro .ph-boot, .ph-boot.is-fading { display: block; position: fixed; inset: 0; z-index: 65; background: radial-gradient(ellipse 70% 60% at 50% 50%, #0d0e11 0%, #000 72%); overflow: hidden; }   /* 아주 옅은 비네트 */
 .ph-boot.is-fading { opacity: 0; transition: opacity .6s ease; pointer-events: none; }
 .ph-boot__fx { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ph-boot__gl { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }   /* chrome: 가운데 정사각 WebGL */
 .ph-boot__txt { position: absolute; left: 50%; top: 50%; width: 100%; transform: translate(-50%, -50%); display: flex; justify-content: center; align-items: center; gap: 1rem; color: #fff; font: 500 clamp(16px, 1.5vw, 28px)/1.1 var(--sans); letter-spacing: -.035em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
 .ph-boot__txt p { margin: 0; opacity: 0; transition: transform .5s cubic-bezier(1, .01, .22, 1), opacity .35s ease, color .5s ease; will-change: transform; }
 .ph-boot__b { font-weight: 400; }
