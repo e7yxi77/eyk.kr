@@ -139,8 +139,8 @@ window.EYK_DATA = (function () {
       id: 'videocliper', date: '2026.08', year: 2026,
       title: { ko: 'VideoCliper', en: 'VideoCliper' }, sub: { ko: '네이버 프리미엄 영상 저장', en: 'Naver Premium' },
       href: 'https://github.com/e7yxi77/NaverPremiumContentsVideoCliper_ChromeExtension',
-      logo: 'icons/videocliper.png', org: { text: 'GitHub', mark: 'logos/org-github.svg' }, cat: C.tool, tags: ['extension', 'video'],
-      accent: '#03c75a', cover: { kind: 'brand', logo: 'icons/videocliper.png', caption: 'VideoCliper', bg: ['#012614', '#03c75a'] },
+      logo: 'logos/org-naver.svg', org: { text: 'GitHub', mark: 'logos/org-github.svg' }, cat: C.tool, tags: ['extension', 'video'],
+      accent: '#03c75a', cover: { kind: 'brand', logo: 'logos/cover-naver.svg', caption: 'VideoCliper', bg: ['#012614', '#03c75a'] },
       desc: { ko: '네이버 프리미엄콘텐츠 구독 영상을 원하는 화질의 MP4 파일로 저장하는 크롬 확장 프로그램입니다. 여러 구간을 병렬로 받아 다운로드 속도를 높였습니다. 본인이 구독 중인 콘텐츠의 개인 소장용입니다.',
               en: 'A Chrome extension that saves subscribed Naver Premium Contents videos as MP4 at a chosen quality, using parallel range requests for faster downloads. For personal archiving of content you subscribe to.' }
     },
