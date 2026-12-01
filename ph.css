@@ -404,7 +404,7 @@ html[lang="ko"] .ph-foot__lead { font-family: var(--ko); }
 .ph-foot__info a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ph-foot__word { margin: 120px 0 0; font: 800 calc((100vw - 2 * var(--pad)) / 3.66)/.8 var(--sans); letter-spacing: -.065em; white-space: nowrap; color: #fff; }   /* 글자 폭 = 화면 폭(여백 뺀) */
 .ph-foot__word .y { color: #2f62ff; }                                   /* 로고의 파란 Y */
-.ph-foot__bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 40px; color: var(--ink-3); text-transform: none; }
+.ph-foot__bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 0; color: var(--ink-3); text-transform: none; }   /* 12-02: 바닥은 이 한 줄만 */
 .ph-foot__bottom p { margin: 0; line-height: 1.7; }
 .ph-foot__bottom .ph-credit { text-align: right; }
 .ph-foot__bottom a { color: var(--ink-2); }
