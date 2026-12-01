@@ -129,8 +129,8 @@ window.EYK_DATA = (function () {
     {
       id: 'krswing-summarizer', date: '2026.08', year: 2026,
       title: { ko: 'KRSWING Summarizer', en: 'KRSWING Summarizer' }, href: 'https://chromewebstore.google.com/detail/krswing-summarizer/pjfifdklibolhdfmcnpmfjmikimbobok',
-      logo: 'icons/krswing-summarizer.png', org: { text: 'Chrome Web Store', mark: 'logos/org-chromewebstore.svg' }, cat: C.prod, tags: ['ai', 'extension'],
-      accent: '#ff5a4e', cover: { kind: 'brand', logo: 'icons/krswing-summarizer.png', caption: 'KRSWING Summarizer', bg: ['#260806', '#ff5a4e'] },
+      logo: 'icons/krswing-k.png', org: { text: 'Chrome Web Store', mark: 'logos/org-chromewebstore.svg' }, cat: C.prod, tags: ['ai', 'extension'],
+      accent: '#ff5a4e', cover: { kind: 'brand', logo: 'icons/krswing-k.png', caption: 'KRSWING Summarizer', bg: ['#260806', '#ff5a4e'] },
       desc: { ko: '유튜브 영상과 웹 글을 본인의 Gemini, OpenAI, ChatGPT 계정으로 요약하고 이어서 질문할 수 있는 크롬 확장 프로그램입니다. 크롬 웹 스토어에서 이용할 수 있습니다.',
               en: 'A Chrome extension that summarizes YouTube videos and articles with your own Gemini, OpenAI, or ChatGPT account and lets you ask follow-up questions. Available on the Chrome Web Store.' },
       links: [{ text: 'GitHub', href: 'https://github.com/e7yxi77/KrSwingSummarizer_ChromeExtension' }]

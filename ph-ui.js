@@ -666,87 +666,62 @@
   /* ---------- 첫 진입 인트로(12-01 사용자 "phantom 처음 들어가면 나오는 로딩 · 3D 애니메이션 — 문구가 쫙 펼쳐지면서 — 비슷하게") ----------
      머리(head)의 짧은 스크립트가 '이 창에서 처음 · 사이트 밖에서 들어옴 · 상세 · 문의 주소가 아님'이면 html.intro 를 붙인다.
      ① 글 둘이 펼쳐지며 나타나고 아래 막대는 '실제' 로딩만큼 찬다(로고 그림 · 글꼴 = PhGrid.prepare 진행 + 격자 준비 끝 — 지어낸 진행 없음)
-     ② 다 받으면(글이 읽히도록 최소 1.1초) 로고 마크 애니메이션: 픽셀 모자이크(굵게 → 곱게) → 무지갯빛 → 3D 로 돌며 흩어지는 입자, 약 2.3초.
+     ② 다 받으면(글이 읽히도록 최소 1.1초) 로고 마크 애니메이션(2판 · 흑백 + 로고 파랑): 고운 입자가 3D 로 돌며 모여 마크 → 빛줄기 한 번 → 커지며 사라짐, 약 2.75초.
         그 앞에서 글은 흐려졌다가 0.35초 뒤 밀려난다 ③ 끝나면 0.6초에 걷히고, 격자 등장 · 아래 막대 · 글자 올라오기가 그때 시작한다.
      Esc 로 건너뛴다 · 움직임 줄이기 설정이면 글 + 막대만 · 아주 느린 망은 7초에서 그냥 넘어간다. */
   var introProg = function () {}, introGrid = function () {};
   function introFx(cv, onSplit, onEnd) {
+    /* 12-01 2판(사용자 "좀 더 고급스럽게 · 무지개 빼고"): 흑백 + 로고 파랑만.
+       ① 고운 입자 수천 개가 깊이(3D)에서 천천히 돌며 모여 EY 마크가 된다(0 ~ 1.25초)
+       ② 마크가 또렷해지고 가는 빛줄기가 비스듬히 한 번 지나간다(1.25 ~ 1.95초)
+       ③ 마크가 아주 조금 커지며 사라진다(2.05 ~ 2.75초) */
     var c = cv.getContext && cv.getContext('2d'), img = new Image(), raf = 0, dead = false, t0 = 0;
     function bail() { if (dead) return; dead = true; onSplit(); setTimeout(onEnd, 900); }
     if (!c) { bail(); return function () {}; }
     var dpr = Math.min(2, window.devicePixelRatio || 1), W = window.innerWidth, H = window.innerHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    var mw = Math.round(Math.min(W < 760 ? W * 0.66 : W * 0.4, 600)), mh = 0, cx = W / 2, cy = H / 2, data = null, mask = null, holo = null, stages = [], pts = [];
-    var SZ = [46, 30, 20, 13, 8, 5, 3], TM = 0.8, TC = 0.95, TH = 1.5, TE = 2.35;     // 모자이크 → 선명 → 무지갯빛 → 입자(초)
-    function R(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }   // 칸마다 늘 같은 흔들림
+    var mw = Math.round(Math.min(W < 760 ? W * 0.6 : W * 0.3, 480)), mh = 0, cx = W / 2, cy = H / 2, mask = null, glint = null, pts = [];
+    var TA = 1.25, TS0 = 1.3, TS1 = 1.95, TX0 = 2.05, TE = 2.75;
+    function R(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+    function eo(t) { return t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4); }                 // 빠르게 다가와 천천히 멈춘다
+    function eio(t) { return t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
     function prep() {
       mh = Math.round(mw * img.naturalHeight / img.naturalWidth);
       mask = document.createElement('canvas'); mask.width = mw; mask.height = mh;
       var m = mask.getContext('2d'); m.drawImage(img, 0, 0, mw, mh);
-      data = m.getImageData(0, 0, mw, mh).data;
-      holo = document.createElement('canvas'); holo.width = mw; holo.height = mh;
-      SZ.forEach(function (s, si) {                                    // 칸 크기마다 칸 색을 미리 구해 둔다
-        var list = [];
-        for (var y = 0; y < mh; y += s) for (var x = 0; x < mw; x += s) {
-          var r = 0, g = 0, b = 0, a = 0, n = 0;
-          for (var yy = y; yy < Math.min(mh, y + s); yy += Math.max(1, s >> 2)) for (var xx = x; xx < Math.min(mw, x + s); xx += Math.max(1, s >> 2)) {
-            var k = (yy * mw + xx) * 4, al = data[k + 3] / 255; r += data[k] * al; g += data[k + 1] * al; b += data[k + 2] * al; a += al; n++;
-          }
-          a /= n;
-          var j = 0.62 + 0.55 * R(si * 9973 + x * 31 + y * 17);
-          if (a > 0.18) list.push([x, y, s, Math.min(255, r / (a * n) * j) | 0, Math.min(255, g / (a * n) * j) | 0, Math.min(255, b / (a * n) * j) | 0, Math.min(1, a * 1.25)]);
-          else if (R(si * 7 + x + y * 3) < 0.07) list.push([x, y, s, 26, 90, 255, 0.07]);   // 빈 칸도 드문드문 희미하게(격자 느낌)
-        }
-        stages.push(list);
-      });
-      var N = W < 760 ? 900 : 1700, tries = 0;                         // 입자: 마크 안쪽 점을 뽑아 둔다
-      while (pts.length < N && tries < N * 30) {
+      var data = m.getImageData(0, 0, mw, mh).data;
+      glint = document.createElement('canvas'); glint.width = mw; glint.height = mh;
+      var N = W < 760 ? 1500 : 2800, tries = 0;
+      while (pts.length < N && tries < N * 40) {
         tries++;
         var px = Math.floor(R(tries * 1.3) * mw), py = Math.floor(R(tries * 2.7 + 5) * mh), q = (py * mw + px) * 4;
-        if (data[q + 3] < 140) continue;
-        var dx = px - mw / 2, dy = py - mh / 2, d = Math.max(1, Math.hypot(dx, dy)), sp = 0.35 + 0.9 * R(tries * 5.1);
-        pts.push({ x: dx, y: dy, vx: dx / d * sp + (R(tries * 3.3) - 0.5) * 0.6, vy: dy / d * sp + (R(tries * 4.4) - 0.5) * 0.6, vz: (R(tries * 6.6) - 0.2) * 1.6,
-                   r: data[q], g: data[q + 1], b: data[q + 2], s: 1.2 + 1.6 * R(tries * 7.7) });
+        if (data[q + 3] < 150) continue;
+        var a = R(tries * 3.3) * Math.PI * 2, el = (R(tries * 4.4) - 0.5) * Math.PI * 0.9, rad = mw * (0.55 + 0.75 * R(tries * 5.5));
+        pts.push({ x: px - mw / 2, y: py - mh / 2,                                       // 도착점(마크 위)
+                   sx: Math.cos(a) * Math.cos(el) * rad, sy: Math.sin(el) * rad * 0.7, sz: Math.sin(a) * Math.cos(el) * rad - 260,   // 출발점(둘레 공간 · 조금 뒤)
+                   d: R(tries * 6.6) * 0.42, r: data[q], g: data[q + 1], b: data[q + 2], s: 0.8 + 0.9 * R(tries * 7.7) });
       }
     }
-    function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3); }
-    function lattice(alpha, s) {                                       // 마크 둘레의 희미한 격자
-      c.strokeStyle = 'rgba(255,255,255,' + alpha.toFixed(3) + ')'; c.lineWidth = 1; c.beginPath();
-      var x0 = -mw * 0.75, x1 = mw * 0.75, y0 = -mh * 0.95, y1 = mh * 0.95;
-      for (var x = x0; x <= x1; x += s * 2) { c.moveTo(x, y0); c.lineTo(x, y1); }
-      for (var y = y0; y <= y1; y += s * 2) { c.moveTo(x0, y); c.lineTo(x1, y); }
-      c.stroke();
-    }
-    function mosaic(t) {
-      var si = Math.min(SZ.length - 1, Math.floor(t / (TM / SZ.length))), list = stages[si], s = SZ[si];
-      lattice(0.05 * (1 - t / TM), s);
-      for (var i = 0; i < list.length; i++) {
-        var q = list[i];
-        c.fillStyle = 'rgba(' + q[3] + ',' + q[4] + ',' + q[5] + ',' + q[6].toFixed(3) + ')';
-        c.fillRect(q[0] - mw / 2 + 0.5, q[1] - mh / 2 + 0.5, Math.max(1, q[2] - (s > 4 ? 1 : 0)), Math.max(1, q[2] - (s > 4 ? 1 : 0)));
-      }
-    }
-    function iris(t, a) {                                              // 무지갯빛: 돌아가는 색띠를 마크 모양으로 오린다
-      var h = holo.getContext('2d'), hue = 190 + t * 220, ang = t * 2.4;
-      h.globalCompositeOperation = 'source-over'; h.clearRect(0, 0, mw, mh);
-      var gx = Math.cos(ang) * mw * 0.6, gy = Math.sin(ang) * mh * 0.6, gr = h.createLinearGradient(mw / 2 - gx, mh / 2 - gy, mw / 2 + gx, mh / 2 + gy);
-      [0, 0.25, 0.5, 0.75, 1].forEach(function (o, i) { gr.addColorStop(o, 'hsl(' + ((hue + i * 70) % 360) + ',100%,' + (i % 2 ? 62 : 55) + '%)'); });
-      h.fillStyle = gr; h.fillRect(0, 0, mw, mh);
-      var rg = h.createRadialGradient(mw * (0.3 + 0.4 * Math.sin(t * 3)), mh * 0.4, 0, mw * 0.5, mh * 0.5, mw * 0.6);
-      rg.addColorStop(0, 'rgba(255,60,200,.75)'); rg.addColorStop(1, 'rgba(255,60,200,0)');
-      h.fillStyle = rg; h.fillRect(0, 0, mw, mh);
-      h.globalCompositeOperation = 'destination-in'; h.drawImage(mask, 0, 0);
-      c.save(); c.globalAlpha = a; c.shadowColor = 'hsla(' + (hue % 360) + ',100%,60%,.7)'; c.shadowBlur = 40;
-      c.drawImage(holo, -mw / 2, -mh / 2); c.restore();
-    }
-    function burst(u) {                                                // 입자: Y 축으로 돌며 앞뒤로 흩어진다(원근)
-      var phi = 0.35 + u * 1.5, cs = Math.cos(phi), sn = Math.sin(phi), k = Math.pow(u, 1.6) * mw * 0.95, f = 900, al = Math.max(0, 1 - Math.pow(u, 1.3));
+    function assemble(t) {                                             // 입자가 Y 축으로 천천히 돌며(28° → 0°) 제자리로
+      var phi = 0.5 * (1 - eio(Math.min(1, t / TA))), cs = Math.cos(phi), sn = Math.sin(phi), f = 1100;
+      var fade = t < 0.95 ? 1 : Math.max(0, 1 - (t - 0.95) / 0.45);  // 마크가 또렷해지는 동안 입자는 걷힌다
       for (var i = 0; i < pts.length; i++) {
-        var p = pts[i], x = p.x + p.vx * k, y = p.y + p.vy * k, z = p.vz * k;
-        var X = x * cs + z * sn, Z = -x * sn + z * cs, s = f / Math.max(80, f - Z), sz = p.s * s;
-        c.fillStyle = 'rgba(' + p.r + ',' + p.g + ',' + p.b + ',' + (al * Math.min(1, s * 0.9)).toFixed(3) + ')';
+        var p = pts[i], u = eo((t - p.d) / 0.85);
+        if (u <= 0) continue;
+        var x = p.sx + (p.x - p.sx) * u, y = p.sy + (p.y - p.sy) * u, z = p.sz * (1 - u);
+        var X = x * cs + z * sn, Z = -x * sn + z * cs, s = f / Math.max(120, f - Z), sz = p.s * s;
+        c.fillStyle = 'rgba(' + p.r + ',' + p.g + ',' + p.b + ',' + (Math.min(1, u * 1.6) * 0.92 * fade).toFixed(3) + ')';
         c.fillRect(X * s - sz / 2, y * s - sz / 2, sz, sz);
       }
+    }
+    function sweep(k) {                                                // 가는 빛줄기(마크 모양 안에서만 · 더하기 합성)
+      var g = glint.getContext('2d'), x = -mw * 0.35 + (mw * 1.7) * k;
+      g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, mw, mh);
+      var gr = g.createLinearGradient(x - mw * 0.16, 0, x + mw * 0.16, mh * 0.35);
+      gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = gr; g.fillRect(0, 0, mw, mh);
+      g.globalCompositeOperation = 'destination-in'; g.drawImage(mask, 0, 0);
+      c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = Math.sin(Math.PI * k) * 0.9; c.drawImage(glint, -mw / 2, -mh / 2); c.restore();
     }
     function frame(now) {
       if (dead) return;
@@ -754,20 +729,15 @@
       var t = (now - t0) / 1000;
       c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
       c.translate(cx, cy);
-      if (t < TH) {                                                    // 앞쪽 단계: 화면 가운데에서 Y 축으로 살짝 돈다(가짜 3D: 가로 폭 × cos)
-        var th = t < TM ? -0.6 * (1 - ease(t / TM)) : 0.3 * ease((t - TC) / (TH - TC)), sc = Math.max(0.18, Math.cos(th));
-        c.save(); c.scale(sc, 1); c.globalAlpha = Math.min(1, t / 0.12);
-        if (t < TM) mosaic(t);
-        else {
-          var ca = 1 - ease((t - TM) / (TC - TM + 0.2));
-          if (ca > 0) { c.globalAlpha = ca; c.drawImage(mask, -mw / 2, -mh / 2); c.globalAlpha = 1; }
-          if (t > TC - 0.05) iris(t, ease((t - TC + 0.05) / 0.25));
-        }
+      if (t < TA + 0.25) assemble(t);
+      var solid = eio((t - 0.85) / 0.5);                               // 또렷한 마크
+      if (solid > 0) {
+        var x = t < TX0 ? 0 : eio((t - TX0) / (TE - TX0)), sc = 1 + 0.07 * x;
+        c.save(); c.scale(sc, sc); c.globalAlpha = solid * (1 - x);
+        c.shadowColor = 'rgba(26,90,255,.35)'; c.shadowBlur = 28 * (1 - x);           // 아주 옅은 파란 빛무리
+        c.drawImage(mask, -mw / 2, -mh / 2); c.shadowBlur = 0;
+        if (t > TS0 && t < TS1) { c.globalAlpha = 1 - x; sweep((t - TS0) / (TS1 - TS0)); }
         c.restore();
-      } else {
-        var u = Math.min(1, (t - TH) / (TE - TH));
-        if (u < 0.25) { c.save(); c.scale(Math.cos(0.3 + u), 1); iris(t, 1 - u / 0.25); c.restore(); }
-        burst(u);
       }
       if (t >= 0.35 && onSplit) { var s0 = onSplit; onSplit = null; s0(); }
       if (t >= TE) { dead = true; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); onEnd(); return; }
@@ -798,12 +768,16 @@
         if (started) return; started = true; clearTimeout(cap);
         setTimeout(play, Math.max(0, 1100 - (performance.now() - t0)) + 650);   // 글이 읽힐 만큼 + 막대가 끝까지 차는 시간(0.6초)
       }
-      function play() {
+      function play() {                                              // 12-01 사용자 "글이 먼저 펼쳐지고 애니메이션은 뒤에 — 두 겹을 섞지 말 것"
         if (fin) return;
         snd('riser');
-        if (reduce || !cv) { el.classList.add('is-out'); setTimeout(end, 800); return; }
-        el.classList.add('is-dim');
-        stopFx = introFx(cv, function () { el.classList.add('is-out'); }, end);
+        el.classList.add('is-out');                                  // ① 글이 먼저 펼쳐져 비켜난다(PC 좌우 ±20vw · 폰 위아래 30vh · 참고 사이트처럼 글은 남는다)
+        if (reduce || !cv) { setTimeout(end, 900); return; }
+        setTimeout(function () {                                     // ② 다 비켜난 뒤에야 가운데에 마크 애니메이션(겹치지 않는다)
+          if (fin) return;
+          el.classList.add('is-dim');
+          stopFx = introFx(cv, function () {}, end);
+        }, 950);
       }
       function end() {
         if (fin) return; fin = true; stopFx(); clearTimeout(cap);
