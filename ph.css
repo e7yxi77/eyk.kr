@@ -241,6 +241,7 @@ body.is-detail .ph-detail { opacity: 1; visibility: visible; transform: none; tr
 .ph-detail__title { margin: 0; font: 700 clamp(56px, 10.6vw, 152px)/.92 var(--sans); letter-spacing: -.05em; text-transform: uppercase; overflow-wrap: anywhere; }
 html[lang="ko"] .ph-detail__title { font-family: var(--ko); font-weight: 800; letter-spacing: -.045em; }
 .ph-detail__sub { margin: -4px 0 0; color: var(--ink-2); font-size: 13px; }
+.ph-detail__head.is-sr { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* 표지가 이름을 보여 줄 때: 화면에선 감추고 화면 읽기용으로만 */
 .ph-detail__meta { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0 25px; border-top: 1px solid var(--rule); }
 .ph-detail .pill { background: rgba(255, 255, 255, .1); height: 26px; }
 .ph-detail__tags { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }

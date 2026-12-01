@@ -500,6 +500,16 @@
     org.innerHTML = o.img ? '<img src="' + o.img + '" alt="' + esc(T(o.text)) + '">' : (o.mark ? '<img class="is-mark" src="' + o.mark + '" alt="">' : '') + '<span>' + both(o.text) + '</span>';
     org.hidden = false; if (x) x.removeAttribute('hidden');      // svg 는 .hidden 속성이 없어 attribute 로
   }
+  /* 표지가 이미 이름을 보여 주나(12-01 사용자 "제목이 두 번 나와 — 위에 것 빼고 배경 있는 아래 것만"):
+     로고 + 이름 표지(brand) · 제목과 같은 큰 글자 표지(눈길)면 위쪽 큰 제목을 화면에서 감춘다(화면 읽기용으로는 남김).
+     ESCAPE · SUID · CERT 처럼 줄임말만 쓴 표지는 제목이 사라지면 안 되므로 그대로 둔다. */
+  function coverHasTitle(it) {
+    var c = it.cover || {};
+    if (c.kind === 'brand') return true;
+    if (c.kind !== 'type' || !c.word) return false;
+    function n(x, l) { return String(x && typeof x === 'object' ? x[l] : x).replace(/\s+/g, '').toLowerCase(); }
+    return n(c.word, 'ko') === n(it.title, 'ko') || n(c.word, 'en') === n(it.title, 'en');
+  }
   function renderDetail(i) {
     var it = items[i], ext = it.href && !it.internal;
     det.style.setProperty('--dbg', (it.cover && it.cover.bg && it.cover.bg[0]) || '#111');
@@ -529,7 +539,7 @@
         '<span class="ph-card__meta"><span class="ph-card__t">' + iconHTML(x, 'is-sm') + '<strong>' + both(x.title) + '</strong></span><span class="mono">' + both({ ko: '자세히 보기', en: 'View project' }) + '</span></span></a>';
     }).join('');
     detIn.innerHTML =
-      '<div class="ph-detail__head">' + iconHTML(it, 'is-lg') + '<h1 class="ph-detail__title" id="dTitle">' + both(it.title) + '</h1>' +
+      '<div class="ph-detail__head' + (coverHasTitle(it) ? ' is-sr' : '') + '">' + iconHTML(it, 'is-lg') + '<h1 class="ph-detail__title" id="dTitle">' + both(it.title) + '</h1>' +
       (it.sub ? '<p class="ph-detail__sub mono">' + both(it.sub) + '</p>' : '') + '</div>' +
       '<div class="ph-detail__meta">' + pills(it, 'ph-detail__tags') + live + '</div>' +
       '<div class="ph-detail__hero"><canvas id="dHero" aria-hidden="true"></canvas></div>' +
