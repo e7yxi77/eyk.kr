@@ -663,7 +663,162 @@
     });
   }
 
+  /* ---------- 첫 진입 인트로(12-01 사용자 "phantom 처음 들어가면 나오는 로딩 · 3D 애니메이션 — 문구가 쫙 펼쳐지면서 — 비슷하게") ----------
+     머리(head)의 짧은 스크립트가 '이 창에서 처음 · 사이트 밖에서 들어옴 · 상세 · 문의 주소가 아님'이면 html.intro 를 붙인다.
+     ① 글 둘이 펼쳐지며 나타나고 아래 막대는 '실제' 로딩만큼 찬다(로고 그림 · 글꼴 = PhGrid.prepare 진행 + 격자 준비 끝 — 지어낸 진행 없음)
+     ② 다 받으면(글이 읽히도록 최소 1.1초) 로고 마크 애니메이션: 픽셀 모자이크(굵게 → 곱게) → 무지갯빛 → 3D 로 돌며 흩어지는 입자, 약 2.3초.
+        그 앞에서 글은 흐려졌다가 0.35초 뒤 밀려난다 ③ 끝나면 0.6초에 걷히고, 격자 등장 · 아래 막대 · 글자 올라오기가 그때 시작한다.
+     Esc 로 건너뛴다 · 움직임 줄이기 설정이면 글 + 막대만 · 아주 느린 망은 7초에서 그냥 넘어간다. */
+  var introProg = function () {}, introGrid = function () {};
+  function introFx(cv, onSplit, onEnd) {
+    var c = cv.getContext && cv.getContext('2d'), img = new Image(), raf = 0, dead = false, t0 = 0;
+    function bail() { if (dead) return; dead = true; onSplit(); setTimeout(onEnd, 900); }
+    if (!c) { bail(); return function () {}; }
+    var dpr = Math.min(2, window.devicePixelRatio || 1), W = window.innerWidth, H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    var mw = Math.round(Math.min(W < 760 ? W * 0.66 : W * 0.4, 600)), mh = 0, cx = W / 2, cy = H / 2, data = null, mask = null, holo = null, stages = [], pts = [];
+    var SZ = [46, 30, 20, 13, 8, 5, 3], TM = 0.8, TC = 0.95, TH = 1.5, TE = 2.35;     // 모자이크 → 선명 → 무지갯빛 → 입자(초)
+    function R(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }   // 칸마다 늘 같은 흔들림
+    function prep() {
+      mh = Math.round(mw * img.naturalHeight / img.naturalWidth);
+      mask = document.createElement('canvas'); mask.width = mw; mask.height = mh;
+      var m = mask.getContext('2d'); m.drawImage(img, 0, 0, mw, mh);
+      data = m.getImageData(0, 0, mw, mh).data;
+      holo = document.createElement('canvas'); holo.width = mw; holo.height = mh;
+      SZ.forEach(function (s, si) {                                    // 칸 크기마다 칸 색을 미리 구해 둔다
+        var list = [];
+        for (var y = 0; y < mh; y += s) for (var x = 0; x < mw; x += s) {
+          var r = 0, g = 0, b = 0, a = 0, n = 0;
+          for (var yy = y; yy < Math.min(mh, y + s); yy += Math.max(1, s >> 2)) for (var xx = x; xx < Math.min(mw, x + s); xx += Math.max(1, s >> 2)) {
+            var k = (yy * mw + xx) * 4, al = data[k + 3] / 255; r += data[k] * al; g += data[k + 1] * al; b += data[k + 2] * al; a += al; n++;
+          }
+          a /= n;
+          var j = 0.62 + 0.55 * R(si * 9973 + x * 31 + y * 17);
+          if (a > 0.18) list.push([x, y, s, Math.min(255, r / (a * n) * j) | 0, Math.min(255, g / (a * n) * j) | 0, Math.min(255, b / (a * n) * j) | 0, Math.min(1, a * 1.25)]);
+          else if (R(si * 7 + x + y * 3) < 0.07) list.push([x, y, s, 26, 90, 255, 0.07]);   // 빈 칸도 드문드문 희미하게(격자 느낌)
+        }
+        stages.push(list);
+      });
+      var N = W < 760 ? 900 : 1700, tries = 0;                         // 입자: 마크 안쪽 점을 뽑아 둔다
+      while (pts.length < N && tries < N * 30) {
+        tries++;
+        var px = Math.floor(R(tries * 1.3) * mw), py = Math.floor(R(tries * 2.7 + 5) * mh), q = (py * mw + px) * 4;
+        if (data[q + 3] < 140) continue;
+        var dx = px - mw / 2, dy = py - mh / 2, d = Math.max(1, Math.hypot(dx, dy)), sp = 0.35 + 0.9 * R(tries * 5.1);
+        pts.push({ x: dx, y: dy, vx: dx / d * sp + (R(tries * 3.3) - 0.5) * 0.6, vy: dy / d * sp + (R(tries * 4.4) - 0.5) * 0.6, vz: (R(tries * 6.6) - 0.2) * 1.6,
+                   r: data[q], g: data[q + 1], b: data[q + 2], s: 1.2 + 1.6 * R(tries * 7.7) });
+      }
+    }
+    function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3); }
+    function lattice(alpha, s) {                                       // 마크 둘레의 희미한 격자
+      c.strokeStyle = 'rgba(255,255,255,' + alpha.toFixed(3) + ')'; c.lineWidth = 1; c.beginPath();
+      var x0 = -mw * 0.75, x1 = mw * 0.75, y0 = -mh * 0.95, y1 = mh * 0.95;
+      for (var x = x0; x <= x1; x += s * 2) { c.moveTo(x, y0); c.lineTo(x, y1); }
+      for (var y = y0; y <= y1; y += s * 2) { c.moveTo(x0, y); c.lineTo(x1, y); }
+      c.stroke();
+    }
+    function mosaic(t) {
+      var si = Math.min(SZ.length - 1, Math.floor(t / (TM / SZ.length))), list = stages[si], s = SZ[si];
+      lattice(0.05 * (1 - t / TM), s);
+      for (var i = 0; i < list.length; i++) {
+        var q = list[i];
+        c.fillStyle = 'rgba(' + q[3] + ',' + q[4] + ',' + q[5] + ',' + q[6].toFixed(3) + ')';
+        c.fillRect(q[0] - mw / 2 + 0.5, q[1] - mh / 2 + 0.5, Math.max(1, q[2] - (s > 4 ? 1 : 0)), Math.max(1, q[2] - (s > 4 ? 1 : 0)));
+      }
+    }
+    function iris(t, a) {                                              // 무지갯빛: 돌아가는 색띠를 마크 모양으로 오린다
+      var h = holo.getContext('2d'), hue = 190 + t * 220, ang = t * 2.4;
+      h.globalCompositeOperation = 'source-over'; h.clearRect(0, 0, mw, mh);
+      var gx = Math.cos(ang) * mw * 0.6, gy = Math.sin(ang) * mh * 0.6, gr = h.createLinearGradient(mw / 2 - gx, mh / 2 - gy, mw / 2 + gx, mh / 2 + gy);
+      [0, 0.25, 0.5, 0.75, 1].forEach(function (o, i) { gr.addColorStop(o, 'hsl(' + ((hue + i * 70) % 360) + ',100%,' + (i % 2 ? 62 : 55) + '%)'); });
+      h.fillStyle = gr; h.fillRect(0, 0, mw, mh);
+      var rg = h.createRadialGradient(mw * (0.3 + 0.4 * Math.sin(t * 3)), mh * 0.4, 0, mw * 0.5, mh * 0.5, mw * 0.6);
+      rg.addColorStop(0, 'rgba(255,60,200,.75)'); rg.addColorStop(1, 'rgba(255,60,200,0)');
+      h.fillStyle = rg; h.fillRect(0, 0, mw, mh);
+      h.globalCompositeOperation = 'destination-in'; h.drawImage(mask, 0, 0);
+      c.save(); c.globalAlpha = a; c.shadowColor = 'hsla(' + (hue % 360) + ',100%,60%,.7)'; c.shadowBlur = 40;
+      c.drawImage(holo, -mw / 2, -mh / 2); c.restore();
+    }
+    function burst(u) {                                                // 입자: Y 축으로 돌며 앞뒤로 흩어진다(원근)
+      var phi = 0.35 + u * 1.5, cs = Math.cos(phi), sn = Math.sin(phi), k = Math.pow(u, 1.6) * mw * 0.95, f = 900, al = Math.max(0, 1 - Math.pow(u, 1.3));
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i], x = p.x + p.vx * k, y = p.y + p.vy * k, z = p.vz * k;
+        var X = x * cs + z * sn, Z = -x * sn + z * cs, s = f / Math.max(80, f - Z), sz = p.s * s;
+        c.fillStyle = 'rgba(' + p.r + ',' + p.g + ',' + p.b + ',' + (al * Math.min(1, s * 0.9)).toFixed(3) + ')';
+        c.fillRect(X * s - sz / 2, y * s - sz / 2, sz, sz);
+      }
+    }
+    function frame(now) {
+      if (dead) return;
+      if (!t0) t0 = now;
+      var t = (now - t0) / 1000;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+      c.translate(cx, cy);
+      if (t < TH) {                                                    // 앞쪽 단계: 화면 가운데에서 Y 축으로 살짝 돈다(가짜 3D: 가로 폭 × cos)
+        var th = t < TM ? -0.6 * (1 - ease(t / TM)) : 0.3 * ease((t - TC) / (TH - TC)), sc = Math.max(0.18, Math.cos(th));
+        c.save(); c.scale(sc, 1); c.globalAlpha = Math.min(1, t / 0.12);
+        if (t < TM) mosaic(t);
+        else {
+          var ca = 1 - ease((t - TM) / (TC - TM + 0.2));
+          if (ca > 0) { c.globalAlpha = ca; c.drawImage(mask, -mw / 2, -mh / 2); c.globalAlpha = 1; }
+          if (t > TC - 0.05) iris(t, ease((t - TC + 0.05) / 0.25));
+        }
+        c.restore();
+      } else {
+        var u = Math.min(1, (t - TH) / (TE - TH));
+        if (u < 0.25) { c.save(); c.scale(Math.cos(0.3 + u), 1); iris(t, 1 - u / 0.25); c.restore(); }
+        burst(u);
+      }
+      if (t >= 0.35 && onSplit) { var s0 = onSplit; onSplit = null; s0(); }
+      if (t >= TE) { dead = true; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); onEnd(); return; }
+      raf = requestAnimationFrame(frame);
+    }
+    var gone = setTimeout(bail, 1200);                                 // 마크 그림이 늦으면 애니메이션 없이 넘어간다
+    img.onload = function () {
+      if (dead) return; clearTimeout(gone);
+      try { prep(); } catch (e) { bail(); return; }
+      raf = requestAnimationFrame(frame);
+    };
+    img.onerror = function () { clearTimeout(gone); bail(); };
+    img.src = 'icons/ey-mark.png';
+    return function () { dead = true; cancelAnimationFrame(raf); clearTimeout(gone); };
+  }
+  function introRun() {
+    var el = $('.ph-boot'), bar = el && $('.ph-boot__bar', el), cv = el && $('.ph-boot__fx', el);
+    window.__introRun = 1;
+    if (!el || !html.classList.contains('intro')) { html.classList.remove('intro'); if (el && el.parentNode) el.parentNode.removeChild(el); return Promise.resolve(); }
+    var t0 = performance.now(), p = 0, ready = false, started = false, fin = false, stopFx = function () {};
+    return new Promise(function (resolve) {
+      function paint() { if (bar) bar.style.transform = 'scaleX(' + Math.min(1, p * 0.9 + (ready ? 0.1 : 0)).toFixed(3) + ')'; }
+      introProg = function (x) { if (x > p) { p = x; paint(); } };
+      introGrid = function () { ready = true; p = 1; paint(); go(); };
+      var cap = setTimeout(introGrid, 7000);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-in'); }); });
+      function go() {
+        if (started) return; started = true; clearTimeout(cap);
+        setTimeout(play, Math.max(0, 1100 - (performance.now() - t0)) + 650);   // 글이 읽힐 만큼 + 막대가 끝까지 차는 시간(0.6초)
+      }
+      function play() {
+        if (fin) return;
+        snd('riser');
+        if (reduce || !cv) { el.classList.add('is-out'); setTimeout(end, 800); return; }
+        el.classList.add('is-dim');
+        stopFx = introFx(cv, function () { el.classList.add('is-out'); }, end);
+      }
+      function end() {
+        if (fin) return; fin = true; stopFx(); clearTimeout(cap);
+        el.classList.add('is-fading'); html.classList.remove('intro');
+        document.removeEventListener('keydown', esc);
+        resolve();
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 700);
+      }
+      function esc(e) { if (e.key === 'Escape') end(); }
+      document.addEventListener('keydown', esc);
+    });
+  }
+
   /* ---------- 시작 ---------- */
+  var introP = introRun();
   // 예전 한 장짜리 사이트의 구역 주소(#about · #stack · #goals · #business)로 들어와도 새 자리로
   var oldHash = { '#about': 'about.html', '#stack': 'about.html#stack', '#goals': 'about.html#goals', '#business': 'about.html#business' };
   if (page === 'work' && oldHash[location.hash]) { location.replace(oldHash[location.hash]); return; }
@@ -679,8 +834,8 @@
     var fontsP = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     var heavyP = new Promise(function (res) { heavyDone = res; setTimeout(res, 1600); });
     fontsP.then(function () { syncExt(true); });                     // 펴 둔 칸은 글꼴이 들어온 뒤 폭을 다시 맞춘다
-    Promise.all([fontsP, heavyP, vtP]).then(function () { requestAnimationFrame(function () { requestAnimationFrame(openExt); }); });
-    setTimeout(openExt, 3000);
+    Promise.all([fontsP, heavyP, vtP, introP]).then(function () { requestAnimationFrame(function () { requestAnimationFrame(openExt); }); });
+    introP.then(function () { setTimeout(openExt, 3000); });         // 인트로가 걷힌 뒤에 편다(가려진 채 펴지면 움직임이 안 보인다)
     window.addEventListener('resize', function () { syncExt(true); var fx = $('#filters'); if (fx && fx.classList.contains('is-open')) placeFilters(); });
   }
   /* 화면 전환 페이드 — 브라우저가 화면 전환(View Transitions)을 하면 CSS 가 맡고, 못 하는 브라우저만 여기서 흐리게 나갔다 들어온다 */
@@ -706,18 +861,23 @@
     document.addEventListener('click', function (e) { var box = $('#filters'); if (box && box.classList.contains('is-open') && !e.target.closest('#filters') && !e.target.closest('.ph-filter')) toggleFilters(false); });
     syncHash();                                                     // 상세 주소로 바로 들어오면 곧장 연다(격자를 기다리지 않음)
     var canvas = $('#grid');
-    var toList = function () { setView('list', true); var v = $('.ph-view'); if (v) v.hidden = true; syncExt(true); heavyDone(); };
+    var toList = function () { setView('list', true); var v = $('.ph-view'); if (v) v.hidden = true; syncExt(true); heavyDone(); introGrid(); };
     if (canvas && window.PhGrid) {
-      window.PhGrid.prepare().then(refreshCovers);
+      window.PhGrid.prepare(function (x) { introProg(x); }).then(refreshCovers);   // 그림 · 글꼴을 받는 만큼 인트로 막대가 찬다
       window.PhGrid.init(canvas, { onOpen: function (i) { openDetail(i); }, onLost: toList }).then(function (ok) {
-        if (ok) { window.PhGrid.start(); heavyDone(); } else toList();
+        if (ok) {                                                   // 격자 등장은 인트로가 걷힐 때(그동안은 그리기도 쉰다 — 마크 애니메이션이 끊기지 않게)
+          if (html.classList.contains('intro')) window.PhGrid.pause();
+          introGrid();
+          introP.then(function () { window.PhGrid.resume(); window.PhGrid.start(); });
+          heavyDone();
+        } else toList();
       }, toList);
     } else toList();
   } else {
     strip(); panes();
     if (window.PhGrid) window.PhGrid.prepare().then(function () { refreshCovers(); heavyDone(); }); else heavyDone();
   }
-  riseAll(document);                                                // 글자 올라오기(첫 제목은 바로, 나머지는 화면에 들어올 때)
+  introP.then(function () { riseAll(document); });                  // 글자 올라오기(첫 제목은 바로, 나머지는 화면에 들어올 때) — 인트로가 있으면 걷힐 때
 
   /* ---------- 배경 음악: 화면마다 다른 곡 · 움직이면 테이프 속도가 바뀐다(12-01 사용자 "움직일 때 음악이 왜곡 · 프로젝트는 신나는 곡 · 소개는 다른 계열") ----------
      참고 사이트(phantom.land)의 방식을 그대로 따른다(곡은 직접 합성 — ph-sound.js):
