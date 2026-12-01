@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="ph.css?v=eb0594b3b4">
+<link rel="stylesheet" href="ph.css?v=0a6e6cfc60">
 </head>
 <body data-page="about">
 <a class="skip" href="#about-me"><span class="i18n-ko">본문으로 건너뛰기</span><span class="i18n-en">Skip to content</span></a>
@@ -233,51 +233,38 @@
 </div>
 
 <div class="ph-modal" id="contact" role="dialog" aria-modal="true" aria-labelledby="cTitle" tabindex="-1">
-  <button class="ph-modal__x" type="button" data-close aria-label="닫기 / Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.5"/></svg></button>
-  <div class="ph-modal__in">
-    <div class="ph-mhead">
-      <p class="mono ph-dotlab"><span class="i18n-ko">문의</span><span class="i18n-en">Contact</span></p>
-      <h2 id="cTitle"><span class="i18n-ko">만나서 반가워요.<br>문의사항을 알려주세요.</span><span class="i18n-en">Nice to meet you.<br>How can I help?</span></h2>
-      <a class="ph-mbtn" href="mailto:contact@eyk.kr"><span class="i18n-ko">메일 보내기</span><span class="i18n-en">Send an email</span><span aria-hidden="true">→</span></a>
+  <button class="ph-modal__x" type="button" data-close aria-label="닫기 / Close"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M21 21l14 14M35 21L21 35" stroke="currentColor" stroke-width="1.4"/></svg></button>
+  <div class="ph-cwrap">
+    <div class="ph-ctitle">
+      <p class="ph-cstep mono"><span aria-hidden="true"></span><span class="i18n-ko">문의</span><span class="i18n-en">Let's talk</span></p>
+      <h2 id="cTitle"><span class="i18n-ko">만나서 반가워요. 문의사항을 알려주세요.</span><span class="i18n-en">Nice to meet you. How can I help?</span></h2>
     </div>
-    <ul class="ph-clist">
-      <li>
-        <span class="ph-clist__k mono"><span class="i18n-ko">이메일</span><span class="i18n-en">Email</span></span>
-        <a class="ph-clist__v" href="mailto:contact@eyk.kr">contact@eyk.kr</a>
-        <button class="ph-cbtn" type="button" data-copy="contact@eyk.kr" aria-label="이메일 주소 복사 / Copy email address"><span class="idle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><span class="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
-      </li>
-      <li>
-        <span class="ph-clist__k mono"><span class="i18n-ko">디스코드</span><span class="i18n-en">Discord</span></span>
-        <span class="ph-clist__v">@dogpoobug</span>
-        <button class="ph-cbtn" type="button" data-copy="dogpoobug" aria-label="디스코드 아이디 복사 / Copy Discord ID"><span class="idle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><span class="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
-      </li>
-      <li>
-        <span class="ph-clist__k mono">GitHub</span>
-        <a class="ph-clist__v" href="https://github.com/e7yxi77" target="_blank" rel="noopener noreferrer">github.com/e7yxi77</a>
-        <a class="ph-cbtn" href="https://github.com/e7yxi77" target="_blank" rel="noopener noreferrer" aria-label="GitHub 열기 / Open GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </li>
-      <li>
-        <span class="ph-clist__k mono"><span class="i18n-ko">후원</span><span class="i18n-en">Support</span> · XMR</span>
-        <span class="ph-clist__v ph-clist__v--mono" title="45XEVDj4ZrkEnyM364QuVwFnYL2MrXABZV7wchQEE3ZYEpnrDmpAp2iavBxWLgQtjnaXjNXox9FGTdYhprHpCV6FMVqSoNM">45XEVDj4…FMVqSoNM</span>
-        <button class="ph-cbtn" type="button" data-copy="45XEVDj4ZrkEnyM364QuVwFnYL2MrXABZV7wchQEE3ZYEpnrDmpAp2iavBxWLgQtjnaXjNXox9FGTdYhprHpCV6FMVqSoNM" aria-label="XMR 주소 복사 / Copy XMR address"><span class="idle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><span class="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
-      </li>
-    </ul>
-    <div class="ph-mfoot">
-      <p class="mono ph-mfoot__k"><span class="i18n-ko">사업자 정보</span><span class="i18n-en">Business information</span></p>
-      <dl>
-        <div><dt class="mono"><span class="i18n-ko">상호명</span><span class="i18n-en">Name</span></dt><dd><span class="i18n-ko">이와이렙스</span><span class="i18n-en">이와이렙스 (EY Labs)</span></dd></div>
-        <div><dt class="mono"><span class="i18n-ko">대표</span><span class="i18n-en">CEO</span></dt><dd>김은율</dd></div>
-        <div><dt class="mono"><span class="i18n-ko">사업자등록번호</span><span class="i18n-en">Business reg. no.</span></dt><dd>262-24-02223</dd></div>
-        <div><dt class="mono"><span class="i18n-ko">대표번호</span><span class="i18n-en">Phone</span></dt><dd><a href="tel:050268209422">050-2682-09422</a> <small><span class="i18n-ko">(0번을 누르면 통화 가능)</span><span class="i18n-en">(press 0 to connect)</span></small></dd></div>
-        <div class="is-wide"><dt class="mono"><span class="i18n-ko">사업장 주소</span><span class="i18n-en">Address</span></dt><dd>서울특별시 서초구 강남대로97길 19, 3층 3008호(잠원동, 선주빌딩)</dd></div>
-      </dl>
+    <div class="ph-cgrid">
+      <a class="ph-ctile is-link" href="mailto:contact@eyk.kr">
+        <div><p class="ph-ctile__k mono"><svg class="ph-ctile__dot" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5"/></svg><span class="i18n-ko">협업 · 사업 제안</span><span class="i18n-en">Collaboration</span></p><h3><span class="i18n-ko">함께 일하고 싶어요.</span><span class="i18n-en">I'm interested in working together.</span></h3></div>
+        <span class="ph-carrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M13.104 8.308H.5V7.052h12.604L7.117 1.065 8 .18l7.5 7.5-7.5 7.5-.883-.885z"/></svg></span>
+      </a>
+      <div class="ph-ctile">
+        <div><p class="ph-ctile__k mono"><svg class="ph-ctile__dot" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5"/></svg><span class="i18n-ko">후원</span><span class="i18n-en">Support</span> · XMR</p><h3><span class="i18n-ko">프로젝트를 응원하고 싶어요.</span><span class="i18n-en">I'd like to support the work.</span></h3></div>
+        <div class="ph-cchips">
+          <button class="ph-cchip ph-cchip--wide mono" type="button" data-copy="45XEVDj4ZrkEnyM364QuVwFnYL2MrXABZV7wchQEE3ZYEpnrDmpAp2iavBxWLgQtjnaXjNXox9FGTdYhprHpCV6FMVqSoNM" aria-label="XMR 주소 복사 / Copy XMR address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="idle"><span class="i18n-ko">XMR 주소 복사</span><span class="i18n-en">Copy XMR address</span><br><span class="ph-cchip__addr">45XEVDj4Zr…FMVqSoNM</span></span><span class="done"><span class="i18n-ko">복사했습니다</span><span class="i18n-en">Copied</span></span></button>
+        </div>
+      </div>
+      <div class="ph-ctile">
+        <div><p class="ph-ctile__k mono"><svg class="ph-ctile__dot" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5"/></svg><span class="i18n-ko">그 밖에</span><span class="i18n-en">Anything else</span></p><h3><span class="i18n-ko">그냥 인사하러 왔어요.</span><span class="i18n-en">Just saying hi.</span></h3></div>
+        <div class="ph-cchips">
+          <a class="ph-cchip mono" href="mailto:contact@eyk.kr" aria-label="이메일 / Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3.5 5.5h17v13h-17z"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="m3.8 6 8.2 6.5L20.2 6"/></svg><span>Email<br>contact@eyk.kr</span></a>
+          <button class="ph-cchip mono" type="button" data-copy="dogpoobug" aria-label="디스코드 아이디 복사 / Copy Discord ID"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span class="idle">Discord<br>@dogpoobug</span><span class="done"><span class="i18n-ko">복사했습니다</span><span class="i18n-en">Copied</span></span></button>
+        </div>
+      </div>
     </div>
+    <p class="ph-cbiz mono"><span class="i18n-ko">이와이렙스</span><span class="i18n-en">이와이렙스 (EY Labs)</span> · <span class="i18n-ko">대표</span><span class="i18n-en">CEO</span> 김은율 · <span class="i18n-ko">사업자등록번호</span><span class="i18n-en">Business reg. no.</span> 262-24-02223 · <a href="tel:050268209422">050-2682-09422</a> · 서울특별시 서초구 강남대로97길 19, 3층 3008호(잠원동, 선주빌딩)</p>
   </div>
 </div>
 
 <script src="ph-data.js?v=eb61856b83"></script>
 <script src="ph-sound.js?v=2f19165e2c"></script>
 <script src="ph-grid.js?v=e7a9f0b0a2"></script>
-<script src="ph-ui.js?v=4e39c7521e"></script>
+<script src="ph-ui.js?v=f97abe67f5"></script>
 </body>
 </html>

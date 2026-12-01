@@ -270,12 +270,31 @@
     syncExt();
   }
 
-  /* ---------- 문의 창 ---------- */
+  /* ---------- 문의 창(12-01 · phantom.land/contact 와 같은 순서) ----------
+     제목은 화면 한가운데에서 시작해 0.65초 머문 뒤 0.65초 동안 제자리(왼쪽 위)로 미끄러진다(천천히-빠르게-천천히).
+     카드 · 이름표가 나타나는 것은 CSS(phCIn). 닫으면 흐리게 사라지고 제목 자리는 원래대로. */
+  var cTitle = modal && $('.ph-ctitle', modal), cTimer = 0, cReset = 0;
+  function titleFromCenter() {
+    if (!cTitle) return;
+    clearTimeout(cTimer); clearTimeout(cReset);
+    modal.scrollTop = 0;
+    cTitle.style.transition = 'none'; cTitle.style.transform = '';
+    if (reduce) return;
+    var r = cTitle.getBoundingClientRect();
+    var dx = window.innerWidth / 2 - (r.left + r.width / 2), dy = window.innerHeight / 2 - (r.top + r.height / 2);
+    cTitle.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+    void cTitle.offsetWidth;
+    cTimer = setTimeout(function () {
+      cTitle.style.transition = 'transform .65s cubic-bezier(.65, 0, .35, 1)';
+      cTitle.style.transform = '';
+    }, 650);
+  }
   function openContact(e) {
     if (e) e.preventDefault();
     if (!modal || body.classList.contains('is-contact')) return;
     lastFocus = document.activeElement;
     toggleFilters(false);
+    titleFromCenter();
     body.classList.add('is-contact'); applyInert();
     snd('open');
     setTimeout(function () { try { modal.focus({ preventScroll: true }); } catch (er) { modal.focus(); } }, 50);
@@ -284,12 +303,15 @@
     if (!body.classList.contains('is-contact')) return;
     body.classList.remove('is-contact'); applyInert();
     snd('close');
+    clearTimeout(cTimer);
+    cReset = setTimeout(function () { if (cTitle && !body.classList.contains('is-contact')) { cTitle.style.transition = 'none'; cTitle.style.transform = ''; } }, 480);
     if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
   }
   $$('[data-contact]').forEach(function (a) { a.addEventListener('click', openContact); });
   if (modal) {
     $$('[data-close]', modal).forEach(function (b) { b.addEventListener('click', closeContact); });
-    modal.addEventListener('click', function (e) { if (e.target === modal) closeContact(); });
+    // 빈 곳(카드 · 제목 밖)을 누르면 닫힌다
+    modal.addEventListener('click', function (e) { if (e.target === modal || e.target.classList.contains('ph-cwrap')) closeContact(); });
   }
 
   /* ---------- 표지 그림(목록 미리보기 · 상세 · 관련 · 소개 띠) ---------- */
