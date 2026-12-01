@@ -709,6 +709,73 @@
   }
   riseAll(document);                                                // 글자 올라오기(첫 제목은 바로, 나머지는 화면에 들어올 때)
 
+  /* ---------- 배경 음악: 화면마다 다른 곡 · 움직이면 테이프 속도가 바뀐다(12-01 사용자 "움직일 때 음악이 왜곡 · 프로젝트는 신나는 곡 · 소개는 다른 계열") ----------
+     참고 사이트(phantom.land)의 방식을 그대로 따른다(곡은 직접 합성 — ph-sound.js):
+     · 곡: 격자 = 앰비언트 · 이력 상세 = 하우스(116BPM) · 소개 = 로파이(80BPM). 문의 창이 열리면 먹먹하게(300Hz).
+     · 격자(끌기 모드): 캔버스를 누르고 0.1초 지나면 속도 = 1 − (화면 가운데에서 포인터까지 거리 ÷ 반대각선) · 끄는 동안 계속 · 놓으면 1.
+       (참고 사이트는 0 까지 내려가지만 여기선 0.35 아래로는 안 내린다 — 내가 정한 값)
+     · 상세 · 소개(스크롤 모드): 휠 한 번에 속도 = 1 + 0.3 × min(1, |deltaY| ÷ 100) · 멈추면 0.16초 뒤 1 로 돌아온다.
+       폰 · 트랙패드는 스크롤 빠르기(한 화면 틀에 움직인 px × 4)를 같은 식에 넣는다(12-01 검토: touchmove 만으로는 거의 안 들림).
+       쪽의 30% 아래부터 잔향이 늘어난다(맨 아래 = 최대). */
+  (function music() {
+    var S = window.PhSound; if (!S || !S.scene) return;
+    function want() { return page !== 'work' ? 'other' : body.classList.contains('is-detail') ? 'project' : 'grid'; }
+    function sync() {
+      ty = null;                                                      // 화면이 바뀌면 스크롤 빠르기 기준을 새로 잡는다
+      S.scene(want());
+      S.muffle(body.classList.contains('is-contact'));
+      if (want() === 'grid') { S.space(0); if (!held) S.rate(1, 0.12); }
+    }
+    var held = false, holdT = 0, lastD = 0, wheelT = 0, ty = null, raf = 0;
+    if (window.MutationObserver) new MutationObserver(sync).observe(body, { attributes: true, attributeFilter: ['class'] });
+    sync();
+
+    function dist(x, y) {
+      var a = window.innerWidth / 2, b = window.innerHeight / 2, dx = x - a, dy = y - b;
+      return Math.min(1, Math.sqrt(dx * dx + dy * dy) / Math.max(1, Math.sqrt(a * a + b * b)));
+    }
+    function dragRate() { return Math.max(0.35, 1 - lastD); }
+    var cv = page === 'work' ? $('#grid') : null;
+    if (cv) {
+      window.addEventListener('pointerdown', function (e) {
+        if (e.target !== cv || want() !== 'grid' || body.classList.contains('is-list')) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        lastD = dist(e.clientX, e.clientY);
+        clearTimeout(holdT);
+        holdT = setTimeout(function () { held = true; S.rate(dragRate(), 0.1); }, 100);
+      }, true);
+      window.addEventListener('pointermove', function (e) {
+        lastD = dist(e.clientX, e.clientY);
+        if (held) S.rate(dragRate(), 0.1);
+      }, { passive: true });
+      var up = function () { clearTimeout(holdT); if (held) { held = false; S.rate(1, 0.1); } };
+      window.addEventListener('pointerup', up, true); window.addEventListener('pointercancel', up, true); window.addEventListener('blur', up);
+    }
+
+    function nudge(px) {                                              // 스크롤 모드: 굴린 만큼 잠깐 빨라졌다가 돌아온다
+      if (want() === 'grid' || body.classList.contains('is-contact')) return;
+      S.rate(1 + 0.3 * Math.min(1, Math.abs(px) / 100), 0.1);
+      clearTimeout(wheelT); wheelT = setTimeout(function () { S.rate(1, 0.15); }, 160);
+    }
+    window.addEventListener('wheel', function (e) { nudge(e.deltaY * (e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? window.innerHeight : 1)); }, { passive: true });
+
+    function depth() {                                                // 쪽을 얼마나 내려왔나 → 잔향 · 스크롤 빠르기 → 속도(손가락 · 관성 · 트랙패드도 같은 길)
+      raf = 0;
+      if (want() === 'grid') { ty = null; return; }
+      var el = page === 'work' ? det : (document.scrollingElement || document.documentElement);
+      if (!el) return;
+      var top = el.scrollTop, dy = ty == null ? 0 : top - ty;
+      ty = top;
+      if (dy && Math.abs(dy) < 400) nudge(dy * 4);                     // 한 화면 틀에 25px 이상 = 최대(1.3) · 400px 넘게 튀는 건 코드가 옮긴 것이라 뺀다
+      var max = el.scrollHeight - el.clientHeight, r = max > 0 ? top / max : 0;
+      S.space(Math.max(0, (r - 0.3) / 0.7));
+    }
+    function onScroll() { if (!raf) raf = requestAnimationFrame(depth); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    if (det) det.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
   /* ---------- 소리 켜기 안내(12-01 사용자 "그 사이트 처음 들어가면 소리 켜고 끌 건지 나오는 것 비슷하게") ----------
      phantom.land 처럼 커서 바로 옆에 점 무늬 + 'CLICK TO ENABLE SOUND' 가 따라다니고, 클릭하면 소리가 켜진다(그 클릭은 원래 동작도 그대로 한다).
      소리를 한 번도 고른 적 없을 때만(localStorage 'eyk-sound' 없음) · 한 창(세션)에 한 번 · 10초 지나면 조용히 사라진다(꺼진 채).
