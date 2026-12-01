@@ -494,6 +494,7 @@ html.intro .ph-boot, .ph-boot.is-fading { display: block; position: fixed; inset
 @keyframes phIntroStretch { 0% { transform: scaleY(1); } 50% { transform: scaleY(1.3); } to { transform: scaleY(1); } }
 @keyframes phIntroUp { from { transform: translateY(0); } to { transform: translateY(-30vh); } }
 @keyframes phIntroDown { from { transform: translateY(0); } to { transform: translateY(30vh); } }
+.ph-boot.is-line .ph-boot__txt p, .ph-boot.is-line .ph-boot__txt span { animation: none !important; transition: none !important; }   /* orbit 끝: 글을 JS 가 이어받아 빛줄로 */
 .ph-boot__bar { position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: #1a5aff; transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(1, .01, .22, 1), opacity .4s ease; }
 .ph-boot.is-out .ph-boot__bar { opacity: 0; }
 html.intro .ph-dock { animation-play-state: paused; }                /* 아래 막대가 올라오는 움직임은 인트로가 걷힐 때 */

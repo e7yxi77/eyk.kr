@@ -671,11 +671,11 @@
      Esc 로 건너뛴다 · 움직임 줄이기 설정이면 글 + 막대만 · 아주 느린 망은 7초에서 그냥 넘어간다. */
   var introProg = function () {}, introGrid = function () {};
   /* 12-01 3판(사용자 "더 고급스럽게 · EY 말고 다른 것도"): 세 가지 — chrome(기본) · orbit · ey. 주소 ?intro=chrome|orbit|ey 로 골라 볼 수 있다(그때는 늘 뜸). */
-  function introVariant() { var m = /[?&]intro=(chrome|orbit|ey)\b/.exec(location.search); return m ? m[1] : 'chrome'; }
-  function introFx(cv, onSplit, onEnd) {
+  function introVariant() { var m = /[?&]intro=(chrome|orbit|ey)\b/.exec(location.search); return m ? m[1] : 'orbit'; }   // 12-02 사용자 "orbit 으로"
+  function introFx(cv, onSplit, onEnd, onLine) {
     var v = introVariant(), stop;
     if (v === 'chrome') { stop = fxChrome(cv, onEnd); if (stop) return stop; v = 'orbit'; }   // WebGL 이 안 되면 orbit
-    if (v === 'orbit') return fxOrbit(cv, onEnd);
+    if (v === 'orbit') return fxOrbit(cv, onEnd, onLine);
     return fxEY(cv, onSplit, onEnd);
   }
   function eo4(t) { return t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4); }
@@ -763,7 +763,7 @@
 
   /* ② orbit: 점 1,600개로 된 구(피보나치 배치)가 돌며(앞은 밝고 크게 · 뒤는 흐리게) 고리로 바뀌고,
         고리가 옆으로 누우며 한 줄의 빛이 된 뒤 그 줄이 좌우로 번지며 사라진다(약 2.9초). */
-  function fxOrbit(cv, onEnd) {
+  function fxOrbit(cv, onEnd, onLine) {                               // onLine(fl, xs): 글도 같은 빛줄로(12-02 사용자 "선이 될 때 문구도 같이 스무스하게 선으로")
     var c = cv.getContext && cv.getContext('2d');
     if (!c) { setTimeout(onEnd, 600); return function () {}; }
     var dpr = Math.min(2, window.devicePixelRatio || 1), W = window.innerWidth, H = window.innerHeight;
@@ -801,6 +801,7 @@
         c.fillStyle = g; c.fillRect(-lw, -1, lw * 2, 2);
       }
       c.globalCompositeOperation = 'source-over';
+      if (fl > 0 && onLine) { try { onLine(fl, xs); } catch (er) { onLine = null; } }
       if (t >= TE) { dead = true; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); onEnd(); return; }
       raf = requestAnimationFrame(frame);
     }
@@ -914,8 +915,32 @@
         setTimeout(function () {                                     // ② 다 비켜난 뒤에야 가운데에 마크 애니메이션(겹치지 않는다)
           if (fin) return;
           el.classList.add('is-dim');
-          stopFx = introFx(cv, function () {}, end);
+          stopFx = introFx(cv, function () {}, end, lineText);
         }, 950);
+      }
+      /* orbit 끝: 고리가 누워 빛줄이 될 때 글 둘도 그 줄로 — 세로로 납작해지며(폰은 위 · 아래에서 가운데로 모이며) 줄에 얹히고,
+         줄이 좌우로 번질 때 같이 늘어나며 사라진다. 애니메이션이 끝난 자리에서 그대로 이어받아 튀지 않는다. */
+      var lineBase = null;
+      function lineText(fl, xs) {
+        var ps = [$('.ph-boot__a', el), $('.ph-boot__b', el)];
+        if (!lineBase) {
+          var W = window.innerWidth, H = window.innerHeight, mob = W < 1024;
+          lineBase = ps.map(function (p, i) {                      // 먼저 지금 자리를 재고(애니메이션 끝 자리) 그다음 애니메이션을 끈다
+            if (!p) return null;
+            var sg = i ? 1 : -1, r = p.getBoundingClientRect();
+            return { sg: sg, mob: mob, W: W, H: H, dy: r.top + r.height / 2 - (mob ? sg * 0.3 * H : 0) - H / 2 };
+          });
+          el.classList.add('is-line');
+        }
+        ps.forEach(function (p, i) {
+          var b = lineBase[i]; if (!p || !b) return;
+          var tx = b.mob ? 0 : b.sg * (0.2 + 0.22 * xs) * b.W;
+          var ty = (b.mob ? b.sg * 0.3 * b.H * (1 - fl) : 0) - b.dy * fl;
+          var sx = 1 + (b.mob ? 1.6 : 0.6) * xs, sy = Math.max(0.06, 1 - 0.94 * fl);   // 끝까지 가는 빛줄기로 남는다(사라지지 않고 줄이 된다)
+          p.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')';
+          p.style.opacity = (1 - xs).toFixed(3);
+          p.style.color = 'rgba(255,255,255,' + (0.62 + 0.38 * fl).toFixed(3) + ')';
+        });
       }
       function end() {
         if (fin) return; fin = true; stopFx(); clearTimeout(cap);
