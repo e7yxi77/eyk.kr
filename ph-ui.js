@@ -708,4 +708,60 @@
     if (window.PhGrid) window.PhGrid.prepare().then(function () { refreshCovers(); heavyDone(); }); else heavyDone();
   }
   riseAll(document);                                                // 글자 올라오기(첫 제목은 바로, 나머지는 화면에 들어올 때)
+
+  /* ---------- 소리 켜기 안내(12-01 사용자 "그 사이트 처음 들어가면 소리 켜고 끌 건지 나오는 것 비슷하게") ----------
+     phantom.land 처럼 커서 바로 옆에 점 무늬 + 'CLICK TO ENABLE SOUND' 가 따라다니고, 클릭하면 소리가 켜진다(그 클릭은 원래 동작도 그대로 한다).
+     소리를 한 번도 고른 적 없을 때만(localStorage 'eyk-sound' 없음) · 한 창(세션)에 한 번 · 10초 지나면 조용히 사라진다(꺼진 채).
+     폰은 커서가 없어 아래 메뉴 위 가운데에 뜨고, 탭하면 켜진다. 머리글 [소리] 버튼을 누르거나 Esc 를 누르면 안내만 사라진다. */
+  (function soundAsk() {
+    if (!window.PhSound || window.PhSound.isOn()) return;
+    try {
+      if (localStorage.getItem('eyk-sound') !== null || sessionStorage.getItem('eyk-sound-ask')) return;
+      sessionStorage.setItem('eyk-sound-ask', '1');
+    } catch (e) { return; }
+    if (/^#\/work\//.test(location.hash) || location.hash === '#contact') return;   // 상세 · 문의로 바로 들어오면 묻지 않는다
+    var touch = !(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+    var el = document.createElement('div');
+    el.className = 'ph-ask mono' + (touch ? ' is-touch' : '');
+    el.setAttribute('aria-hidden', 'true');
+    var dots = '';
+    for (var cx = 0; cx < 8; cx++) for (var cy = 0; cy < 3; cy++) dots += '<circle cx="' + (1 + cx * 3) + '" cy="' + (1 + cy * 3) + '" r="1"/>';
+    el.innerHTML = '<svg viewBox="0 0 23 8" width="23" height="8">' + dots + '</svg><span class="ph-ask__t">' +
+      both(touch ? { ko: '탭하여 소리 켜기', en: 'Tap to enable sound' } : { ko: '클릭하여 소리 켜기', en: 'Click to enable sound' }) + '</span>';
+    body.appendChild(el);
+    var circles = $$('circle', el), alive = true, shown = false, mx = -1, my = -1, raf = 0, eq = 0, down = null, tOut = 0;
+    function place() { raf = 0; if (!touch && mx >= 0) el.style.transform = 'translate(' + (mx + 10) + 'px,' + (my - 17) + 'px)'; }
+    function show() {
+      if (!alive || shown || (!touch && mx < 0)) return;
+      shown = true; place(); el.classList.add('is-on');
+      tOut = setTimeout(function () { bye(false); }, 12000);            // 보인 뒤 12초 동안 누르지 않으면 꺼진 채 사라진다
+    }
+    function dance() {                                                  // 점 무늬가 소리 막대처럼 들썩인다(아래 줄부터 켜짐)
+      circles.forEach(function (c, i) { var col = Math.floor(i / 3), row = i % 3, lv = (Math.sin(Date.now() / 260 + col * 1.3) + 1) * 1.5; c.setAttribute('opacity', (2 - row) < lv ? '0.95' : '0.2'); });
+    }
+    function bye(on) {
+      if (!alive) return; alive = false;
+      clearInterval(eq); clearTimeout(tOut);
+      window.removeEventListener('mousemove', move); window.removeEventListener('pointerdown', pd, true); window.removeEventListener('pointerup', pu, true); document.removeEventListener('keydown', key);
+      if (on) { $('.ph-ask__t', el).innerHTML = both({ ko: '소리 켜짐', en: 'Sound on' }); el.classList.add('is-done'); }
+      setTimeout(function () { el.classList.remove('is-on'); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 500); }, on ? 900 : 0);
+    }
+    function move(e) { mx = e.clientX; my = e.clientY; if (!shown) setTimeout(show, 0); if (!raf) raf = requestAnimationFrame(place); }
+    function pd(e) { down = e.isPrimary ? [e.clientX, e.clientY] : null; }
+    function pu(e) {
+      if (!down || !alive) return;
+      var moved = Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8; down = null;
+      if (moved || (e.target.closest && e.target.closest('.ph-sound'))) return;   // 끌기는 아님 · 머리글 [소리] 버튼은 그 버튼이 처리
+      window.PhSound.setOn(true);                                       // 누른 그 순간(사용자 제스처) 안에서 켠다
+      bye(true);
+    }
+    function key(e) { if (e.key === 'Escape') bye(false); }
+    window.addEventListener('mousemove', move, { passive: true });
+    window.addEventListener('pointerdown', pd, true);
+    window.addEventListener('pointerup', pu, true);
+    document.addEventListener('keydown', key);
+    if (window.PhSound.onChange) window.PhSound.onChange(function () { bye(window.PhSound.isOn()); });
+    eq = setInterval(dance, 90); dance();
+    setTimeout(function () { if (touch) show(); }, reduce ? 0 : 1200); // 폰: 첫 그림 · 막대가 올라온 뒤
+  })();
 })();

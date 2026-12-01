@@ -456,6 +456,14 @@ body.is-contact .ph-cgrid, body.is-contact .ph-cbiz { animation: phCIn .6s ease-
 body.is-contact .ph-cstep { animation: phCIn .35s ease-out 1.5s both; }
 @keyframes phCIn { from { opacity: 0; } to { opacity: 1; } }
 
+/* ---------- 소리 켜기 안내(12-01 · phantom.land 첫 화면의 'CLICK TO ENABLE SOUND') — 커서 옆을 따라다닌다(ph-ui.js soundAsk) ---------- */
+.ph-ask { position: fixed; left: 0; top: 0; z-index: 70; display: flex; align-items: center; gap: 10px; color: #fff; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .35s ease; text-shadow: 0 1px 8px rgba(0, 0, 0, .55); }
+.ph-ask.is-on { opacity: 1; }
+.ph-ask svg { flex: none; fill: #fff; }
+.ph-ask svg circle { transition: opacity .12s linear; }
+.ph-ask.is-touch { left: 50%; top: auto; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 64px); transform: translateX(-50%); padding: 10px 14px; border-radius: 999px; background: rgba(20, 20, 20, .72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); text-shadow: none; }
+.ph-ask.is-done svg circle { opacity: .95; }
+
 /* ---------- 좁은 화면 ---------- */
 @media (max-width: 1100px) {
   .ph-head { grid-template-columns: repeat(6, minmax(0, 1fr)); }
