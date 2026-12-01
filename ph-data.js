@@ -38,13 +38,13 @@ window.EYK_DATA = (function () {
       ]
     },
     {
-      id: 'ai-onieum-dream-challenge', date: '2026.11.24 — 2027.02.04', year: 2026, status: PLAN,
+      id: 'ai-onieum-dream-challenge', date: '2026.11.24 — 2027.02.04', year: 2026, status: LIVE,
       title: { ko: 'AI 온이음 DREAM 챌린지', en: 'AI Onieum DREAM Challenge' }, sub: { ko: 'BAZE AI 경진대회', en: 'BAZE AI competition' },
       href: 'https://dream-challenge.baze.cloud/',
       logo: 'logos/org-baze.svg', org: { text: 'BAZE', mark: 'logos/org-baze.svg' }, cat: C.comp, tags: ['ai', 'agent'],
       accent: '#ff8680', cover: { kind: 'brand', logo: 'logos/cover-baze.png', caption: { ko: 'AI 온이음 DREAM 챌린지', en: 'DREAM Challenge' }, bg: ['#2a1210', '#ff8680'] },
-      desc: { ko: '교육부와 한국장학재단이 주최하는 AI 경진대회입니다. AI 온이음 고등학생이 BAZE로 AI 에이전트(Track A) 또는 AI 웹앱(Track B)을 직접 만들어 주변과 사회의 문제를 해결합니다. 2026년 12월 31일 접수 마감에 맞춰 출품작을 준비해 참가할 예정입니다.',
-              en: 'An AI competition hosted by the Ministry of Education and the Korea Student Aid Foundation. AI Onieum high-school students use BAZE to build an AI agent (Track A) or an AI web app (Track B) that solves problems around them and in society. Preparing an entry for the December 31, 2026 deadline.' },
+      desc: { ko: '교육부와 한국장학재단이 주최하는 AI 경진대회입니다. AI 온이음 고등학생이 BAZE로 AI 에이전트(Track A) 또는 AI 웹앱(Track B)을 직접 만들어 주변과 사회의 문제를 해결합니다. 2026년 12월 31일 접수 마감에 맞춰 출품작을 준비하고 있습니다.',
+              en: 'An AI competition hosted by the Ministry of Education and the Korea Student Aid Foundation. AI Onieum high-school students use BAZE to build an AI agent (Track A) or an AI web app (Track B) that solves problems around them and in society. Currently preparing an entry for the December 31, 2026 deadline.' },
       credits: [
         { k: { ko: '주최 · 주관', en: 'Hosted by' }, v: [
           { href: 'https://www.moe.go.kr/', img: 'logos/org-moe-white.svg', w: 47, h: 18, cls: 'is-lg', alt: '교육부' },
@@ -66,7 +66,7 @@ window.EYK_DATA = (function () {
       ]
     },
     {
-      id: 'daegu-local-ai-ground', date: { ko: '2026.11 — 현재', en: '2026.11 — Now' }, year: 2026, status: LIVE,
+      id: 'daegu-local-ai-ground', date: { ko: '2026.11 — 현재', en: '2026.11 — Now' }, year: 2026,
       title: { ko: '지역문제 해결형 AI 활용 경진대회', en: 'Local Problem-Solving AI Competition' }, sub: { ko: '대구 로컬 AI그라운드', en: 'Daegu Local AI Ground' },
       href: 'https://www.dgucenter.or.kr/bbs/board.php?bo_table=notice&wr_id=744',
       badge: { ko: '대구', en: 'DG' }, org: { img: 'logos/org-daegu.png', w: 80, h: 18, text: '대구광역시' }, cat: C.comp, tags: ['ai', 'team'],
