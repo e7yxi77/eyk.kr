@@ -541,11 +541,14 @@
 
   /* ---------- 음악 2 · 3: 그루브(12-01 · 참고 사이트처럼 화면마다 다른 곡 — 소리 파일 없이 직접 합성) ----------
      house = 이력 상세(프로젝트): 116BPM · 포 온 더 플로어 킥 · 2 · 4 박 클랩 · 오프비트 햇 · 오프비트 베이스 · 코드 스탭 · 16분 아르페지오
-     lofi  = 소개: 80BPM 스윙 · FM 일렉트릭 피아노 화음 · 붐뱁 드럼 · 펜타토닉 짧은 구절 · 바이닐 잡음 · 느린 음정 흔들림
+     wave  = 소개(12-02 사용자 "소개 페이지에 다른 음악" → 신스웨이브를 고름): 100BPM · 1 · 3 박 킥 · 2 · 4 박 게이트 리버브 스네어 ·
+             8분 옥타브 베이스 · 두 겹 톱니 패드(킥마다 살짝 숨쉼) · 16분 아르페지오 · 미끄러지는 리드 · 구간 끝 탐 필인
+     lofi  = 12-01 ~ 12-02 소개 곡(지금은 안 씀 · 되돌릴 때 makeEngine 에서 'wave' → 'lofi'): 80BPM 스윙 · FM 일렉트릭 피아노 · 붐뱁 · 바이닐 잡음
      화음 v = 근음 없는 보이싱(MIDI) · b = 베이스 · r8 = 마디 뒤 절반에 바뀌는 보이싱(서스4 → 3도) */
   var GV = {                                      // 층 크기(선형) — 오프라인 렌더로 재어 앰비언트와 비슷한 크기로 맞춘 값
     house: { kick: 0.265, clap: 0.094, hat: 0.023, ohat: 0.035, bass: 0.078, stab: 0.02, pad: 0.0094, arp: 0.039, rise: 0.039 },
-    lofi:  { kick: 0.213, snare: 0.078, hat: 0.0185, bass: 0.078, ep: 0.03, mel: 0.021, hiss: 0.0085, crack: 0.0355 }
+    lofi:  { kick: 0.213, snare: 0.078, hat: 0.0185, bass: 0.078, ep: 0.03, mel: 0.021, hiss: 0.0085, crack: 0.0355 },
+    wave:  { kick: 0.25, snare: 0.085, tom: 0.07, hat: 0.019, ohat: 0.028, bass: 0.07, pad: 0.0105, arp: 0.034, lead: 0.03, rise: 0.034 }
   };
   var GROOVE = {
     house: {
@@ -577,13 +580,34 @@
         thin: { kick: 0, snare: 0, hat: 0.55, bass: 0.75, ep: 1, mel: 0.9, prog: 0, bars: [4] }
       },
       flow: { main: [['turn', 2], ['main', 1], ['thin', 1]], turn: [['main', 3], ['thin', 1]], thin: [['main', 2], ['turn', 1]] }
+    },
+    wave: {
+      bpm: 100, swing: 0, first: 'cruise',
+      prog: [
+        [{ n: 'Am(add9)', b: 45, v: [57, 60, 64, 71] }, { n: 'Fmaj9', b: 41, v: [57, 60, 64, 67] },
+         { n: 'Cmaj7', b: 36, v: [55, 59, 64, 67] }, { n: 'G(add9)', b: 43, v: [55, 59, 62, 69] }],
+        [{ n: 'Fmaj9', b: 41, v: [57, 60, 64, 67] }, { n: 'G(add9)', b: 43, v: [55, 59, 62, 69] },
+         { n: 'Am(add9)', b: 45, v: [57, 60, 64, 71] }, { n: 'Em7', b: 40, v: [55, 59, 62, 64] }]
+      ],
+      sect: {
+        cruise: { kick: 1, snare: 1, hat: 0.7, bass: 1, pad: 1, arp: 0.85, lead: 0, prog: 0, bars: [8] },
+        drive:  { kick: 1, snare: 1, hat: 1, bass: 1, pad: 1, arp: 1, lead: 0.85, prog: 1, bars: [8] },
+        glide:  { kick: 0, snare: 0, hat: 0, bass: 0.6, pad: 1.35, arp: 0.8, lead: 0.5, prog: 0, bars: [4], rise: 1 }
+      },
+      flow: { cruise: [['drive', 3], ['glide', 1]], drive: [['cruise', 2], ['glide', 2]], glide: [['drive', 2], ['cruise', 1]] }
     }
   };
+  var LEADR = [                                                                            // 신스웨이브 리드 리듬(두 마디 · [16분 자리, 길이])
+    [[0, 4], [4, 4], [8, 6], [14, 2], [16, 8], [24, 6]],
+    [[0, 6], [6, 2], [8, 4], [12, 4], [16, 6], [22, 2], [24, 8]],
+    [[2, 2], [4, 4], [8, 8], [18, 2], [20, 4], [24, 8]]
+  ];
   var STABS = [[0, 3, 6, 10, 12], [3, 6, 11, 14], [0, 6, 10, 14], [0, 3, 8, 11, 14]];   // 스탭 리듬(16분 자리)
   var PENTA = [69, 72, 74, 76, 79, 81, 84];                                               // 로파이 구절: C 장조 펜타토닉
 
   function Groove(c, G, kind, seed, low, rt) {
-    var K = GROOVE[kind], V = GV[kind], R = rng(seed), RG = Reg(G.bend), MAXN = low ? 110 : 170, ST = 60 / K.bpm / 4, HOUSE = kind === 'house';
+    var K = GROOVE[kind], V = GV[kind], R = rng(seed), RG = Reg(G.bend), MAXN = low ? 110 : 170, ST = 60 / K.bpm / 4, HOUSE = kind === 'house', WAVE = kind === 'wave';
+    var BRIGHT = HOUSE || WAVE;                   // 하우스 · 신스웨이브는 고음을 깎지 않는다
     var P = !!c.createStereoPanner, S = null;
     rt = rt || function () { return 1; };
     function rf(a, b) { return a + (b - a) * R(); }
@@ -603,33 +627,57 @@
 
     /* 버스: 층 → (건조 · 잔향 · 딜레이) → 음악 페이드 앞 */
     var X = { dry: gain(0, G.mDry), rev: gain(0, G.mRev), dly: gain(0, G.mDly) };
-    var dryIn = HOUSE ? X.dry : filt('lowpass', 6500, 0.5, X.dry);              // 로파이: 고음을 조금 깎는다
-    var pump = gain(1, dryIn);                                                    // 하우스: 킥마다 숨쉬기(베이스 · 스탭 · 패드)
-    var drums = gain(1, dryIn); drums.connect(gain(HOUSE ? 0.06 : 0.1, X.rev));
+    var dryIn = BRIGHT ? X.dry : filt('lowpass', 6500, 0.5, X.dry);             // 로파이: 고음을 조금 깎는다
+    var pump = gain(1, dryIn);                                                    // 하우스 · 신스웨이브: 킥마다 숨쉬기(베이스 · 스탭 · 패드)
+    var drums = gain(1, dryIn); drums.connect(gain(HOUSE ? 0.06 : WAVE ? 0.12 : 0.1, X.rev));
     var hatPan = [pan(0.28, drums), pan(-0.22, drums)];
-    var drSend = gain(HOUSE ? 0.3 : 0.22, X.rev);                                 // 클랩 · 스네어 잔향
-    var bassBus = filt('highpass', 32, 0.7, HOUSE ? pump : dryIn);
-    var padLP = filt('lowpass', 1500, 0.6, pump); padLP.connect(gain(0.6, X.rev));
-    var tonal = gain(1, pump); tonal.connect(gain(0.28, X.rev)); tonal.connect(gain(HOUSE ? 0.22 : 0.16, X.dly));
+    var drSend = gain(HOUSE ? 0.3 : WAVE ? 0.5 : 0.22, X.rev);                   // 클랩 · 스네어 잔향(신스웨이브는 크게)
+    var bassBus = filt('highpass', 32, 0.7, BRIGHT ? pump : dryIn);
+    var padLP = filt('lowpass', WAVE ? 2300 : 1500, 0.6, pump); padLP.connect(gain(WAVE ? 0.5 : 0.6, X.rev));
+    var pPan = WAVE ? [-0.5, -0.17, 0.17, 0.5].map(function (v) { return pan(v, padLP); }) : null;   // 신스웨이브 패드: 음마다 좌우로 펼침
+    var tonal = gain(1, pump); tonal.connect(gain(0.28, X.rev)); tonal.connect(gain(HOUSE ? 0.22 : WAVE ? 0.3 : 0.16, X.dly));
     var tPan = [-0.45, -0.15, 0.15, 0.45].map(function (v) { return pan(v, tonal); });
     var lead = gain(1, dryIn); lead.connect(gain(0.4, X.rev)); lead.connect(gain(0.5, X.dly));
     var lPan = [-0.35, 0.35].map(function (v) { return pan(v, lead); });
     var epBus = null;
-    if (!HOUSE) { epBus = gain(0.88, tonal); }                                    // 로파이: 일렉트릭 피아노(떨림은 start 에서)
+    if (!BRIGHT) { epBus = gain(0.88, tonal); }                                   // 로파이: 일렉트릭 피아노(떨림은 start 에서)
 
     /* ---------- 악기 ---------- */
     function kick(t, vel) {
       var o = c.createOscillator(), g = c.createGain(), n = c.createBufferSource(), hp = c.createBiquadFilter(), gc = c.createGain();
       o.type = 'sine';
-      o.frequency.setValueAtTime(HOUSE ? 150 : 118, t); o.frequency.exponentialRampToValueAtTime(HOUSE ? 46 : 44, t + (HOUSE ? 0.09 : 0.11));
-      env(g, t, 0.002, V.kick * vel, HOUSE ? 0.13 : 0.17);
+      o.frequency.setValueAtTime(HOUSE ? 150 : WAVE ? 140 : 118, t); o.frequency.exponentialRampToValueAtTime(HOUSE ? 46 : WAVE ? 48 : 44, t + (HOUSE ? 0.09 : WAVE ? 0.08 : 0.11));
+      env(g, t, 0.002, V.kick * vel, HOUSE ? 0.13 : WAVE ? 0.16 : 0.17);
       n.buffer = G.white; hp.type = 'highpass'; hp.frequency.value = 1800; hp.Q.value = 0.7;
       env(gc, t, 0.0008, V.kick * 0.22 * vel, 0.004);
       o.connect(g); g.connect(drums); n.connect(hp); hp.connect(gc); gc.connect(drums);
       n.start(t, R() * 1.5, 0.03); o.start(t); o.stop(t + 1);
       hold(RG, [n, o], [o, g, n, hp, gc], null, [o.detune, n.detune]);
-      if (HOUSE) { var p = pump.gain; p.setTargetAtTime(0.42, t, 0.008); p.setTargetAtTime(1, t + 0.07, 0.11); }
+      if (BRIGHT) { var p = pump.gain; p.setTargetAtTime(HOUSE ? 0.42 : 0.62, t, 0.008); p.setTargetAtTime(1, t + 0.07, HOUSE ? 0.11 : 0.16); }
       S.n.kick++;
+    }
+    function gsnare(t, vel) {                     // 신스웨이브 스네어: 잡음이 짧게 머물다 뚝 끊긴다(80년대 게이트 리버브 결) + 몸통
+      var n = c.createBufferSource(), hp = c.createBiquadFilter(), bp = c.createBiquadFilter(), g = c.createGain(), o = c.createOscillator(), go = c.createGain(), A = V.snare * vel;
+      n.buffer = G.white; hp.type = 'highpass'; hp.frequency.value = 350; hp.Q.value = 0.6; bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = 0.45;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(A, t + 0.0015);
+      g.gain.setTargetAtTime(A * 0.42, t + 0.002, 0.035);                         // 머묾
+      g.gain.setTargetAtTime(0, t + 0.2, 0.012);                                  // 문이 닫힘
+      o.type = 'triangle'; o.frequency.setValueAtTime(205, t); o.frequency.exponentialRampToValueAtTime(168, t + 0.07);
+      env(go, t, 0.001, A * 0.6, 0.05);
+      n.connect(hp); hp.connect(bp); bp.connect(g); g.connect(drums); g.connect(drSend); o.connect(go); go.connect(drums); go.connect(drSend);
+      o.start(t); o.stop(t + 0.35); n.start(t, R() * 1.5, 0.4);
+      hold(RG, [o, n], [n, hp, bp, g, o, go], null, [n.detune, o.detune]);
+      S.n.snare++;
+    }
+    function tom(t, f, vel) {                     // 신스웨이브 구간 끝 필인: 내려가는 사인 + 약한 잡음
+      if (RG.live > MAXN) return;
+      var o = c.createOscillator(), g = c.createGain(), A = V.tom * vel;
+      o.type = 'sine'; o.frequency.setValueAtTime(f * 1.5, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.04); o.frequency.exponentialRampToValueAtTime(f * 0.7, t + 0.35);
+      env(g, t, 0.002, A, 0.16);
+      o.connect(g); g.connect(drums); g.connect(drSend);
+      o.start(t); o.stop(t + 1);
+      hold(RG, [o], [o, g], null, [o.detune]);
+      S.n.tom++;
     }
     function clap(t, vel) {                       // 잡음 세 번 톡톡 + 꼬리
       var n = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain(), A = V.clap * vel, k, tk;
@@ -656,7 +704,7 @@
     function hat(t, vel, open) {
       if (RG.live > MAXN) return;
       var n = c.createBufferSource(), hp = c.createBiquadFilter(), g = c.createGain();
-      n.buffer = G.white; hp.type = 'highpass'; hp.frequency.value = HOUSE ? (open ? 7000 : 8600) : 5200; hp.Q.value = 0.8;
+      n.buffer = G.white; hp.type = 'highpass'; hp.frequency.value = HOUSE ? (open ? 7000 : 8600) : WAVE ? (open ? 6400 : 7800) : 5200; hp.Q.value = 0.8;
       env(g, t, 0.001, (open ? V.ohat : V.hat) * vel, open ? 0.055 : 0.016);
       n.connect(hp); hp.connect(g); g.connect(hatPan[open ? 0 : 1]);
       n.start(t, R() * 1.8, open ? 0.4 : 0.12);
@@ -667,11 +715,12 @@
       var f = mtof(m), o = c.createOscillator(), o2 = c.createOscillator(), lp = c.createBiquadFilter(), g2 = c.createGain(), g = c.createGain(), A = V.bass * vel;
       o.setPeriodicWave(G.wv.sub); o.frequency.value = f;
       if (HOUSE) { o2.setPeriodicWave(G.wv.saw); lp.Q.value = 3; lp.frequency.setValueAtTime(950, t); lp.frequency.setTargetAtTime(300, t + 0.003, 0.06); g2.gain.value = 0.35; }
+      else if (WAVE) { o2.setPeriodicWave(G.wv.saw); lp.Q.value = 2.2; lp.frequency.setValueAtTime(1500, t); lp.frequency.setTargetAtTime(420, t + 0.003, 0.07); g2.gain.value = 0.5; }
       else { o2.type = 'triangle'; lp.Q.value = 0.6; lp.frequency.value = 700; g2.gain.value = 0.3; }
       o2.frequency.value = f; lp.type = 'lowpass';
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(A, t + (HOUSE ? 0.006 : 0.012));
-      g.gain.setTargetAtTime(A * (HOUSE ? 0.55 : 0.7), t + 0.012, HOUSE ? 0.08 : 0.4);
-      g.gain.setTargetAtTime(0, t + len, HOUSE ? 0.03 : 0.08);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(A, t + (HOUSE ? 0.006 : WAVE ? 0.005 : 0.012));
+      g.gain.setTargetAtTime(A * (HOUSE ? 0.55 : WAVE ? 0.6 : 0.7), t + 0.012, HOUSE ? 0.08 : WAVE ? 0.12 : 0.4);
+      g.gain.setTargetAtTime(0, t + len, BRIGHT ? 0.03 : 0.08);
       o.connect(g); o2.connect(lp); lp.connect(g2); g2.connect(g); g.connect(bassBus);
       var e = t + len + 0.5; o.start(t); o2.start(t); o.stop(e); o2.stop(e);
       hold(RG, [o, o2], [o, o2, lp, g2, g], null, [o.detune, o2.detune]);
@@ -701,9 +750,38 @@
         hold(RG, [o], [o, g], null, [o.detune]);
       }
     }
-    function pluck(t, m, vel) {                   // 하우스 16분 아르페지오
+    function wpad(t, notes, lvl, len) {           // 신스웨이브 바닥 화음: 음마다 톱니 둘(±10센트 · 폰은 하나) · 천천히 들어온다
+      if (lvl < 0.05) return;
+      for (var i = 0; i < notes.length; i++) {
+        var f = mtof(notes[i]), g = c.createGain(), A = V.pad * lvl * (low ? 1.6 : 1), oo = [], k;
+        for (k = 0; k < (low ? 1 : 2); k++) {
+          var o = c.createOscillator(); o.setPeriodicWave(G.wv.saw); o.frequency.value = f; o.detune.value = low ? 0 : (k ? 10 : -10) + rf(-2, 2);
+          o.connect(g); oo.push(o);
+        }
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(A, t + 0.28); g.gain.setTargetAtTime(A * 0.8, t + 0.28, 0.6); g.gain.setTargetAtTime(0, t + len, 0.22);
+        g.connect(pPan[i % pPan.length]);
+        for (k = 0; k < oo.length; k++) { oo[k].start(t); oo[k].stop(t + len + 1.4); }
+        hold(RG, oo, oo.concat([g]), null, oo.map(function (x) { return x.detune; }));
+      }
+      S.n.pad++;
+    }
+    function leadNote(t, m, sec, vel) {           // 신스웨이브 리드(이름 주의: lead 는 위의 버스 이름): 톱니 + 속 빈 삼각 · 앞 음에서 미끄러져 들어오고 늦게 떨림
+      var f = mtof(m), f0 = S.lm && Math.abs(S.lm - m) <= 7 ? mtof(S.lm) : f, o1 = c.createOscillator(), o2 = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain();
+      var lfo = c.createOscillator(), lg = c.createGain(), A = V.lead * vel, e = t + sec + 0.9;
+      o1.setPeriodicWave(G.wv.saw); o2.setPeriodicWave(G.wv.hol); o1.detune.value = -7; o2.detune.value = 7;
+      [o1, o2].forEach(function (o) { o.frequency.setValueAtTime(f0, t); if (f0 !== f) o.frequency.exponentialRampToValueAtTime(f, t + 0.06); });
+      lp.type = 'lowpass'; lp.Q.value = 1.2; lp.frequency.setValueAtTime(Math.min(8000, f * 5), t); lp.frequency.setTargetAtTime(Math.min(6000, f * 3), t + 0.01, 0.3);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(A, t + 0.018); g.gain.setTargetAtTime(A * 0.75, t + 0.02, 0.25); g.gain.setTargetAtTime(0, t + sec, 0.1);
+      lfo.frequency.value = 5.2; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(0, t + 0.22); lg.gain.linearRampToValueAtTime(13, t + 0.6);   // 떨림 ±13센트
+      lfo.connect(lg); lg.connect(o1.detune); lg.connect(o2.detune);
+      o1.connect(lp); o2.connect(lp); lp.connect(g); g.connect(lPan[R() < 0.5 ? 0 : 1]);
+      lfo.start(t); o1.start(t); o2.start(t); lfo.stop(e); o1.stop(e); o2.stop(e);
+      hold(RG, [lfo, o1, o2], [lfo, lg, o1, o2, lp, g], null, [o1.detune, o2.detune]);
+      S.lm = m; S.n.lead++;
+    }
+    function pluck(t, m, vel) {                   // 하우스 · 신스웨이브 16분 아르페지오
       if (RG.live > MAXN) return;
-      var f = mtof(m), o = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain(), dec = rf(0.09, 0.15);
+      var f = mtof(m), o = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain(), dec = WAVE ? rf(0.11, 0.17) : rf(0.09, 0.15);
       o.setPeriodicWave(G.wv.plk); o.frequency.value = f; o.detune.value = rf(-4, 4);
       lp.type = 'lowpass'; lp.Q.value = 1.6; lp.frequency.setValueAtTime(Math.min(9000, f * (3 + 4 * vel)), t); lp.frequency.setTargetAtTime(Math.max(f * 1.2, 500), t + 0.004, 0.08);
       env(g, t, 0.003, V.arp * vel, dec);
@@ -754,7 +832,7 @@
       hold(RG, [n], [n, bp, g], null, [n.detune]);
     }
     function longOn(t) {                          // 로파이: 바이닐(쉬 · 톡톡) · 피아노 떨림 · 테이프 흔들림
-      if (HOUSE) return;
+      if (BRIGHT) return;
       var h = c.createBufferSource(), hl = c.createBiquadFilter(), hg = c.createGain();
       h.buffer = G.pink; h.loop = true; h.loopStart = 0; h.loopEnd = G.pink.le;
       hl.type = 'lowpass'; hl.frequency.value = 5000; hl.Q.value = 0.5;
@@ -783,8 +861,8 @@
       S.hist.push(name); if (S.hist.length > 32) S.hist.shift();
     }
     function start(t0) {
-      S = { step: 0, t: t0, bar: -1, left: 0, sect: '', p: null, ch: null, name: '', sp: 0, ap: 0, ep: [], ph: [], re: 10, kv: false, last: false,
-            hist: [], n: { kick: 0, clap: 0, snare: 0, hat: 0, bass: 0, stab: 0, arp: 0, ep: 0, mel: 0 } };
+      S = { step: 0, t: t0, bar: -1, left: 0, sect: '', p: null, ch: null, name: '', sp: 0, ap: 0, ep: [], ph: [], re: 10, kv: false, last: false, lm: 0, fill: false,
+            hist: [], n: { kick: 0, clap: 0, snare: 0, tom: 0, hat: 0, bass: 0, stab: 0, pad: 0, arp: 0, ep: 0, mel: 0, lead: 0 } };
       setSect(K.first);
       longOn(t0);
     }
@@ -801,7 +879,7 @@
         if (k === 0) bar();
         if (!silent) {
           var sw = k % 2 ? K.swing * ST / rt(t) : 0;
-          if (HOUSE) house(k, t + sw); else lofi(k, t + sw);
+          if (HOUSE) house(k, t + sw); else if (WAVE) synth(k, t + sw); else lofi(k, t + sw);
         }
       } finally { S.step = s + 1; S.t += ST / rt(S.t); }     // 악기에서 오류가 나도 박은 넘어간다
     }
@@ -813,7 +891,19 @@
       S.ch = pr[bi]; S.nx = (S.last ? K.prog[0] : pr)[(bi + 1) % 4]; S.name = S.ch.n;
       if (R() < 0.25) S.sp = ri(0, STABS.length - 1);
       S.re = pick([6, 7, 10, 11]); S.kv = R() < 0.4;
-      if (!HOUSE && S.p.mel && S.bar % 2 === 0 && R() < S.p.mel) phrase();
+      if (!BRIGHT && S.p.mel && S.bar % 2 === 0 && R() < S.p.mel) phrase();
+      if (WAVE) {
+        if (S.p.lead && S.bar % 2 === 0 && !S.ph.length && R() < S.p.lead) leadPhrase();
+        S.fill = S.last && S.p.snare && R() < 0.75;                              // 구간 마지막 마디: 탐 필인
+      }
+    }
+    function leadPhrase() {                       // 두 마디: 리듬 틀 하나 + 펜타토닉에서 한두 칸씩 걷기 · 끝 음은 길게
+      var rh = pick(LEADR), i = ri(1, 4), s0 = S.step, out = [];
+      for (var q = 0; q < rh.length; q++) {
+        out.push({ s: s0 + rh[q][0], m: PENTA[i], len: rh[q][1] });
+        i = clamp(i + pick([-2, -1, -1, 0, 1, 1, 2]), 0, PENTA.length - 2);
+      }
+      S.ph = out;
     }
     function phrase() {                           // 두 마디 안에 3~6 음, 펜타토닉에서 한두 칸씩 걷는다
       var pos = [2, 3, 6, 8, 10, 11, 14, 16, 19, 22, 24, 26], n = ri(3, 6), i = ri(1, 4), out = [], at = ri(0, 2), s0 = S.step;
@@ -853,6 +943,26 @@
       }
       if (p.ep && (k === 0 || (k === S.re && R() < 0.7))) epChord(t, ch.v, k === 0 ? 1 : 0.6);
       while (S.ph.length && S.ph[0].s <= S.step) { var q = S.ph.shift(); if (q.s === S.step) bell(t, q.m, rf(0.7, 1)); }
+    }
+    function synth(k, t) {                        // 신스웨이브 한 칸(16분)
+      var p = S.p, ch = S.ch, v = ch.v, fill = S.fill && k >= 12;
+      if (p.kick && (k === 0 || k === 8 || (k === 10 && S.kv))) kick(t, k === 0 ? 1 : 0.9);
+      if (p.snare && (k === 4 || (k === 12 && !fill))) gsnare(t, rf(0.92, 1));
+      if (fill) tom(t, [196, 165, 131, 110][k - 12], k === 15 ? 1 : 0.85);
+      if (p.hat) {
+        if (k === 14 && !fill && R() < 0.5) hat(t, p.hat * 0.8, true);
+        else if (k % 2 === 0) hat(t, p.hat * (k % 4 === 2 ? 0.75 : 0.5) * rf(0.8, 1), false);
+        else if (p.hat >= 1 && R() < 0.7) hat(t, 0.32 * rf(0.7, 1), false);
+      }
+      if (p.bass && k % 2 === 0) bass(t, ch.b + (k % 4 === 2 ? 12 : 0), p.bass * (k % 4 === 0 ? 1 : 0.82) * rf(0.92, 1), ST * 1.7);
+      if (k === 0) wpad(t, v, p.pad, 16 * ST / rt(t));
+      if (p.arp > 0.04 && R() < p.arp * (0.72 + 0.28 * ACC[k])) {
+        var pool = [v[0] + 12, v[1] + 12, v[2] + 12, v[3] + 12, v[2] + 24, v[1] + 24];
+        pluck(t, pool[S.ap % pool.length], 0.55 + 0.45 * ACC[k]);
+      }
+      S.ap++;
+      while (S.ph.length && S.ph[0].s <= S.step) { var q = S.ph.shift(); if (q.s === S.step) leadNote(t, q.m, q.len * ST / rt(t), rf(0.85, 1)); }
+      if (p.rise && S.last && k === 0) rise(t, 16 * ST / rt(t));
     }
     function stop(t) { killAll(RG, t); S = null; }
     function info() {
@@ -987,7 +1097,7 @@
     return B;
   }
   function makeEngine(c, G, name, seed, low, rt) {
-    return name === 'grid' ? Engine(c, G, seed, low, rt) : Groove(c, G, name === 'project' ? 'house' : 'lofi', seed, low, rt);
+    return name === 'grid' ? Engine(c, G, seed, low, rt) : Groove(c, G, name === 'project' ? 'house' : 'wave', seed, low, rt);   // 소개 = 신스웨이브(12-02 · 전에는 'lofi')
   }
 
   var on = loadOn(), ctx = null, G = null, UR = Reg(), meter = null, fM = null, fV = null, RB = null, seedBase = 0;
