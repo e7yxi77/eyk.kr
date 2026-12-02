@@ -192,8 +192,10 @@ window.EYK_DATA = (function () {
     {
       id: 'hacking-security-specialist', date: '2025.09.18', year: 2025,
       title: { ko: '해킹보안전문가 (민간)', en: 'Hacking Security Specialist' },
-      badge: { ko: '해', en: 'H' }, org: { text: { ko: '민간 자격', en: 'Private cert.' } }, cat: C.cert, tags: ['security'],
-      accent: '#00e5a8', cover: { kind: 'type', bg: ['#002419', '#00e5a8'], word: 'CERT' },
+      // 12-02 사용자 "한국자격증협회 로고로 · 사이트로 이거" — 링크는 광고 추적 꼬리(utm · gclid 등)를 뗀 과정 안내 주소 · 로고는 협회 공식 마크(남색 반쪽 → 흰색)
+      href: 'https://korea-kca.com/home/curriculum/info.php?item=606',
+      logo: 'logos/org-kca.png', org: { text: { ko: '한국자격증협회', en: 'KCA' }, mark: 'logos/org-kca.png' }, cat: C.cert, tags: ['security'],
+      accent: '#2d5bd2', cover: { kind: 'brand', logo: 'logos/org-kca.png', caption: { ko: '해킹보안전문가', en: 'Hacking Security Specialist' }, bg: ['#020a1e', '#2d5bd2'] },
       desc: { ko: '해킹·보안 분야 민간 자격증을 취득했습니다.', en: 'Earned a private certification in hacking and security.' }
     },
     {
