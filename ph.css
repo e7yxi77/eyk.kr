@@ -366,12 +366,6 @@ html[lang="ko"] .ph-stack__g h3 { font-family: var(--ko); }
 .ph-chips2 { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .ph-chips2 li { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 15px 0 12px; border-radius: 999px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); font: 500 15px/1 var(--sans); }
 .ph-chips2 img { width: 18px; height: 18px; filter: invert(1); }    /* 색 지정 없는 검은 아이콘 → 흰색 */
-/* 사업자 정보 */
-.ph-biz { display: flex; align-items: center; gap: 16px; }
-.ph-biz img { height: 36px; width: auto; }
-.ph-biz h3 { margin: 0 0 4px; font: 800 30px/1 var(--ko); letter-spacing: -.04em; }
-.ph-biz p { margin: 0; color: var(--ink-2); }
-.ph-kv--3 { margin-top: 32px; }
 /* 목표 — 큰 목표 하나 + 줄 목록 */
 .ph-gtop { display: grid; gap: 18px; }
 .ph-gtop__t { margin: 0; font: 800 clamp(44px, 6.4vw, 104px)/1 var(--sans); letter-spacing: -.055em; text-transform: uppercase; }
@@ -387,28 +381,35 @@ html[lang="ko"] .ph-glist strong, html[lang="ko"] .ph-glist p { font-family: var
 .ph-glist strong a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .ph-glist p { margin: 0; font: 500 16px/1.55 var(--sans); color: rgba(255, 255, 255, .68); }
 
-/* 소개 바닥(12-01 새 판 — 사용자 "하단 다시 디자인"): 위 칸들과 같은 가는 줄 틀 · 큰 메일 · 정보 세 줄 · 화면 폭 큰 글자 */
-.ph-foot { margin: 180px var(--pad) 0; padding: 22px 0 132px; border-top: 1px solid var(--rule); overflow: hidden; }   /* 큰 글자가 글꼴 늦게 들어와 넓어져도 옆으로 밀리지 않게 */
-.ph-foot__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 48px; }
-.ph-foot__cta { grid-column: 1 / span 6; display: grid; gap: 20px; align-content: start; justify-items: start; }
-.ph-foot__k { margin: 0; color: var(--ink-2); }
-.ph-foot__mail { padding-bottom: 10px; border-bottom: 2px solid rgba(255, 255, 255, .18); font: 700 clamp(34px, 4.4vw, 68px)/1 var(--sans); letter-spacing: -.045em; text-decoration: none; transition: border-color .3s; }
-.ph-foot__mail:hover { border-color: #fff; }
-.ph-foot__lead { margin: 0; font: 600 17px/1.5 var(--sans); color: rgba(255, 255, 255, .7); }
-html[lang="ko"] .ph-foot__lead { font-family: var(--ko); }
-.ph-foot__info { grid-column: 8 / -1; margin: 0; display: grid; gap: 18px; }
-.ph-foot__info > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .12); }
-.ph-foot__info dt { padding-top: 3px; color: var(--ink-3); }
-.ph-foot__info dd { margin: 0; display: grid; gap: 4px; justify-items: start; font: 500 15px/1.55 var(--ko); color: rgba(255, 255, 255, .86); }
-.ph-foot__info a { text-decoration: none; }
-.ph-foot__info a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.ph-foot__word { margin: 120px 0 0; font: 800 calc((100vw - 2 * var(--pad)) / 3.66)/.8 var(--sans); letter-spacing: -.065em; white-space: nowrap; color: #fff; }   /* 글자 폭 = 화면 폭(여백 뺀) */
-.ph-foot__word .y { color: #2f62ff; }                                   /* 로고의 파란 Y */
-.ph-foot__bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 0; color: var(--ink-3); text-transform: none; }   /* 12-02: 바닥은 이 한 줄만 */
+/* 소개 바닥(12-02 사용자 "footer 디자인 이런 식으로" — DSSI 소개 페이지 바닥 결): 가는 줄 · 현재 위치 · 네 칸 목록 · 줄 · 저작권
+   사업자 정보는 이 바닥의 넷째 칸에만(위 구역에서 옮김) */
+.ph-foot { margin: 160px var(--pad) 0; padding: 0 0 132px; font: 400 13px/1.55 var(--ko); color: var(--ink-2); }
+.ph-foot a { color: inherit; text-decoration: none; }
+.ph-foot__crumb { display: flex; align-items: center; gap: 12px; padding: 16px 0; border-top: 1px solid var(--rule); color: rgba(255, 255, 255, .82); }
+.ph-foot__crumb svg { width: 7px; height: 11px; flex: none; color: var(--ink-3); }
+.ph-foot__home { display: inline-flex; }
+.ph-foot__home img { height: 18px; width: auto; }
+.ph-foot__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px var(--gap); padding-top: 6px; }
+.ph-fcol { min-width: 0; }
+.ph-fcol__h { margin: 0 0 12px; font: 600 13px/1.4 var(--ko); color: #fff; }
+html[lang="en"] .ph-fcol__h { font-family: var(--sans); }
+.ph-fcol__l + .ph-fcol__h { margin-top: 28px; }
+.ph-fcol__l { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.ph-fcol__l li { overflow-wrap: anywhere; }
+.ph-fcol__l a { transition: color .2s; }
+@media (hover: hover) and (pointer: fine) { .ph-fcol__l a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; } }
+.ph-fcol__name { font-weight: 600; color: #fff; }
+.ph-fcol__sub { margin-left: 4px; font: 500 11px/1 var(--mono); color: var(--ink-3); }
+.ph-fcol a[href^="tel"] { white-space: nowrap; }
+.ph-fcopy { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .1); color: #fff; font: 600 12px/1 var(--ko); cursor: pointer; transition: background .2s; }
+html[lang="en"] .ph-fcopy { font-family: var(--sans); }
+@media (hover: hover) and (pointer: fine) { .ph-fcopy:hover { background: rgba(255, 255, 255, .18); } }
+.ph-fcopy .done, .ph-fcopy.is-done .idle { display: none; }
+.ph-fcopy.is-done .done { display: inline; }
+.ph-foot__bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--ink-3); text-transform: none; }
 .ph-foot__bottom p { margin: 0; line-height: 1.7; }
 .ph-foot__bottom .ph-credit { text-align: right; }
 .ph-foot__bottom a { color: var(--ink-2); }
-
 /* ---------- 문의 창(12-01 · phantom.land/contact 짜임 · 움직임 — 사용자 "contact 눌렀을 때 이 사이트랑 동일하게")
    열리면: 배경 흐림(0.6초) · 제목은 화면 가운데 → 0.65초 뒤 제자리로 미끄러짐(0.65초 · ph-ui.js) · 카드 1초 뒤 흐리게 나타남(0.6초) · 이름표 1.5초 뒤 ---------- */
 .ph-modal {
@@ -588,9 +589,9 @@ html.intro .ph-dock { animation-play-state: paused; }                /* 아래 �
   .ph-glist li p { grid-column: 2; }
   .ph-glist strong { font-size: 20px; }
   .ph-foot { margin-top: 110px; padding-bottom: 120px; }
-  .ph-foot__cta, .ph-foot__info { grid-column: 1 / -1; }
-  .ph-foot__info > div { grid-template-columns: 1fr; gap: 6px; }
-  .ph-foot__word { margin-top: 72px; }
+  .ph-foot__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; }
+  .ph-fcol:last-child { grid-column: 1 / -1; }
+  .ph-fcol__l a { display: inline-block; padding: 4px 0; }
   .ph-foot__bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
   .ph-foot__bottom .ph-credit { text-align: left; }
   .ph-modal__x { top: 14px; right: 12px; width: 46px; height: 46px; }

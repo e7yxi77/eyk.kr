@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="ph.css?v=1c2f5b2dd5">
+<link rel="stylesheet" href="ph.css?v=6e2a06c20d">
 </head>
 <body data-page="about">
 <a class="skip" href="#about-me"><span class="i18n-ko">본문으로 건너뛰기</span><span class="i18n-en">Skip to content</span></a>
@@ -139,23 +139,6 @@
         </div>
       </div>
     </section>
-
-    <section class="ph-part" id="business">
-      <p class="ph-part__k mono"><span class="i18n-ko">사업자 정보</span><span class="i18n-en">Business information</span></p>
-      <div class="ph-part__body">
-        <div class="ph-biz">
-          <img src="logos/ey-labs.png" alt="" width="47" height="35">
-          <div><h3>이와이렙스</h3><p class="mono">EY Labs</p></div>
-        </div>
-        <dl class="ph-kv ph-kv--3">
-          <div><dt class="mono"><span class="i18n-ko">대표</span><span class="i18n-en">CEO</span></dt><dd>김은율</dd></div>
-          <div><dt class="mono"><span class="i18n-ko">사업자등록번호</span><span class="i18n-en">Business reg. no.</span></dt><dd>262-24-02223</dd></div>
-          <div><dt class="mono"><span class="i18n-ko">대표번호</span><span class="i18n-en">Phone</span></dt><dd><a href="tel:050268209422">050-2682-09422</a><small><span class="i18n-ko">(0번을 누르면 통화 가능)</span><span class="i18n-en">(press 0 to connect)</span></small></dd></div>
-          <div><dt class="mono"><span class="i18n-ko">대표자 이메일</span><span class="i18n-en">Email</span></dt><dd><a href="mailto:contact@eyk.kr">contact@eyk.kr</a></dd></div>
-          <div class="is-wide"><dt class="mono"><span class="i18n-ko">사업장 주소</span><span class="i18n-en">Address</span></dt><dd>서울특별시 서초구 강남대로97길 19, 3층 3008호(잠원동, 선주빌딩)</dd></div>
-        </dl>
-      </div>
-    </section>
   </div>
 
   <!-- ===== 목표(아래 막대 [목표]) ===== -->
@@ -189,10 +172,62 @@
     </section>
   </div>
 
-  <!-- 바닥(12-02 사용자 "위에 사업자 정보 · 문의 버튼이 있는데 왜 중복" → 큰 메일 · 연락처/사업장/사업자 줄 · EY LABS 큰 글자 삭제. 저작권 · 디자인 출처 한 줄만, GitHub 은 여기로) -->
+  <!-- 바닥(12-02 사용자 "footer 디자인 이런 식으로" — DSSI 소개 페이지 바닥 결: 현재 위치 · 네 칸 목록 · 저작권).
+       사업자 정보는 프로필 판의 '사업자 정보' 구역을 이리로 옮겼다(두 곳에 두지 않는다 — 12-02 "왜 계속 중복"). 메일은 '문의' 칸에만. -->
   <footer class="ph-foot">
+    <nav class="ph-foot__crumb" aria-label="현재 위치 / You are here">
+      <a href="index.html" class="ph-foot__home"><img src="icons/ey-mark.png" alt="EYK" width="34" height="18"></a><svg viewBox="0 0 8 12" aria-hidden="true"><path d="m1.5 1.5 4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span><span class="i18n-ko">김은율</span><span class="i18n-en">Eunyul Kim</span></span><svg viewBox="0 0 8 12" aria-hidden="true"><path d="m1.5 1.5 4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span><span class="i18n-ko">소개</span><span class="i18n-en">About</span></span>
+    </nav>
+    <div class="ph-foot__cols">
+      <div class="ph-fcol">
+        <h2 class="ph-fcol__h"><span class="i18n-ko">둘러보기</span><span class="i18n-en">Explore</span></h2>
+        <ul class="ph-fcol__l">
+          <li><a href="#about-me"><span class="i18n-ko">소개</span><span class="i18n-en">About</span></a></li>
+          <li><a href="#zones"><span class="i18n-ko">분야</span><span class="i18n-en">Zones</span></a></li>
+          <li><a href="#highlights"><span class="i18n-ko">성과</span><span class="i18n-en">Highlights</span></a></li>
+          <li><a href="#stack"><span class="i18n-ko">기술</span><span class="i18n-en">Stack</span></a></li>
+          <li><a href="#goals"><span class="i18n-ko">목표</span><span class="i18n-en">Goals</span></a></li>
+        </ul>
+      </div>
+      <div class="ph-fcol">
+        <h2 class="ph-fcol__h"><span class="i18n-ko">이력</span><span class="i18n-en">Work</span></h2>
+        <ul class="ph-fcol__l">
+          <li><a href="index.html"><span class="i18n-ko">전체 이력</span><span class="i18n-en">All work</span></a></li>
+          <li><a href="index.html#/work/the-hackathon-dreamers"><span class="i18n-ko">THE해커톤 : DREAMERS</span><span class="i18n-en">THE Hackathon: DREAMERS</span></a></li>
+          <li><a href="index.html#/work/nungil"><span class="i18n-ko">눈길</span><span class="i18n-en">Nungil</span></a></li>
+          <li><a href="index.html#/work/dssi-dashboard">DSSI DASHBOARD</a></li>
+          <li><a href="index.html#/work/hanflow">HANFLOW</a></li>
+        </ul>
+        <h2 class="ph-fcol__h"><span class="i18n-ko">문서</span><span class="i18n-en">Documents</span></h2>
+        <ul class="ph-fcol__l">
+          <li><a href="tools.html"><span class="i18n-ko">모의해킹 툴킷 이용약관</span><span class="i18n-en">Pentest Toolkit terms</span></a></li>
+        </ul>
+      </div>
+      <div class="ph-fcol">
+        <h2 class="ph-fcol__h"><span class="i18n-ko">문의</span><span class="i18n-en">Contact</span></h2>
+        <ul class="ph-fcol__l">
+          <li><a href="mailto:contact@eyk.kr">contact@eyk.kr</a></li>
+          <li><button type="button" class="ph-fcopy" data-copy="contact@eyk.kr"><span class="idle"><span class="i18n-ko">메일 주소 복사</span><span class="i18n-en">Copy email</span></span><span class="done"><span class="i18n-ko">복사됨</span><span class="i18n-en">Copied</span></span></button></li>
+          <li><a href="#contact" data-contact><span class="i18n-ko">문의 창 열기</span><span class="i18n-en">Open contact</span></a></li>
+        </ul>
+        <h2 class="ph-fcol__h"><span class="i18n-ko">링크</span><span class="i18n-en">Links</span></h2>
+        <ul class="ph-fcol__l">
+          <li><a href="https://github.com/e7yxi77" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="ph-fcol" id="business">
+        <h2 class="ph-fcol__h"><span class="i18n-ko">사업자 정보</span><span class="i18n-en">Business</span></h2>
+        <ul class="ph-fcol__l">
+          <li class="ph-fcol__name">이와이렙스 <span class="ph-fcol__sub">EY Labs</span></li>
+          <li><span class="i18n-ko">대표 김은율</span><span class="i18n-en">CEO Eunyul Kim</span></li>
+          <li><span class="i18n-ko">사업자등록번호</span><span class="i18n-en">Business reg. no.</span> 262-24-02223</li>
+          <li><a href="tel:050268209422">050-2682-09422</a> <span class="i18n-ko">(0번을 누르면 통화)</span><span class="i18n-en">(press 0 to connect)</span></li>
+          <li>서울특별시 서초구 강남대로97길 19, 3층 3008호(잠원동, 선주빌딩)</li>
+        </ul>
+      </div>
+    </div>
     <div class="ph-foot__bottom mono">
-      <p><span class="i18n-ko">© 2026 김은율 · All Rights Reserved</span><span class="i18n-en">© 2026 Eunyul Kim · All Rights Reserved</span> · <a href="https://github.com/e7yxi77" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+      <p><span class="i18n-ko">© 2026 김은율 · All Rights Reserved</span><span class="i18n-en">© 2026 Eunyul Kim · All Rights Reserved</span></p>
       <p class="ph-credit"><span class="i18n-ko">이 디자인은 <a href="https://www.phantom.land/" target="_blank" rel="noopener noreferrer">Phantom Studios의 phantom.land</a> 디자인을 참고해 만들었습니다.</span><span class="i18n-en">This design was created with reference to <a href="https://www.phantom.land/" target="_blank" rel="noopener noreferrer">phantom.land by Phantom Studios</a>.</span></p>
     </div>
   </footer>
@@ -252,6 +287,6 @@
 <script src="ph-data.js?v=5dcbc4c709"></script>
 <script src="ph-sound.js?v=575cbb1896"></script>
 <script src="ph-grid.js?v=e7a9f0b0a2"></script>
-<script src="ph-ui.js?v=0ab3804e43"></script>
+<script src="ph-ui.js?v=9435dd9fd7"></script>
 </body>
 </html>

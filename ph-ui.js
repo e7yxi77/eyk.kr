@@ -660,6 +660,7 @@
       var n = paneOf(location.hash); if (n !== current()) apply(n);
       var el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
       if (el && el.matches('[data-pane]')) window.scrollTo(0, 0);
+      else if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });   // 바닥 '둘러보기'에서 다른 판의 구역을 누른 경우(12-02)
     });
   }
 
