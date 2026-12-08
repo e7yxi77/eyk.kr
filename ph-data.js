@@ -14,6 +14,19 @@ window.EYK_DATA = (function () {
 
   var items = [
     {
+      // 12-09 사용자 "이 프로젝트로 eyk.kr 에 추가" — 문구는 hts.hanflow.org 에 적힌 사실만(버전 0.1.1 · 2026.12.09 배포)
+      id: 'hanflowhero', date: '2026.12', year: 2026,
+      title: { ko: 'HANFLOWHERO', en: 'HANFLOWHERO' }, sub: { ko: 'Mac용 HTS', en: 'HTS for Mac' }, href: 'https://hts.hanflow.org/',
+      logo: 'icons/hanflowhero.png', logoRound: true, org: { text: 'EY Labs', mark: 'icons/ey-mark.png' }, cat: C.prod, tags: ['fintech', 'mac'],
+      accent: '#3d4ab8', cover: { kind: 'brand', logo: 'icons/hanflowhero.png', round: true, caption: 'HANFLOWHERO', bg: ['#07081c', '#3d4ab8'] },
+      desc: { ko: '키움증권 REST API로 국내 주식(KRX · NXT)과 ETF · ETN을 거래하는 Mac용 HTS입니다. WTS의 기능 제한이나 화면 구성 제한 없이 거래할 수 있으며, Apple Silicon Mac(macOS 14 이상)에서 동작합니다.',
+              en: 'A desktop trading system (HTS) for Mac that trades Korean stocks (KRX · NXT) and ETFs/ETNs through the Kiwoom Securities REST API, without the feature and layout limits of web trading systems. Runs on Apple Silicon Macs with macOS 14 or later.' },
+      credits: [
+        { k: { ko: '연동 API', en: 'APIs used' }, v: [
+          { href: 'https://openapi.kiwoom.com/main/home', img: 'logos/api-kiwoom.png', w: 56, h: 18, alt: '키움증권', text: 'REST API' }] }
+      ]
+    },
+    {
       id: 'swift-student-challenge', date: '2026.12 — 2027.02', year: 2026, status: PLAN,
       title: { ko: 'Swift Student Challenge', en: 'Swift Student Challenge' }, href: 'https://developer.apple.com/swift-student-challenge/',
       logo: 'logos/org-swift.svg', org: { text: 'Apple', mark: 'logos/org-apple.svg' }, cat: C.comp, tags: ['app', 'swift'],
