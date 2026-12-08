@@ -179,7 +179,14 @@ window.EYK_DATA = (function () {
       title: { ko: 'HANFLOW', en: 'HANFLOW' }, sub: { ko: '파생', en: 'Derivative' },
       logo: 'logos/cover-hanflow.png', org: { text: 'EY Labs', mark: 'icons/ey-mark.png' }, cat: C.algo, tags: ['trading', 'automation'],
       accent: '#e8331c', cover: { kind: 'brand', logo: 'logos/cover-hanflow.png', caption: { ko: 'HANFLOW 파생', en: 'HANFLOW Derivative' }, bg: ['#2a0603', '#e8331c'] },
-      desc: { ko: '프로그램 자동매매로 한달 최대 60% 수익 달성', en: 'Program-driven automated trading, reaching up to a 60% return in a month' }
+      desc: { ko: '프로그램 자동매매로 한달 최대 60% 수익 달성', en: 'Program-driven automated trading, reaching up to a 60% return in a month' },
+      // 12-08 사용자 "링크 3개랑 로고" — 로고는 링크 줄에만(질문 창 답) · 월급쟁이 단타꾼 주소는 아직 안 옴(받으면 href 넣기)
+      credits: [
+        { k: { ko: '채널', en: 'Channels' }, list: true, v: [
+          { img: 'logos/ch-dantakkun.png', w: 24, h: 24, cls: 'is-xl', alt: '', linkText: '월급쟁이 단타꾼' },
+          { href: 'https://contents.premium.naver.com/smstockstudy/smstockstudy0', img: 'logos/org-naver.svg', w: 18, h: 18, cls: 'is-mark', alt: '', linkText: '주식 트레이딩 스쿨' },
+          { href: 'https://contents.premium.naver.com/smstockstudy/1028', img: 'logos/org-naver.svg', w: 18, h: 18, cls: 'is-mark', alt: '', linkText: '수급단타왕x만쥬 주식스터디' }] }
+      ]
     },
     {
       id: 'koryo-credit-information', date: '2025.12 — 2026.01', year: 2025,
